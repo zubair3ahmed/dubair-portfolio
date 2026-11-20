@@ -1,0 +1,821 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Concierge Design System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="components.css">
+<script src="tokens.js"></script>
+<style>
+/* Docs chrome only. Uses the same tokens; not part of the library. */
+html { color-scheme: light; }
+body { margin: 0; background: var(--semantic-background-canvas); }
+.doc { display: grid; grid-template-columns: 232px minmax(0, 1fr); min-height: 100vh; }
+.doc-nav { position: sticky; top: 0; height: 100vh; overflow: auto; padding: var(--primitive-space-20) var(--primitive-space-16); border-right: 1px solid var(--semantic-border-subtle); background: var(--semantic-background-subtle); font-size: var(--primitive-font-size-13); }
+.doc-nav h2 { font-size: var(--primitive-font-size-11); text-transform: uppercase; letter-spacing: var(--primitive-font-letter-spacing-wide); color: var(--semantic-text-muted); margin: var(--primitive-space-20) 0 var(--primitive-space-8); font-weight: var(--primitive-font-weight-semibold); }
+.doc-nav a { display: block; padding: var(--primitive-space-4) var(--primitive-space-8); border-radius: var(--primitive-radius-4); color: var(--semantic-text-secondary); text-decoration: none; }
+.doc-nav a:hover { background: var(--semantic-background-raised); color: var(--semantic-text-primary); }
+.doc-brand { font-weight: var(--primitive-font-weight-bold); font-size: var(--primitive-font-size-15); display: block; }
+.doc-main { min-width: 0; }
+.doc-top { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: var(--primitive-space-12); padding: var(--primitive-space-12) var(--primitive-space-32); background: rgb(255 255 255 / .94); border-bottom: 1px solid var(--semantic-border-subtle); font-size: var(--primitive-font-size-13); }
+.doc-top .sp { flex: 1; }
+.seg { display: inline-flex; padding: var(--primitive-space-4); border-radius: var(--primitive-radius-full); background: var(--semantic-background-sunken); box-shadow: inset 0 0 0 1px var(--semantic-border-subtle); }
+.seg button { height: 28px; padding: 0 var(--primitive-space-12); border-radius: var(--primitive-radius-full); font-weight: var(--primitive-font-weight-medium); color: var(--semantic-text-secondary); }
+.seg button[aria-pressed="true"] { background: var(--semantic-background-raised); color: var(--semantic-text-primary); box-shadow: var(--semantic-shadow-raised); }
+.doc-sec { padding: var(--primitive-space-48) var(--primitive-space-32); border-bottom: 1px solid var(--semantic-border-subtle); max-width: 1120px; }
+.doc-sec { scroll-margin-top: 52px; }
+.code > pre:first-child { padding-top: var(--primitive-space-16); }
+.doc-sec > h2 { font-size: var(--primitive-font-size-24); font-weight: var(--primitive-font-weight-bold); letter-spacing: var(--primitive-font-letter-spacing-tight); margin: 0 0 var(--primitive-space-8); }
+.doc-sec > p.lead { color: var(--semantic-text-secondary); margin: 0 0 var(--primitive-space-24); max-width: 70ch; }
+.doc-sec h3 { font-size: var(--primitive-font-size-15); margin: var(--primitive-space-32) 0 var(--primitive-space-12); }
+.stage { border: 1px solid var(--semantic-border-subtle); border-radius: var(--primitive-radius-16) var(--primitive-radius-16) 0 0; padding: var(--primitive-space-24); background: var(--semantic-background-canvas); display: flex; flex-wrap: wrap; gap: var(--primitive-space-16); align-items: flex-start; }
+.stage.center { justify-content: center; }
+.stage.col { flex-direction: column; }
+.stage.tint { background: var(--semantic-background-subtle); }
+.stage + .code { border-top: 0; }
+.code { border: 1px solid var(--semantic-border-subtle); border-radius: 0 0 var(--primitive-radius-16) var(--primitive-radius-16); background: var(--primitive-color-ink-900); color: var(--primitive-color-ink-100); font-size: var(--primitive-font-size-12); }
+.code summary { cursor: pointer; padding: var(--primitive-space-12) var(--primitive-space-16); color: var(--primitive-color-ink-300); display: flex; align-items: center; gap: var(--primitive-space-8); }
+.code summary::-webkit-details-marker { display: none; }
+.code summary .copy { margin-left: auto; color: var(--primitive-color-ink-100); font-size: var(--primitive-font-size-12); padding: var(--primitive-space-4) var(--primitive-space-12); border-radius: var(--primitive-radius-4); box-shadow: inset 0 0 0 1px var(--primitive-color-ink-700); }
+.code pre { margin: 0; padding: 0 var(--primitive-space-16) var(--primitive-space-16); overflow: auto; max-height: 360px; font: 12px/1.6 var(--primitive-font-family-mono); white-space: pre; }
+.toks { margin-top: var(--primitive-space-12); font-size: var(--primitive-font-size-12); }
+.toks summary { cursor: pointer; color: var(--semantic-text-link); font-weight: var(--primitive-font-weight-semibold); }
+table.t { width: 100%; border-collapse: collapse; font-size: var(--primitive-font-size-12); margin-top: var(--primitive-space-8); }
+table.t th, table.t td { text-align: left; padding: var(--primitive-space-8) var(--primitive-space-8); border-bottom: 1px solid var(--semantic-border-subtle); vertical-align: middle; }
+table.t th { color: var(--semantic-text-muted); font-weight: var(--primitive-font-weight-medium); }
+table.t code, .mono { font-family: var(--primitive-font-family-mono); font-size: 11.5px; }
+.sw { display: inline-block; width: 18px; height: 18px; border-radius: var(--primitive-radius-4); box-shadow: inset 0 0 0 1px rgb(14 21 32 / .1); vertical-align: middle; }
+.ramp { display: grid; grid-template-columns: 90px repeat(auto-fit, minmax(64px, 1fr)); gap: var(--primitive-space-4); align-items: stretch; margin-bottom: var(--primitive-space-8); }
+.ramp .nm { font-size: var(--primitive-font-size-12); font-weight: var(--primitive-font-weight-semibold); align-self: center; }
+.ramp .c { height: 56px; border-radius: var(--primitive-radius-8); padding: var(--primitive-space-8); display: flex; flex-direction: column; justify-content: flex-end; font: 10px/1.3 var(--primitive-font-family-mono); box-shadow: inset 0 0 0 1px rgb(14 21 32 / .06); }
+.tiers3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--primitive-space-12); align-items: stretch; }
+.tierbox { border-radius: var(--primitive-radius-16); padding: var(--primitive-space-16); background: var(--semantic-background-subtle); box-shadow: inset 0 0 0 1px var(--semantic-border-subtle); font-size: var(--primitive-font-size-13); }
+.tierbox b { display: block; font-size: var(--primitive-font-size-15); margin-bottom: var(--primitive-space-4); }
+.tierbox .mono { display: block; margin-top: var(--primitive-space-12); padding: var(--primitive-space-8); border-radius: var(--primitive-radius-8); background: var(--semantic-background-raised); color: var(--semantic-text-secondary); }
+.chain { display: flex; flex-wrap: wrap; align-items: center; gap: var(--primitive-space-8); margin-top: var(--primitive-space-16); font: 12px var(--primitive-font-family-mono); }
+.chain span { padding: var(--primitive-space-8) var(--primitive-space-12); border-radius: var(--primitive-radius-8); background: var(--semantic-background-tint); }
+.files { display: grid; grid-template-columns: 180px 1fr; gap: var(--primitive-space-8) var(--primitive-space-16); font-size: var(--primitive-font-size-13); }
+.files code { font-family: var(--primitive-font-family-mono); font-size: 12px; }
+.typerow { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: var(--primitive-space-16); align-items: baseline; padding: var(--primitive-space-12) 0; border-bottom: 1px solid var(--semantic-border-subtle); }
+.typerow .meta { font: 11px/1.4 var(--primitive-font-family-mono); color: var(--semantic-text-muted); }
+.boxes { display: flex; flex-wrap: wrap; gap: var(--primitive-space-16); align-items: flex-end; }
+.boxes figure { margin: 0; text-align: center; font: 11px var(--primitive-font-family-mono); color: var(--semantic-text-muted); }
+.boxes .b { background: var(--semantic-background-brand-subtle-default); margin: 0 auto var(--primitive-space-8); }
+.media-ph { position: absolute; inset: 0; background: linear-gradient(160deg, var(--primitive-color-sky-200), var(--primitive-color-sand-200) 70%); display: grid; place-items: end center; }
+.media-ph svg { width: 70%; height: 70%; color: rgb(255 255 255 / .85); }
+.shell { display: grid; grid-template-columns: 44px 300px minmax(0, 1fr); height: 460px; border: 1px solid var(--semantic-border-subtle); border-radius: var(--primitive-radius-16); overflow: hidden; width: 100%; }
+.shell-main { display: grid; place-items: center; padding: var(--primitive-space-16); overflow: hidden; }
+.shell .ds-chatpanel { min-height: 0; overflow: auto; }
+.donts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--primitive-space-12); font-size: var(--primitive-font-size-13); }
+.donts div { padding: var(--primitive-space-12) var(--primitive-space-16); border-radius: var(--primitive-radius-12); background: var(--semantic-background-subtle); }
+.donts b { display: block; margin-bottom: var(--primitive-space-4); }
+@media (max-width: 860px) {
+  .doc { grid-template-columns: 1fr; }
+  .doc-nav { display: none; }
+  .doc-sec { padding: var(--primitive-space-32) var(--primitive-space-16); }
+  .doc-top { padding: var(--primitive-space-12) var(--primitive-space-16); }
+  .tiers3, .donts { grid-template-columns: 1fr; }
+  .shell { grid-template-columns: 1fr; height: auto; }
+  .shell .ds-rail { display: none; }
+  .typerow { grid-template-columns: 1fr; gap: var(--primitive-space-4); }
+  .doc-top > .ds-small, .doc-top #themeLbl { display: none; }
+  table.t { display: block; overflow-x: auto; }
+  .files { grid-template-columns: 1fr; }
+  .files span { margin-bottom: var(--primitive-space-8); }
+  .ds-display { font-size: var(--primitive-font-size-32); }
+}
+</style>
+</head>
+<body class="ds">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
+  <symbol id="i-dollar" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8M12 18V6"/></symbol>
+  <symbol id="i-bed" viewBox="0 0 24 24"><path d="M2 4v16M2 8h18a2 2 0 0 1 2 2v10M2 17h20M6 8v9"/></symbol>
+  <symbol id="i-building" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4M8 6h.01M16 6h.01M12 6h.01M12 10h.01M12 14h.01M16 10h.01M16 14h.01M8 10h.01M8 14h.01"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v3"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+  <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3M12 17h.01"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4M12 17h.01"/></symbol>
+  <symbol id="i-skyline" viewBox="0 0 120 80"><path fill="currentColor" stroke="none" d="M8 80V44h14v36zm18 0V24h16v56zm20 0V8l10-6 10 6v72zm24 0V34h14v46zm18 0V50h16v30z"/></symbol>
+</svg>
+
+<div class="doc">
+<nav class="doc-nav" aria-label="Sections">
+  <span class="doc-brand">Concierge DS</span>
+  <span class="ds-micro">v1.0 · from the reference recording</span>
+  <h2>Foundations</h2>
+  <a href="#overview">Overview</a><a href="#architecture">Token architecture</a><a href="#color">Colour</a><a href="#type">Typography</a><a href="#space">Spacing &amp; radius</a><a href="#elevation">Elevation</a><a href="#motion">Motion</a><a href="#icons">Icons</a>
+  <h2>Actions</h2>
+  <a href="#button">Button</a><a href="#chip">Chip &amp; filter bar</a>
+  <h2>Display</h2>
+  <a href="#tag">Tag &amp; mark</a><a href="#badge">Badges</a><a href="#price">Price</a><a href="#notice">Notice</a><a href="#toast">Toast</a><a href="#tooltip">Tooltip</a>
+  <h2>Inputs</h2>
+  <a href="#field">Text field</a><a href="#stepper">Count stepper</a><a href="#tiers">Budget tiers</a><a href="#calendar">Calendar</a>
+  <h2>Conversation</h2>
+  <a href="#chat">Chat messages</a><a href="#composer">Composer</a><a href="#step">Step card</a>
+  <h2>Travel</h2>
+  <a href="#hotel">Hotel card</a><a href="#panel">Info panel</a><a href="#rates">Rate table</a><a href="#summary">Booking summary</a><a href="#steps">Booking steps</a>
+  <h2>Feedback &amp; overlay</h2>
+  <a href="#loading">Loading</a><a href="#strip">Search strip</a><a href="#modal">Modal</a>
+  <h2>Layout</h2>
+  <a href="#shell">App shell</a><a href="#rules">Usage rules</a>
+</nav>
+
+<main class="doc-main">
+  <div class="doc-top">
+    <b>Concierge Design System</b><span class="ds-small">Tokens, components and patterns</span>
+    <span class="sp"></span>
+    <span class="ds-small" id="themeLbl">Theme</span>
+    <div class="seg" role="group" aria-labelledby="themeLbl">
+      <button type="button" data-theme-set="" aria-pressed="true">Reference blue</button>
+      <button type="button" data-theme-set="al-hateem" aria-pressed="false">Al Hateem gold</button>
+    </div>
+  </div>
+
+  <!-- ================= Overview ================= -->
+  <section class="doc-sec ds-glow" id="overview">
+    <h2>Overview</h2>
+    <p class="lead">A light, airy travel-assistant language taken from the reference screen recording: white canvas, pale sky-blue step cards, a lavender-washed chat column, warm sand for secondary surfaces, pill buttons, and one strong blue for every primary action. The theme switch above swaps only the semantic layer, so the same components render in Al Hateem gold.</p>
+    <div class="files">
+      <code>tokens.json</code><span>Source of truth. W3C DTCG format, three tiers plus themes.</span>
+      <code>build-tokens.py</code><span>Turns tokens.json into tokens.css and tokens.js. Run <code>python3 build-tokens.py</code> after any token edit.</span>
+      <code>tokens.css</code><span>Generated custom properties. Link it first.</span>
+      <code>components.css</code><span>The library: about 40 components, <code>ds-</code> prefix, only token values.</span>
+      <code>index.html</code><span>This page. Live demos; every code snippet is read from the live demo, so it can't drift.</span>
+      <code>DESIGN-SYSTEM.md</code><span>Written spec: sources, decisions, naming, accessibility, how to extend.</span>
+    </div>
+    <h3>Use it</h3>
+    <div class="code"><pre>&lt;link rel="stylesheet" href="design-system/tokens.css"&gt;
+&lt;link rel="stylesheet" href="design-system/components.css"&gt;
+&lt;body class="ds"&gt;                       &lt;!-- reference blue --&gt;
+&lt;html data-theme="al-hateem"&gt;          &lt;!-- or Al Hateem gold, on any element --&gt;</pre></div>
+  </section>
+
+  <!-- ================= Architecture ================= -->
+  <section class="doc-sec" id="architecture">
+    <h2>Token architecture</h2>
+    <p class="lead">Three tiers, and each one only references the tier below it. A <code class="mono">component</code> token points at a <code class="mono">semantic</code> role, which points at a <code class="mono">primitive</code> raw value. Rebranding means changing the semantic layer only. Tokens follow the W3C design-token format and the property-first naming used by Atlassian, GitHub Primer and Material 3.</p>
+    <div class="tiers3">
+      <div class="tierbox"><b>1. Primitive</b>Raw values with no meaning: colour ramps, the type scale, the 4px spacing and size scales, radii, shadows, durations. Named by what they are, never by where they are used.<span class="mono">--primitive-color-sky-600: #1A6FD0</span></div>
+      <div class="tierbox"><b>2. Semantic</b>Roles: what a value is for. Named by property first (background, text, border, shadow, radius, font, motion), then role, variant and state. Themes override this tier only.<span class="mono">--semantic-background-brand-default: var(--primitive-color-sky-600)</span></div>
+      <div class="tierbox"><b>3. Component</b>Decisions per component: button height and fill, input border, tile selected state, toast background. Reference semantic tokens, never primitives. Re-resolved inside themed subtrees.<span class="mono">--component-button-primary-background-default: var(--semantic-background-brand-default)</span></div>
+    </div>
+    <div class="chain" aria-label="Example chain"><span>#1A6FD0</span>→<span>primitive.color.sky.600</span>→<span>semantic.background.brand.default</span>→<span>component.button.primary.background.default</span>→<span>.ds-btn</span></div>
+    <h3>Counts</h3>
+    <p class="ds-body" id="tokCounts"></p>
+    <h3>Naming</h3>
+    <table class="t"><tr><th>Tier</th><th>Pattern</th><th>Example</th></tr>
+      <tr><td>Primitive</td><td><code>primitive.{category}.{family}.{step}</code></td><td><code>primitive.color.iris.500</code>, <code>primitive.space.16</code>, <code>primitive.radius.full</code></td></tr>
+      <tr><td>Semantic</td><td><code>semantic.{property}.{role}.{variant}.{state}</code></td><td><code>semantic.text.muted</code>, <code>semantic.background.success.bold</code>, <code>semantic.background.accent.orange.subtle</code></td></tr>
+      <tr><td>Component</td><td><code>component.{name}.{part}.{property}.{variant}.{state}</code></td><td><code>component.button.primary.background.hover</code>, <code>component.tier.background.selected</code></td></tr>
+      <tr><td>Rules</td><td>kebab-case words, no abbreviations (<code>background</code>, not <code>bg</code>), state always last</td><td><code>text.on-brand</code>, <code>background.brand.hover</code>, <code>button.padding.x</code></td></tr>
+      <tr><td>Classes</td><td><code>.ds-{block}__{part}--{variant}</code>, state with <code>is-*</code> or ARIA</td><td><code>.ds-hotel__media</code>, <code>.ds-btn--tonal</code>, <code>[aria-pressed="true"]</code></td></tr>
+    </table>
+  </section>
+
+  <!-- ================= Colour ================= -->
+  <section class="doc-sec" id="color">
+    <h2>Colour</h2>
+    <p class="lead">Ramps were sampled from frames of the recording, then two steps were darkened so text passes WCAG AA: the reference button blue (#2F8FF2) gives 3.3:1 with white text, so text-bearing fills use sky-600 (4.97:1) and the brighter blue stays available as <code class="mono">semantic.background.brand.vivid</code>. Muted text moved to ink-500 #5D6F84 (5.2:1 on white).</p>
+    <h3>Primitives</h3>
+    <div id="ramps"></div>
+    <h3>Semantic roles</h3>
+    <p class="ds-small">Live values for the current theme. Switch the theme to see the brand, link, tint and chat rows change.</p>
+    <table class="t" id="semTable"></table>
+  </section>
+
+  <!-- ================= Type ================= -->
+  <section class="doc-sec" id="type">
+    <h2>Typography</h2>
+    <p class="lead">The recording uses a rounded geometric sans with open counters and a single-storey feel at heavy weights. Figtree is the closest open-licence match, so it's the primary face with Google Sans as fallback. Headlines are bold and tight; body copy is 14px at 1.5. Weights in use: 400, 500, 600, 700.</p>
+    <div id="typeRows">
+      <div class="typerow"><div class="meta">display · 44/1.12 · 700</div><p class="ds-display">Finding the best options for your stay</p></div>
+      <div class="typerow"><div class="meta">title · 28/1.12 · 700</div><p class="ds-title">Traveler details</p></div>
+      <div class="typerow"><div class="meta">heading · 20/1.3 · 600</div><p class="ds-heading">Sheraton Mall of the Emirates Hotel</p></div>
+      <div class="typerow"><div class="meta">subheading · 16/1.3 · 600</div><p class="ds-subheading">Which best describes your trip budget?</p></div>
+      <div class="typerow"><div class="meta">body · 14/1.5 · 400</div><p class="ds-body">A polished five-star option near Mall of the Emirates, with a pool, spa and several dining and fitness amenities.</p></div>
+      <div class="typerow"><div class="meta">small · 12/1.5 · 400</div><span class="ds-small">Total with taxes and fees</span></div>
+      <div class="typerow"><div class="meta">micro · 11/1.5 · 400</div><span class="ds-micro">a few seconds ago</span></div>
+    </div>
+  </section>
+
+  <!-- ================= Space & radius ================= -->
+  <section class="doc-sec" id="space">
+    <h2>Spacing &amp; radius</h2>
+    <p class="lead">Every padding, margin, gap and corner radius is a multiple of 4px. Radius grows with container size: 4 for tags and inner tiles, 8 for inputs and plan cards, 16 for panels, 20 for result cards, 28 for step cards and modals, full for buttons and chips.</p>
+    <h3>Spacing</h3>
+    <div class="boxes" id="spaceBoxes"></div>
+    <h3>Radius roles</h3>
+    <div class="boxes" id="radiusBoxes"></div>
+  </section>
+
+  <!-- ================= Elevation ================= -->
+  <section class="doc-sec" id="elevation">
+    <h2>Elevation</h2>
+    <p class="lead">Almost flat. Surfaces separate by tint (white on sky-50, white on sand-100) rather than shadow. Shadows appear only on floating things: toasts, the composer, map pins, modals.</p>
+    <div class="stage tint center">
+      <div class="ds-step__body" style="box-shadow:var(--semantic-shadow-card);width:150px">card<br><span class="ds-micro">semantic.shadow.card</span></div>
+      <div class="ds-step__body" style="box-shadow:var(--semantic-shadow-raised);width:150px">raised<br><span class="ds-micro">semantic.shadow.raised</span></div>
+      <div class="ds-step__body" style="box-shadow:var(--semantic-shadow-float);width:150px">float<br><span class="ds-micro">semantic.shadow.float</span></div>
+      <div class="ds-step__body" style="box-shadow:var(--semantic-shadow-modal);width:150px">modal<br><span class="ds-micro">semantic.shadow.modal</span></div>
+    </div>
+  </section>
+
+  <!-- ================= Motion ================= -->
+  <section class="doc-sec" id="motion">
+    <h2>Motion</h2>
+    <p class="lead">Motion in the recording tells you something is happening or has just arrived: step cards pop in, toasts slide from the right, skeletons shimmer while results load, the source strip scrolls while the agent searches. Nothing moves on hover except a slight press. Every animation sits behind <code class="mono">prefers-reduced-motion: no-preference</code>.</p>
+    <table class="t">
+      <tr><th>Token</th><th>Value</th><th>Used for</th></tr>
+      <tr><td><code>primitive.duration.fast</code></td><td>120ms</td><td>Hover, press, focus ring</td></tr>
+      <tr><td><code>primitive.duration.base</code></td><td>200ms</td><td>Tile selection, toggles</td></tr>
+      <tr><td><code>primitive.duration.slow</code></td><td>320ms</td><td>Step card pop, toast slide, list items arriving</td></tr>
+      <tr><td><code>primitive.easing.pop</code></td><td>cubic-bezier(.34,1.4,.64,1)</td><td>Cards that appear (small overshoot)</td></tr>
+      <tr><td><code>primitive.easing.standard</code></td><td>cubic-bezier(.2,0,0,1)</td><td>Everything else</td></tr>
+    </table>
+    <div class="stage center" style="margin-top:16px">
+      <button class="ds-btn ds-btn--tonal" type="button" id="replayPop">Replay entrance</button>
+      <div id="popTarget" class="ds-step ds-anim-pop" style="width:260px"><div class="ds-step__head"><svg class="ds-ico"><use href="#i-cal"/></svg>Travel dates</div><div class="ds-step__body ds-small">Step cards enter with pop.</div></div>
+    </div>
+  </section>
+
+  <!-- ================= Icons ================= -->
+  <section class="doc-sec" id="icons">
+    <h2>Icons</h2>
+    <p class="lead">Line icons, 1.8 stroke, 16px default, coloured by <code class="mono">currentColor</code>. Paths follow Lucide (ISC licence), so swap in the package if the app grows. Icons label actions and step-card headers; they don't decorate content.</p>
+    <div class="stage" id="iconGrid"></div>
+  </section>
+
+  <!-- ================= Button ================= -->
+  <section class="doc-sec" id="button" data-cmp="button">
+    <h2>Button</h2>
+    <p class="lead">Always a pill. One primary per card (Confirm, View details, Book this rate). Tonal for the second action next to it (Add to trip, Refer a friend). Ghost for the quiet exit (Cancel, Skip).</p>
+    <div class="stage center demo">
+      <button class="ds-btn" type="button">Confirm</button>
+      <button class="ds-btn ds-btn--tonal" type="button"><svg class="ds-ico"><use href="#i-plus"/></svg>Add to trip</button>
+      <button class="ds-btn ds-btn--ghost" type="button">Cancel</button>
+      <button class="ds-btn ds-btn--outline" type="button">Back to trip summary</button>
+      <button class="ds-btn" type="button" disabled>Confirm</button>
+      <button class="ds-btn is-loading" type="button" aria-busy="true">Saving</button>
+    </div>
+    <div class="stage center demo">
+      <button class="ds-btn ds-btn--sm" type="button">Book this rate</button>
+      <button class="ds-btn" type="button">View details</button>
+      <button class="ds-btn ds-btn--lg" type="button">Continue to payment</button>
+      <button class="ds-btn ds-btn--tonal ds-btn--icon ds-btn--sm" type="button" aria-label="Help"><svg class="ds-ico"><use href="#i-help"/></svg></button>
+      <button class="ds-btn ds-btn--ghost ds-btn--icon" type="button" aria-label="Close"><svg class="ds-ico"><use href="#i-x"/></svg></button>
+    </div>
+  </section>
+
+  <!-- ================= Chip ================= -->
+  <section class="doc-sec" id="chip" data-cmp="chip">
+    <h2>Chip &amp; filter bar</h2>
+    <p class="lead">Chips are toggles (pressed state uses brand-soft). The filter bar sits above results and shows the current search as plain labelled facts with counts; each item opens its editor.</p>
+    <div class="stage demo">
+      <button class="ds-chip" type="button" aria-pressed="false">Free cancellation</button>
+      <button class="ds-chip" type="button" aria-pressed="true">Pool</button>
+      <button class="ds-chip" type="button" aria-pressed="false">Breakfast</button>
+    </div>
+    <div class="stage demo">
+      <div class="ds-filterbar" style="width:100%">
+        <button type="button"><svg class="ds-ico"><use href="#i-star"/></svg>Preferences <span class="ds-count">0</span></button>
+        <button type="button"><svg class="ds-ico"><use href="#i-pin"/></svg>Dubai</button>
+        <button type="button"><svg class="ds-ico"><use href="#i-cal"/></svg>Nov 19 – 20</button>
+        <button type="button"><svg class="ds-ico"><use href="#i-building"/></svg>Type: Hotels <span class="ds-count">3</span></button>
+        <button type="button"><svg class="ds-ico"><use href="#i-help"/></svg>How ranking works</button>
+        <span class="ds-filterbar__end"><svg class="ds-ico"><use href="#i-dollar"/></svg>Upscale: AED 776 to 1,214/night</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= Tag ================= -->
+  <section class="doc-sec" id="tag" data-cmp="tag">
+    <h2>Tag &amp; mark</h2>
+    <p class="lead">Tags label a rate or hotel attribute; tone carries meaning, so keep the mapping: orange for scarcity, blue for payment terms, pink for cancellation, green for inclusions, yellow for the "Ready to book" kind of status, outline for amenities. The mark highlights a keyword inside prose.</p>
+    <div class="stage demo">
+      <span class="ds-tag ds-tag--orange">Only 5 left</span>
+      <span class="ds-tag ds-tag--blue">Pay at check-in</span>
+      <span class="ds-tag ds-tag--pink">Free cancellation</span>
+      <span class="ds-tag ds-tag--green">Breakfast included</span>
+      <span class="ds-tag ds-tag--yellow">Ready to book</span>
+      <span class="ds-tag ds-tag--violet">Best match</span>
+      <span class="ds-tag">5-star hotel</span>
+      <span class="ds-tag ds-tag--outline"><svg class="ds-ico"><use href="#i-check"/></svg>Mall location</span>
+    </div>
+    <div class="stage demo">
+      <p class="ds-body" style="max-width:520px"><span class="ds-mark">Paid breakfast</span> You'll need to budget separately for <b>buffet breakfast</b>, which isn't included unless your rate says so.</p>
+    </div>
+  </section>
+
+  <!-- ================= Badges ================= -->
+  <section class="doc-sec" id="badge" data-cmp="hotel-card">
+    <h2>Badges</h2>
+    <p class="lead">Rating score (green), rank in the results (violet, matches the map pin), and a count bubble for filters.</p>
+    <div class="stage demo">
+      <span class="ds-score"><span class="ds-rating">8.7</span><b>Very good</b><span>1,000 reviews</span></span>
+      <span class="ds-rank">1</span><span class="ds-rank">2</span>
+      <span class="ds-count">3</span>
+    </div>
+  </section>
+
+  <!-- ================= Price ================= -->
+  <section class="doc-sec" id="price">
+    <h2>Price</h2>
+    <p class="lead">Nightly on top, total below in bold, with what the total includes. Always both numbers, so nobody has to multiply.</p>
+    <div class="stage demo">
+      <div class="ds-price"><span class="ds-price__night">AED 705 <small>/night</small></span><span class="ds-price__total">AED 884 <small>total</small></span><small>Total with taxes and fees</small></div>
+    </div>
+  </section>
+
+  <!-- ================= Notice ================= -->
+  <section class="doc-sec" id="notice" data-cmp="notice">
+    <h2>Notice</h2>
+    <p class="lead">An inline banner for something the user should know before acting. Warm for caveats about results, info blue for booking rules.</p>
+    <div class="stage col demo">
+      <div class="ds-notice" style="max-width:680px">These hotels fit what you asked for, but none sit within a short ride of <b>Dubai Creek</b>. They're the closest options that do.</div>
+      <div class="ds-notice ds-notice--info" style="max-width:680px" role="status"><svg class="ds-ico"><use href="#i-info"/></svg><span><span class="ds-notice__title">Rooms aren't held until you confirm your booking</span>Book soon to avoid losing this rate.</span></div>
+    </div>
+  </section>
+
+  <!-- ================= Toast ================= -->
+  <section class="doc-sec" id="toast" data-cmp="toast">
+    <h2>Toast</h2>
+    <p class="lead">Confirms that the agent changed the trip. Top right, stacked, newest at the bottom, dismissible. Blue for a trip detail changed, green for something added or booked. Announce with <code class="mono">role="status"</code>.</p>
+    <div class="stage tint demo">
+      <div class="ds-toasts" role="status">
+        <div class="ds-toast"><span class="ds-toast__icon"><svg class="ds-ico"><use href="#i-users"/></svg></span><span><b>Travelers changed</b>2 adults</span><button class="ds-toast__close" type="button" aria-label="Dismiss"><svg class="ds-ico" style="width:14px;height:14px"><use href="#i-x"/></svg></button></div>
+        <div class="ds-toast ds-toast--success"><span class="ds-toast__icon"><svg class="ds-ico"><use href="#i-bed"/></svg></span><span><b>Room selected</b>Deluxe Twin Room, City view</span><button class="ds-toast__close" type="button" aria-label="Dismiss"><svg class="ds-ico" style="width:14px;height:14px"><use href="#i-x"/></svg></button></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= Tooltip ================= -->
+  <section class="doc-sec" id="tooltip">
+    <h2>Tooltip</h2>
+    <p class="lead">Short clarifications on an info icon. Shows on hover and keyboard focus.</p>
+    <div class="stage center demo" style="padding-top:64px;overflow:clip">
+      <span class="ds-small">Special requests (optional)</span>
+      <span class="ds-tip"><button class="ds-btn ds-btn--ghost ds-btn--icon ds-btn--sm" type="button" aria-describedby="tip1"><svg class="ds-ico"><use href="#i-info"/></svg><span class="ds-sr">More about special requests</span></button><span class="ds-tip__bubble" role="tooltip" id="tip1">Special requests depend on availability and can't be guaranteed.</span></span>
+    </div>
+  </section>
+
+  <!-- ================= Field ================= -->
+  <section class="doc-sec" id="field" data-cmp="input">
+    <h2>Text field</h2>
+    <p class="lead">Label above, required star in red, soft grey fill, focus ring in brand-soft. Errors say what to do. The phone field pairs a country select with the number.</p>
+    <div class="stage demo">
+      <div class="ds-form-grid" style="width:100%;max-width:600px">
+        <div class="ds-field"><label class="ds-label" for="fn">First name<span class="ds-req" aria-hidden="true">*</span></label><input class="ds-input" id="fn" required value="Amina"></div>
+        <div class="ds-field is-invalid"><label class="ds-label" for="ln">Last name<span class="ds-req" aria-hidden="true">*</span></label><input class="ds-input" id="ln" required placeholder="Doe" aria-invalid="true" aria-describedby="ln-e"><span class="ds-error" id="ln-e"><svg class="ds-ico" style="width:14px;height:14px"><use href="#i-alert"/></svg>Enter the last name as it appears on the passport.</span></div>
+        <div class="ds-field"><label class="ds-label" for="em">Email address<span class="ds-req" aria-hidden="true">*</span></label><input class="ds-input" id="em" type="email" placeholder="name@example.com"></div>
+        <div class="ds-field"><label class="ds-label" for="ph">Phone number<span class="ds-req" aria-hidden="true">*</span></label><div class="ds-phone"><select class="ds-select" aria-label="Country code"><option>+971</option><option>+966</option><option>+91</option></select><input class="ds-input" id="ph" type="tel" placeholder="02 234 5678"></div></div>
+      </div>
+    </div>
+    <div class="stage demo">
+      <div class="ds-field" style="width:100%;max-width:600px"><label class="ds-label" for="sr">Special requests</label><textarea class="ds-textarea" id="sr" maxlength="1000" placeholder="Ask for a late check-in, a room preference or dietary needs" data-counter="sr-c"></textarea><span class="ds-counter" id="sr-c">0/1000 characters</span></div>
+    </div>
+  </section>
+
+  <!-- ================= Stepper ================= -->
+  <section class="doc-sec" id="stepper">
+    <h2>Count stepper</h2>
+    <p class="lead">For small whole numbers (nights, rooms). Minus disables at the minimum.</p>
+    <div class="stage demo">
+      <div class="ds-stepper" data-min="1" data-max="30"><button type="button" aria-label="Fewer nights" disabled><svg class="ds-ico" style="width:12px;height:12px"><use href="#i-minus"/></svg></button><output aria-live="polite">1</output><button type="button" aria-label="More nights"><svg class="ds-ico" style="width:12px;height:12px"><use href="#i-plus"/></svg></button></div>
+      <span class="ds-small">nights</span>
+    </div>
+  </section>
+
+  <!-- ================= Tiers ================= -->
+  <section class="doc-sec" id="tiers" data-cmp="tier">
+    <h2>Budget tiers</h2>
+    <p class="lead">A single-choice set of tiles. Each shows a symbol, a name and the real price range, so the choice means something.</p>
+    <div class="stage demo">
+      <div class="ds-tiers" role="group" aria-label="Trip budget" style="width:100%;max-width:560px">
+        <button class="ds-tier" type="button" aria-pressed="false"><span class="ds-tier__sym">$</span><span class="ds-tier__name">On a budget</span><span class="ds-tier__range">up to AED 520/night</span></button>
+        <button class="ds-tier" type="button" aria-pressed="false"><span class="ds-tier__sym">$$</span><span class="ds-tier__name">Mid-range</span><span class="ds-tier__range">AED 498 to 844/night</span></button>
+        <button class="ds-tier" type="button" aria-pressed="true"><span class="ds-tier__sym">$$$</span><span class="ds-tier__name">Upscale</span><span class="ds-tier__range">AED 776 to 1,214/night</span></button>
+        <button class="ds-tier" type="button" aria-pressed="false"><span class="ds-tier__sym">$$$$</span><span class="ds-tier__name">Luxury</span><span class="ds-tier__range">from AED 1,181/night</span></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= Calendar ================= -->
+  <section class="doc-sec" id="calendar" data-cmp="calendar">
+    <h2>Calendar</h2>
+    <p class="lead">Two months, range selection. Past days are disabled. Start and end are filled circles; days between get a soft band. Click two days to try it.</p>
+    <div class="stage demo">
+      <div class="ds-cal" id="calDemo" style="width:100%;max-width:560px"></div>
+    </div>
+  </section>
+
+  <!-- ================= Chat ================= -->
+  <section class="doc-sec" id="chat" data-cmp="chat">
+    <h2>Chat messages</h2>
+    <p class="lead">The user's message sits right in a brand-soft bubble. The agent writes unboxed prose, bolds the facts it used, and colours its question in the ask colour so the next move is obvious. A status line confirms what the agent changed. Suggested replies sit under the last message.</p>
+    <div class="stage demo" style="padding:0;overflow:hidden">
+      <div class="ds-chatpanel" style="width:100%;max-width:340px">
+        <div class="ds-msg ds-msg--user"><div class="ds-msg__bubble">Help me find hotels in Dubai</div><span class="ds-msg__time">a few seconds ago</span></div>
+        <span class="ds-status">Updated travelers<svg class="ds-ico"><use href="#i-check-circle"/></svg></span>
+        <div class="ds-msg"><div>Two adults is set. <span class="ds-msg__ask">For this quick Dubai trip, are you leaning toward an economical stay or something with room for a splurge?</span></div><span class="ds-msg__time">a few seconds ago</span></div>
+        <div class="ds-replies"><button class="ds-reply" type="button">Economical stay, please</button><button class="ds-reply" type="button">Comfortable stay with a splurge</button></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= Composer ================= -->
+  <section class="doc-sec" id="composer" data-cmp="chat">
+    <h2>Composer</h2>
+    <p class="lead">Pinned to the bottom of the chat column. A brand-tinted border tells you where to type.</p>
+    <div class="stage tint demo">
+      <form class="ds-composer" style="width:100%;max-width:320px" onsubmit="return false"><label class="ds-sr" for="ask">Message</label><input id="ask" placeholder="Ask me anything"><button class="ds-btn ds-btn--ghost ds-btn--icon ds-btn--sm" type="button" aria-label="Voice input"><svg class="ds-ico"><use href="#i-mic"/></svg></button><button class="ds-btn ds-btn--icon ds-btn--sm" type="submit" aria-label="Send"><svg class="ds-ico"><use href="#i-send"/></svg></button></form>
+    </div>
+  </section>
+
+  <!-- ================= Step card ================= -->
+  <section class="doc-sec" id="step" data-cmp="step-card">
+    <h2>Step card</h2>
+    <p class="lead">The agent asks for one piece of the trip at a time in the workspace: dates, destination, travelers, budget. Tinted outer shell, a header with icon and name, a white inner panel holding the input, then Confirm and a quiet way out.</p>
+    <div class="stage tint center demo">
+      <div class="ds-step">
+        <div class="ds-step__head"><svg class="ds-ico"><use href="#i-users"/></svg>Travelers</div>
+        <div class="ds-step__body">
+          <div class="ds-form-grid">
+            <div class="ds-field"><label class="ds-label" for="ad">Adults</label><select class="ds-select" id="ad"><option>1</option><option selected>2</option><option>3</option></select></div>
+            <div class="ds-field"><label class="ds-label" for="ch">Children <span class="ds-micro">ages 0 to 17</span></label><select class="ds-select" id="ch"><option>0</option><option>1</option><option>2</option></select></div>
+          </div>
+          <p class="ds-small" style="margin:12px 0 0">2 travelers in 1 room</p>
+        </div>
+        <div class="ds-btn-row"><button class="ds-btn" type="button">Confirm</button><button class="ds-btn ds-btn--ghost" type="button">Skip</button></div>
+      </div>
+    </div>
+    <div class="stage tint center demo">
+      <div class="ds-step">
+        <div class="ds-step__head"><svg class="ds-ico"><use href="#i-dollar"/></svg>Budget</div>
+        <div class="ds-step__body">
+          <p class="ds-step__q">Which best describes your trip budget?</p>
+          <div class="ds-tiers" role="group" aria-label="Trip budget">
+            <button class="ds-tier" type="button" aria-pressed="false"><span class="ds-tier__sym">$</span><span class="ds-tier__name">On a budget</span><span class="ds-tier__range">up to AED 520</span></button>
+            <button class="ds-tier" type="button" aria-pressed="true"><span class="ds-tier__sym">$$</span><span class="ds-tier__name">Mid-range</span><span class="ds-tier__range">AED 498 to 844</span></button>
+            <button class="ds-tier" type="button" aria-pressed="false"><span class="ds-tier__sym">$$$</span><span class="ds-tier__name">Upscale</span><span class="ds-tier__range">AED 776 to 1,214</span></button>
+            <button class="ds-tier" type="button" aria-pressed="false"><span class="ds-tier__sym">$$$$</span><span class="ds-tier__name">Luxury</span><span class="ds-tier__range">from AED 1,181</span></button>
+          </div>
+        </div>
+        <div class="ds-btn-row"><button class="ds-btn" type="button">Confirm</button><button class="ds-btn ds-btn--ghost" type="button">Skip</button></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= Hotel ================= -->
+  <section class="doc-sec" id="hotel" data-cmp="hotel-card">
+    <h2>Hotel card</h2>
+    <p class="lead">One result. Rank number matches the map pin, then name, rating, the agent's reason in its own words, amenity tags, and price with the primary action. The top pick gets the featured sky-to-iris wash; the rest sit on sand.</p>
+    <div class="stage col demo">
+      <article class="ds-hotel ds-hotel--featured" style="width:100%">
+        <div class="ds-hotel__media"><div class="media-ph"><svg><use href="#i-skyline"/></svg></div><span class="ds-rank">1</span><button class="ds-hotel__fav" type="button" aria-label="Save hotel" aria-pressed="false"><svg class="ds-ico"><use href="#i-heart"/></svg></button></div>
+        <div class="ds-hotel__body">
+          <h3 class="ds-hotel__name">Sheraton Mall of the Emirates Hotel</h3>
+          <span class="ds-score"><span class="ds-rating">8.7</span><b>Very good</b><span>1,000 reviews</span></span>
+          <span class="ds-hotel__why">Why I picked this for you</span>
+          <p class="ds-hotel__desc">A polished five-star option near Mall of the Emirates, with a pool, spa and several dining and fitness amenities.</p>
+          <div class="ds-tags"><span class="ds-tag ds-tag--outline"><svg class="ds-ico"><use href="#i-check"/></svg>Mall location</span><span class="ds-tag ds-tag--outline"><svg class="ds-ico"><use href="#i-check"/></svg>Family rooms</span><span class="ds-tag ds-tag--outline"><svg class="ds-ico"><use href="#i-clock"/></svg>Free cancellation</span></div>
+        </div>
+        <div class="ds-hotel__aside">
+          <div class="ds-price"><span class="ds-price__night">AED 705 <small>/night</small></span><span class="ds-price__total">AED 884 <small>total</small></span><small>Total with taxes and fees</small></div>
+          <button class="ds-btn ds-btn--sm" type="button">View details</button>
+          <button class="ds-btn ds-btn--ghost ds-btn--sm" type="button">Show on map</button>
+        </div>
+      </article>
+      <article class="ds-hotel" style="width:100%">
+        <div class="ds-hotel__media"><div class="media-ph"><svg><use href="#i-skyline"/></svg></div><span class="ds-rank">2</span><button class="ds-hotel__fav" type="button" aria-label="Save hotel" aria-pressed="false"><svg class="ds-ico"><use href="#i-heart"/></svg></button></div>
+        <div class="ds-hotel__body">
+          <h3 class="ds-hotel__name">Staybridge Suites Business Bay</h3>
+          <span class="ds-score"><span class="ds-rating">8.6</span><b>Very good</b><span>41 reviews</span></span>
+          <span class="ds-hotel__why">Why I picked this for you</span>
+          <p class="ds-hotel__desc">A well-equipped Business Bay hotel with a pool, restaurant and fitness room.</p>
+          <div class="ds-tags"><span class="ds-tag ds-tag--outline"><svg class="ds-ico"><use href="#i-check"/></svg>Full kitchens</span><span class="ds-tag ds-tag--outline"><svg class="ds-ico"><use href="#i-check"/></svg>Breakfast included</span></div>
+        </div>
+        <div class="ds-hotel__aside">
+          <div class="ds-price"><span class="ds-price__night">AED 645 <small>/night</small></span><span class="ds-price__total">AED 810 <small>total</small></span><small>Total with taxes and fees</small></div>
+          <button class="ds-btn ds-btn--sm" type="button">View details</button>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ================= Panel ================= -->
+  <section class="doc-sec" id="panel">
+    <h2>Info panel</h2>
+    <p class="lead">Explains a recommendation on the hotel page. Green check for reasons in favour, amber for things to know before booking. Inline marks name the topic of each point.</p>
+    <div class="stage demo" style="align-items:stretch">
+      <div class="ds-panel" style="flex:1;min-width:260px"><div class="ds-panel__head"><span class="ds-panel__icon"><svg class="ds-ico" style="width:14px;height:14px"><use href="#i-check"/></svg></span>Why I picked this for you</div><div class="ds-panel__body"><p>A polished five-star option near Mall of the Emirates.</p><p><span class="ds-mark">Mall location</span> Central Dubai access beside <b>Mall of the Emirates</b>.</p></div></div>
+      <div class="ds-panel ds-panel--warning" style="flex:1;min-width:260px"><div class="ds-panel__head"><span class="ds-panel__icon"><svg class="ds-ico" style="width:14px;height:14px"><use href="#i-minus"/></svg></span>What to know</div><div class="ds-panel__body"><p>11.7 km from the city centre.</p><p><span class="ds-mark">Paid breakfast</span> Budget separately for the <b>buffet</b>.</p></div></div>
+    </div>
+  </section>
+
+  <!-- ================= Rates ================= -->
+  <section class="doc-sec" id="rates">
+    <h2>Rate table</h2>
+    <p class="lead">Rates for one room type. Highlights, cancellation policy, price, then Add to trip (tonal) and Book this rate (primary). Collapses to stacked rows on small screens.</p>
+    <div class="stage tint demo">
+      <div class="ds-rates" style="width:100%">
+        <div class="ds-rates__row ds-rates__row--head"><span>Highlights</span><span>Cancellation policy</span><span>Nightly rate and total</span><span></span></div>
+        <div class="ds-rates__row">
+          <div class="ds-tags"><span class="ds-tag ds-tag--orange">Only 5 left</span><span class="ds-tag ds-tag--blue">Pay at check-in</span><span class="ds-tag ds-tag--pink">Free cancellation</span></div>
+          <div class="ds-rates__policy"><span><svg class="ds-ico" style="width:14px;height:14px;vertical-align:-2px"><use href="#i-check"/></svg> <b>Full refund</b> if you cancel before Nov 18, 11:59 PM</span><a class="ds-link ds-small" href="#rates">Conditions and policies</a></div>
+          <div class="ds-price"><span class="ds-price__night">AED 705.10 <small>/night</small></span><span class="ds-price__total">AED 883.75 <small>total</small></span></div>
+          <div class="ds-btn-row" style="justify-content:flex-end"><button class="ds-btn ds-btn--tonal ds-btn--sm" type="button"><svg class="ds-ico"><use href="#i-plus"/></svg>Add to trip</button><button class="ds-btn ds-btn--sm" type="button">Book this rate</button></div>
+        </div>
+        <div class="ds-rates__row">
+          <div class="ds-tags"><span class="ds-tag ds-tag--orange">Only 5 left</span><span class="ds-tag ds-tag--green">Breakfast included</span></div>
+          <div class="ds-rates__policy"><span><svg class="ds-ico" style="width:14px;height:14px;vertical-align:-2px"><use href="#i-check"/></svg> <b>Full refund</b> if you cancel before Nov 18, 11:59 PM</span><a class="ds-link ds-small" href="#rates">Conditions and policies</a></div>
+          <div class="ds-price"><span class="ds-price__night">AED 855.00 <small>/night</small></span><span class="ds-price__total">AED 1,067.38 <small>total</small></span></div>
+          <div class="ds-btn-row" style="justify-content:flex-end"><button class="ds-btn ds-btn--tonal ds-btn--sm" type="button"><svg class="ds-ico"><use href="#i-plus"/></svg>Add to trip</button><button class="ds-btn ds-btn--sm" type="button">Book this rate</button></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= Summary ================= -->
+  <section class="doc-sec" id="summary">
+    <h2>Booking summary</h2>
+    <p class="lead">Sticky beside checkout forms. What you're booking, when, for whom, the refund rule, then the price breakdown and what's due now.</p>
+    <div class="stage demo">
+      <aside class="ds-summary" style="width:300px">
+        <b>Booking summary</b>
+        <div class="ds-summary__card">
+          <div style="position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden"><div class="media-ph"><svg><use href="#i-skyline"/></svg></div></div>
+          <b>Sheraton Mall of the Emirates Hotel</b><span class="ds-small">Sheikh Zayed Road, Al Barsha</span>
+          <span class="ds-summary__row"><svg class="ds-ico"><use href="#i-cal"/></svg>Nov 19 – 20 (1 night)</span>
+          <span class="ds-summary__row"><svg class="ds-ico"><use href="#i-users"/></svg>2 guests</span>
+          <span class="ds-summary__row"><svg class="ds-ico"><use href="#i-bed"/></svg>Deluxe Twin Room, City view</span>
+          <span class="ds-summary__row"><svg class="ds-ico"><use href="#i-clock"/></svg>Check-in 3:00 PM</span>
+        </div>
+        <div class="ds-summary__lines"><span>Room rate</span><span>AED 705.10</span><span>Taxes</span><span>AED 38.78</span><span>Fees</span><span>AED 139.87</span></div>
+        <div class="ds-summary__total"><span>Total</span><b>AED 883.75</b></div>
+        <div class="ds-summary__lines"><span>Due now</span><span>AED 0.00</span></div>
+        <button class="ds-btn ds-btn--block" type="button">Continue to payment</button>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ================= Steps ================= -->
+  <section class="doc-sec" id="steps">
+    <h2>Booking steps</h2>
+    <p class="lead">Checkout progress in the header. Done steps get a green check, the current one is bold with <code class="mono">aria-current="step"</code>.</p>
+    <div class="stage demo">
+      <ol class="ds-steps" aria-label="Booking progress">
+        <li class="is-done"><svg class="ds-ico"><use href="#i-check-circle"/></svg>Review booking</li>
+        <li aria-current="step">Traveler details</li>
+        <li>Payment method</li>
+        <li>Confirm payment</li>
+        <li>Booking complete</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ================= Loading ================= -->
+  <section class="doc-sec" id="loading" data-cmp="skeleton">
+    <h2>Loading</h2>
+    <p class="lead">Typing dots while the agent writes, a spinner inside a step card while it fetches, skeleton cards shaped like the results they stand for, and the orb on the first screen while the workspace opens.</p>
+    <div class="stage center demo">
+      <span class="ds-dots" role="status" aria-label="Writing"><i></i><i></i><i></i></span>
+      <span class="ds-spinner" role="status" aria-label="Loading"></span>
+      <span class="ds-orb" aria-hidden="true"></span>
+    </div>
+    <div class="stage col demo">
+      <div class="ds-skel-card" style="width:100%" aria-hidden="true"><span class="ds-skel" style="min-height:150px;border-radius:16px"></span><div><span class="ds-skel" style="width:60%"></span><span class="ds-skel" style="width:40%"></span><span class="ds-skel" style="width:90%"></span><span class="ds-skel" style="width:30%"></span></div><div><span class="ds-skel"></span><span class="ds-skel" style="width:70%"></span></div></div>
+    </div>
+  </section>
+
+  <!-- ================= Strip ================= -->
+  <section class="doc-sec ds-glow" id="strip">
+    <h2>Search strip</h2>
+    <p class="lead">Shown while the agent checks availability: a headline that says what it's doing, the trip budget it's using, and a slow belt of sources with how many options each returned. Edges fade out. The belt holds two copies of the set so it loops without a jump.</p>
+    <div class="stage col center demo" style="background:transparent;align-items:center;text-align:center">
+      <h3 class="ds-display" style="font-size:32px;margin:0">Finding the best options for your stay</h3>
+      <p class="ds-body">Checking availability in <b>Dubai</b> on <b>Nov 19 – 20</b></p>
+      <span class="ds-chip"><svg class="ds-ico" style="color:var(--semantic-background-brand-default)"><use href="#i-star"/></svg>Trip budget: Upscale</span>
+      <div class="ds-strip" style="width:100%"><div class="ds-strip__belt">
+        <div class="ds-source"><div class="media-ph"><svg><use href="#i-skyline"/></svg></div><span class="ds-tag">16 options</span></div>
+        <div class="ds-source">Source A</div>
+        <div class="ds-source"><div class="media-ph"><svg><use href="#i-skyline"/></svg></div><span class="ds-tag">25 options</span></div>
+        <div class="ds-source">Source B</div>
+        <div class="ds-source"><div class="media-ph"><svg><use href="#i-skyline"/></svg></div><span class="ds-tag">23 options</span></div>
+        <div class="ds-source" aria-hidden="true"><div class="media-ph"><svg><use href="#i-skyline"/></svg></div><span class="ds-tag">16 options</span></div>
+        <div class="ds-source" aria-hidden="true">Source A</div>
+        <div class="ds-source" aria-hidden="true"><div class="media-ph"><svg><use href="#i-skyline"/></svg></div><span class="ds-tag">25 options</span></div>
+        <div class="ds-source" aria-hidden="true">Source B</div>
+        <div class="ds-source" aria-hidden="true"><div class="media-ph"><svg><use href="#i-skyline"/></svg></div><span class="ds-tag">23 options</span></div>
+      </div></div>
+    </div>
+  </section>
+
+  <!-- ================= Modal ================= -->
+  <section class="doc-sec" id="modal" data-cmp="modal">
+    <h2>Modal</h2>
+    <p class="lead">For a focused sub-task without leaving the results, such as picking a rate for one room type. Sand background, 28px radius, close at top right, Esc closes, focus returns to the opener.</p>
+    <div class="stage center"><button class="ds-btn" type="button" id="openModal">Open room rates</button></div>
+    <template id="modalTpl">
+      <div class="ds-scrim" data-close>
+        <div class="ds-modal ds-anim-pop" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+          <div class="ds-modal__head"><svg class="ds-ico"><use href="#i-bed"/></svg><span id="mTitle">Rooms for November 19 – 20, 2026</span><button class="ds-btn ds-btn--ghost ds-btn--icon ds-btn--sm" type="button" aria-label="Close" data-close><svg class="ds-ico"><use href="#i-x"/></svg></button></div>
+          <div class="ds-rates">
+            <div class="ds-rates__row"><div class="ds-tags"><span class="ds-tag ds-tag--orange">Only 5 left</span><span class="ds-tag ds-tag--pink">Free cancellation</span></div><div class="ds-rates__policy"><span><b>Full refund</b> before Nov 18</span></div><div class="ds-price"><span class="ds-price__night">AED 705.10 <small>/night</small></span><span class="ds-price__total">AED 883.75 <small>total</small></span></div><div class="ds-btn-row"><button class="ds-btn ds-btn--tonal ds-btn--sm" type="button">Add to trip</button><button class="ds-btn ds-btn--sm" type="button">Book this rate</button></div></div>
+          </div>
+        </div>
+      </div>
+    </template>
+  </section>
+
+  <!-- ================= Shell ================= -->
+  <section class="doc-sec" id="shell" data-cmp="rail">
+    <h2>App shell</h2>
+    <p class="lead">Icon rail, then the chat column (40% of the screen in the app), then the workspace where step cards, results and the hotel page appear. On phones the chat stacks above the workspace and the rail hides.</p>
+    <div class="stage" style="padding:0;border:0">
+      <div class="shell">
+        <nav class="ds-rail" aria-label="App">
+          <button type="button" aria-current="page" aria-label="Trip"><svg class="ds-ico"><use href="#i-home"/></svg></button>
+          <hr>
+          <button type="button" aria-label="Destinations"><svg class="ds-ico"><use href="#i-globe"/></svg></button>
+          <button type="button" aria-label="Saved"><svg class="ds-ico"><use href="#i-heart"/></svg></button>
+          <button type="button" aria-label="Call"><svg class="ds-ico"><use href="#i-phone"/></svg></button>
+          <button type="button" aria-label="Itinerary"><svg class="ds-ico"><use href="#i-list"/></svg></button>
+        </nav>
+        <div class="ds-chatpanel" style="justify-content:space-between">
+          <div style="display:flex;flex-direction:column;gap:16px">
+            <div class="ds-msg ds-msg--user"><div class="ds-msg__bubble">Help me find hotels in Dubai</div></div>
+            <div class="ds-msg"><div><b>Dubai</b> has everything from beachfront resorts to practical city hotels. <span class="ds-msg__ask">What dates are you considering, and who's travelling?</span></div><span class="ds-msg__time">a few seconds ago</span></div>
+          </div>
+          <form class="ds-composer" onsubmit="return false"><label class="ds-sr" for="ask2">Message</label><input id="ask2" placeholder="Ask me anything"><button class="ds-btn ds-btn--icon ds-btn--sm" type="submit" aria-label="Send"><svg class="ds-ico"><use href="#i-send"/></svg></button></form>
+        </div>
+        <div class="shell-main">
+          <div class="ds-step" style="width:min(100%,340px)"><div class="ds-step__head"><svg class="ds-ico"><use href="#i-pin"/></svg>Destination</div><div class="ds-step__body"><div class="ds-field"><label class="ds-label" for="dst">Where to?</label><input class="ds-input" id="dst" value="Dubai"></div></div><div class="ds-btn-row"><button class="ds-btn" type="button">Confirm</button><button class="ds-btn ds-btn--ghost" type="button">Cancel</button></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= Rules ================= -->
+  <section class="doc-sec" id="rules">
+    <h2>Usage rules</h2>
+    <p class="lead">What keeps screens built from this library looking like the reference instead of drifting.</p>
+    <div class="donts">
+      <div><b>One primary per card</b>If a card needs two strong actions, the second is tonal.</div>
+      <div><b>Tint separates, shadow floats</b>Put white on sky-50 or sand-100 to group. Use shadow only for toasts, modals and the composer.</div>
+      <div><b>Brand colour is for action</b>Buttons, selected states, links, the ask sentence. Not for headings or decoration.</div>
+      <div><b>Tag tones mean something</b>Orange is scarcity, pink is cancellation, blue is payment, green is inclusion. Don't pick a tone for looks.</div>
+      <div><b>Never raw values in components</b>Use a cmp- token, or a sys- token when no component token exists. Add a token before adding a hex.</div>
+      <div><b>Show both prices</b>Nightly and total together, with what the total includes.</div>
+      <div><b>Agent changes get a toast</b>Anything the agent edits on the trip shows a toast and a status line in the chat.</div>
+      <div><b>Motion only for arrivals and waiting</b>No hover lifts or scroll reveals. Respect reduced motion.</div>
+    </div>
+  </section>
+</main>
+</div>
+
+<script>
+(() => {
+  const T = window.DS_TOKENS, $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+  const esc = s => s.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+
+  // Flatten a token group into [path, value]
+  const flat = (o, p = []) => Object.entries(o).flatMap(([k, v]) => k.startsWith('$') ? [] : (v && typeof v === 'object' && '$value' in v) ? [[[...p, k], v]] : (v && typeof v === 'object') ? flat(v, [...p, k]) : []);
+
+  // Counts
+  const n = k => flat(T[k]).length;
+  $('#tokCounts').textContent = `${n('primitive')} primitive, ${n('semantic')} semantic and ${n('component')} component tokens, plus ${Object.keys(T.themes).length} theme (al-hateem) overriding ${flat(T.themes['al-hateem']).length} semantic tokens.`;
+
+  // Colour ramps
+  const ramps = T.primitive.color;
+  $('#ramps').innerHTML = Object.entries(ramps).filter(([k]) => k !== 'white').map(([fam, steps]) => {
+    const cells = flat(steps).map(([p, v]) => {
+      const hex = v.$value, dark = parseInt(p[0]) >= 500;
+      return `<div class="c" style="background:${hex};color:${dark ? '#fff' : 'var(--semantic-text-primary)'}"><span>${p[0]}</span><span>${hex}</span></div>`;
+    }).join('');
+    return `<div class="ramp"><span class="nm">${fam}</span>${cells}</div>`;
+  }).join('');
+
+  // Semantic table (live)
+  const semRows = () => '<tr><th></th><th>Token</th><th>Points to</th><th>Value now</th></tr>' + flat(T.semantic).filter(([, v]) => v.$type === 'color').map(([p, v]) => {
+    const name = '--semantic-' + p.join('-'), theme = document.documentElement.dataset.theme;
+    let ref = v.$value;
+    if (theme) { const o = flat(T.themes[theme]).find(([q]) => q.join('.') === p.join('.')); if (o) ref = o[1].$value; }
+    return `<tr><td><span class="sw" style="background:var(${name})"></span></td><td><code>semantic.${p.join('.')}</code></td><td><code>${esc(ref)}</code></td><td><code>${css(name).replace(/var\(--primitive-color-([a-z]+)-(\w+)\)/, '$1.$2')}</code></td></tr>`;
+  }).join('');
+  const drawSem = () => { $('#semTable').innerHTML = semRows(); };
+  drawSem();
+
+  // Spacing & radius
+  $('#spaceBoxes').innerHTML = flat(T.primitive.space).filter(([p]) => +p[0] > 0).map(([p, v]) => `<figure><div class="b" style="width:${v.$value};height:${v.$value}"></div>${p[0]}</figure>`).join('');
+  $('#radiusBoxes').innerHTML = flat(T.semantic.radius).map(([p, v]) => `<figure><div class="b" style="width:72px;height:56px;border-radius:var(--semantic-radius-${p[0]})"></div>${p[0]}<br>${esc(v.$value.replace('{primitive.radius.', '').replace('}', ''))}</figure>`).join('');
+
+  // Icons
+  $('#iconGrid').innerHTML = $$('symbol').filter(s => s.id !== 'i-skyline').map(s => `<figure style="margin:0;width:72px;text-align:center;font:11px var(--primitive-font-family-mono);color:var(--semantic-text-muted)"><svg class="ds-ico" style="width:20px;height:20px;color:var(--semantic-text-primary)"><use href="#${s.id}"/></svg><br>${s.id.slice(2)}</figure>`).join('');
+
+  // Calendar
+  const cal = $('#calDemo'); let a = new Date(2026, 10, 19), b = new Date(2026, 10, 20); const today = new Date(2026, 10, 17);
+  const month = (y, m) => {
+    const first = new Date(y, m, 1).getDay(), days = new Date(y, m + 1, 0).getDate();
+    let cells = '', d = 1 - first;
+    for (let w = 0; w < 6 && d <= days; w++) {
+      cells += '<tr>';
+      for (let i = 0; i < 7; i++, d++) {
+        if (d < 1 || d > days) { cells += '<td></td>'; continue; }
+        const dt = new Date(y, m, d), t = +dt, past = dt < today;
+        const cls = [b && t > +a && t < +b ? 'is-range' : '', t === +a ? 'is-start' : '', b && t === +b ? 'is-end' : ''].filter(Boolean).join(' ');
+        cells += `<td${cls ? ` class="${cls}"` : ''}><button type="button" data-t="${t}"${past ? ' disabled' : ''} aria-label="${dt.toDateString()}"${cls.includes('is-') && !cls.includes('range') ? ' aria-pressed="true"' : ''}>${d}</button></td>`;
+      }
+      cells += '</tr>';
+    }
+    const name = new Date(y, m, 1).toLocaleString('en', { month: 'long', year: 'numeric' });
+    return `<div><div class="ds-cal__head"><span>${name}</span>${m === 11 ? '<span class="ds-cal__nav"><button class="ds-btn ds-btn--ghost ds-btn--icon ds-btn--sm" type="button" aria-label="Previous month"><svg class="ds-ico"><use href="#i-left"/></svg></button><button class="ds-btn ds-btn--ghost ds-btn--icon ds-btn--sm" type="button" aria-label="Next month"><svg class="ds-ico"><use href="#i-right"/></svg></button></span>' : ''}</div><table><thead><tr>${['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'].map(x => `<th scope="col">${x}</th>`).join('')}</tr></thead><tbody>${cells}</tbody></table></div>`;
+  };
+  const drawCal = () => { cal.innerHTML = month(2026, 10) + month(2026, 11); };
+  drawCal();
+  cal.addEventListener('click', e => {
+    const btn = e.target.closest('button[data-t]'); if (!btn) return; const t = new Date(+btn.dataset.t);
+    if (!a || b) { a = t; b = null; } else if (t > a) b = t; else { a = t; }
+    drawCal();
+  });
+
+  // Code snippets from live demos (calendar is drawn first so it's included)
+  const dedent = h => { const lines = h.replace(/^\n+|\s+$/g, '').split('\n'); const m = Math.min(...lines.filter(l => l.trim()).map(l => l.match(/^ */)[0].length)); return lines.map(l => l.slice(m)).join('\n'); };
+  const pretty = h => h.replace(/></g, '>\n<').replace(/\n<\/(span|b|small|button|label|a)>/g, '</$1>');
+  $$('.demo').forEach(st => {
+    const html = dedent(st.innerHTML.replace(/ style="[^"]*(max-width|width:100%)[^"]*"/g, ''));
+    const d = document.createElement('details'); d.className = 'code';
+    d.innerHTML = `<summary>HTML <button class="copy" type="button">Copy</button></summary><pre></pre>`;
+    $('pre', d).textContent = html.length > 1800 && !html.includes('\n<') ? pretty(html) : html;
+    st.after(d);
+  });
+  document.addEventListener('click', e => {
+    const c = e.target.closest('.copy'); if (!c) return; e.preventDefault();
+    const txt = c.closest('details').querySelector('pre').textContent;
+    (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(() => { c.textContent = 'Copied'; setTimeout(() => c.textContent = 'Copy', 1400); }).catch(() => { c.textContent = 'Select and copy'; });
+  });
+
+  // Component token lists
+  $$('[data-cmp]').forEach(sec => {
+    const key = sec.dataset.cmp, rows = T.component[key] ? flat(T.component[key]) : []; if (!rows.length) return;
+    const d = document.createElement('details'); d.className = 'toks';
+    d.innerHTML = `<summary>${rows.length} component tokens: component.${key}.*</summary><table class="t"><tr><th>Token</th><th>Points to</th></tr>${rows.map(([p, v]) => `<tr><td><code>--component-${key}-${p.join('-')}</code></td><td><code>${esc(String(v.$value))}</code></td></tr>`).join('')}</table>`;
+    sec.appendChild(d);
+  });
+
+  // Behaviour for demos
+  document.addEventListener('click', e => {
+    const t = e.target.closest('.ds-tier'); if (t) { $$('.ds-tier', t.parentElement).forEach(x => x.setAttribute('aria-pressed', x === t)); }
+    const ch = e.target.closest('.ds-chip[aria-pressed], .ds-hotel__fav'); if (ch) ch.setAttribute('aria-pressed', ch.getAttribute('aria-pressed') !== 'true');
+    const tc = e.target.closest('.ds-toast__close'); if (tc) { const toast = tc.closest('.ds-toast'); toast.style.display = 'none'; setTimeout(() => toast.style.display = '', 1500); }
+    const sp = e.target.closest('.ds-stepper button'); if (sp) {
+      const w = sp.parentElement, o = $('output', w), [dn, up] = $$('button', w), v = +o.value + (sp === up ? 1 : -1);
+      o.value = Math.min(+w.dataset.max, Math.max(+w.dataset.min, v)); dn.disabled = +o.value <= +w.dataset.min; up.disabled = +o.value >= +w.dataset.max;
+    }
+    const th = e.target.closest('[data-theme-set]'); if (th) {
+      const v = th.dataset.themeSet; if (v) document.documentElement.dataset.theme = v; else delete document.documentElement.dataset.theme;
+      $$('[data-theme-set]').forEach(x => x.setAttribute('aria-pressed', x === th)); drawSem();
+    }
+  });
+  $$('textarea[data-counter]').forEach(t => t.addEventListener('input', () => { $('#' + t.dataset.counter).textContent = `${t.value.length}/${t.maxLength} characters`; }));
+  $('#replayPop').addEventListener('click', () => { const p = $('#popTarget'); p.classList.remove('ds-anim-pop'); void p.offsetWidth; p.classList.add('ds-anim-pop'); });
+
+  // Modal
+  let opener = null;
+  const close = () => { const s = $('.ds-scrim'); if (s) s.remove(); if (opener) opener.focus(); };
+  $('#openModal').addEventListener('click', e => {
+    opener = e.currentTarget; document.body.appendChild($('#modalTpl').content.cloneNode(true));
+    const s = $('.ds-scrim'); $('[data-close].ds-btn', s).focus();
+    s.addEventListener('click', ev => { if (ev.target === s || ev.target.closest('.ds-btn[data-close]')) close(); });
+  });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+})();
+</script>
+</body>
+</html>

@@ -15,8 +15,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Guide.ai component library</title>
 <meta name="description" content="Tokens and components of the Guide.ai design system, rendered live from ds.css.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;600&family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="ds.css?v=43">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="ds.css?v=52">
 <style>
 /* Page layout only. Every component below is the real ds.css class used in the product. */
 body{height:auto;background:var(--sys-color-bg-canvas)}
@@ -97,7 +97,7 @@ section.lib>p.lead{color:var(--sys-color-text-secondary);font-size:var(--sys-fon
   </section>
 
   <!-- TYPE -->
-  <section class="lib" id="type"><h2>Typography</h2><p class="lead">Lato for Latin text and Noto Kufi Arabic for Arabic, so both scripts share one rhythm. Headings are semibold in the darkest grey.</p>
+  <section class="lib" id="type"><h2>Typography</h2><p class="lead">Lato for Latin text and Dubai for Arabic, so both scripts share one rhythm. Headings are semibold in the darkest grey.</p>
     <div class="spec"><header><h3>Type scale</h3><code>--sys-font-size-xs … --sys-font-size-xl</code></header><div class="stage col"><div class="typescale">
       <div><small>Display · 40/700</small><span style="font-size:40px;font-weight:700;color:var(--sys-color-text-primary)">Register your company</span></div>
       <div><small>Title · 20/650</small><span style="font-size:var(--sys-font-size-xl);font-weight:700">Let's set up your company</span></div>
@@ -124,7 +124,7 @@ section.lib>p.lead{color:var(--sys-color-text-secondary);font-size:var(--sys-fon
   </section>
 
   <!-- BUTTONS -->
-  <section class="lib" id="buttons"><h2>Buttons</h2><p class="lead">One shape: 8px corners, 14px medium text. One primary per view, filled with the brand colour. Secondary buttons sit on a light grey surface, so they read as a lighter choice than primary without needing a border. An outline button is the white option with a grey border.</p>
+  <section class="lib" id="buttons"><h2>Buttons</h2><p class="lead">One shape: 8px corners, 14px medium text, three heights (32, 36 and 40). One primary per view, filled with the brand colour. Secondary buttons sit on a light grey surface, so they read as a lighter choice than primary without needing a border. An outline button is the white option with a grey border.</p>
     <div class="spec"><header><h3>Variants</h3><code>.btn · .primary · .secondary · .neutral · .ghost · .danger · .linkbtn</code></header><div class="stage">
       <div class="cell"><small>Primary</small><button class="btn primary">Continue</button></div>
       <div class="cell"><small>Secondary</small><button class="btn secondary">I'll change it</button></div>
@@ -136,13 +136,20 @@ section.lib>p.lead{color:var(--sys-color-text-secondary);font-size:var(--sys-fon
       <div class="cell"><small>Link</small><button class="linkbtn">Search all activities</button></div>
       <div class="cell"><small>Small</small><button class="btn primary sm">+ Add</button></div>
       <div class="cell"><small>Disabled</small><button class="btn primary" disabled>Continue</button></div></div>
+    <div class="spec"><header><h3>Sizes</h3><code>.btn.sm 32 · .btn 36 · .btn.lg 40 · touch 44</code></header><div class="stage">
+      <div class="cell"><small>Small · 32</small><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><button class="btn primary sm">Continue</button><button class="btn secondary sm">Edit</button></div></div>
+      <div class="cell"><small>Medium · 36 (default)</small><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><button class="btn primary">Continue</button><button class="btn secondary">Edit</button></div></div>
+      <div class="cell"><small>Large · 40</small><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><button class="btn primary lg">Continue</button><button class="btn secondary lg">Edit</button></div></div>
+      <div class="cell"><small>Icon · 32 / 36 / 40</small><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><button class="btn icon sm" aria-label="More options"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg></button><button class="btn icon" aria-label="More options"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg></button><button class="btn icon lg" aria-label="More options"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg></button></div></div>
+      <div class="cell"><small>Next to a field · 36</small><div style="display:flex;gap:8px;align-items:center"><input type="text" value="Meridian Labs LLC" aria-label="Company name" style="width:170px"><button class="btn primary">Check</button></div></div>
+      <div class="notes"><div><b>Scale</b><p>32, 36 and 40 px, the same steps as the fields, so a button beside a 36px input lines up. Component tokens: <code>--comp-button-height-sm</code>, <code>-md</code>, <code>-lg</code>, <code>-touch</code>.</p></div><div><b>How it is built</b><p>A fixed minimum height, zero vertical padding and a centred label. Height never depends on line-height or font size, so every variant of one size is the same height.</p></div></div></div>
     <div class="spec"><header><h3>Surfaces</h3><code>--sys-color-action-secondary-bg · --sys-color-action-neutral-bg · --sys-color-brand-subtle</code></header><div class="stage">
       <div class="cell"><small>Secondary surface</small><button class="btn secondary">Add top 3</button><button class="btn secondary sm">Edit</button></div>
       <div class="cell"><small>Neutral surface</small><button class="btn neutral">Back</button><button class="btn neutral sm">Details</button></div>
       <div class="cell"><small>Button group</small><div class="btngroup" role="group" aria-label="View"><button class="btn" aria-pressed="true">Day</button><button class="btn" aria-pressed="false">Week</button><button class="btn" aria-pressed="false">Month</button></div></div>
       <div class="cell"><small>Icon button</small><button class="btn icon" aria-label="More options"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg></button></div></div>
       <div class="notes"><div><b>Surface tokens</b><p>Secondary uses light grey (<code>--sys-color-action-secondary-bg</code>) with dark text. Neutral is a lighter grey with a 1px border (<code>--sys-color-action-neutral-bg</code>). Blue tint (<code>--sys-color-brand-subtle</code>) is kept for selected states. All have a hover step and a dark-theme value.</p></div><div><b>Rule</b><p>One primary per view. Use secondary for the second-best action next to it, outline or neutral for cancel and back.</p></div></div></div>
-      <div class="notes"><div><b>Use</b><p>Primary moves the flow forward. Danger is only for irreversible actions, and gets a distinct label ("Submit application", never "OK").</p></div><div><b>Accessibility</b><p>36px minimum height, 44px on touch. Focus shows a 2px blue outline.</p></div></div></div>
+      <div class="notes"><div><b>Use</b><p>Primary moves the flow forward. Danger is only for irreversible actions, and gets a distinct label ("Submit application", never "OK").</p></div><div><b>Accessibility</b><p>32, 36 or 40px tall, 44px on touch screens. Focus shows a 2px outline in the brand colour.</p></div></div></div>
   </section>
 
   <!-- CHIPS -->
@@ -168,7 +175,7 @@ section.lib>p.lead{color:var(--sys-color-text-secondary);font-size:var(--sys-fon
       <div class="f w320 invalid"><label class="fl" for="c2">Number of shares</label><input id="c2" type="number" value="50" aria-invalid="true"><div class="err">⚠ <span>That makes USD 500. The minimum is USD 1,000.</span></div></div>
       <div class="f w320"><label class="fl" for="c3">Nominal value per share</label><span class="suffix"><input id="c3" type="number" value="10"><span>USD</span></span></div>
       <div class="f w320"><label class="fl" for="c4">Phone number</label><div class="phone"><select aria-label="Country code"><option>🇦🇪 +971</option></select><input id="c4" type="tel" placeholder="50 123 4567"></div></div>
-      <div class="f w320"><label class="fl" for="c5">Name in Arabic</label><input id="c5" type="text" dir="rtl" lang="ar" value="ميريديان لابز ذ.م.م"><div class="hint">Right-to-left input in Noto Kufi Arabic</div></div>
+      <div class="f w320"><label class="fl" for="c5">Name in Arabic</label><input id="c5" type="text" dir="rtl" lang="ar" value="ميريديان لابز ذ.م.م"><div class="hint">Right-to-left input in Dubai</div></div>
       <div class="f w320"><label class="fl" for="c6">Description of proposed activities</label><textarea id="c6">We build software and IT services for small businesses</textarea><div class="hint">9 / 2,000 words</div></div></div></div>
   </section>
 
@@ -242,7 +249,7 @@ section.lib>p.lead{color:var(--sys-color-text-secondary);font-size:var(--sys-fon
 
   <!-- RAIL -->
   <section class="lib" id="rail"><h2>Step rail</h2><p class="lead">A white sidebar keeps progress visible. Each step has a bi-colour 3D icon (a front face, a light face and a shaded side, all flat fills). Each step has its own colour, so the list scans quickly. Done steps show a green tick, and the current step sits on a white tile with bold text.</p>
-    <div class="spec"><header><h3>Progressive disclosure</h3><code>.rail · .dot</code></header><div class="stage"><aside class="rail" style="display:flex;position:static;width:260px;border-radius:var(--sys-radius-container)"><div class="brand"><span class="logo" aria-hidden="true">G</span><span>Guide<span class="dotai">.ai</span></span></div><div><h4>Your application</h4><ol style="margin-top:8px"><li><button><span class="dot done"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>Company</button></li><li><button aria-current="step"><span class="dot ic s-acts now"><svg class="duo" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><rect class="a" x="3" y="8" width="18" height="12" rx="2"/><path class="c" d="M9 8V6a1.5 1.5 0 0 1 1.5-1.5h3A1.5 1.5 0 0 1 15 6v2h-1.8V6.3h-2.4V8z"/><path class="b" d="M3 13h18v-1.5H3z"/></svg></span>Activities</button></li><li><button disabled><span class="dot ic s-cap"><svg class="duo" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path class="b" d="M13 3a9 9 0 0 1 8 8h-8z"/><path class="a" d="M11 5.2A8 8 0 1 0 19 13h-8z"/><path class="c" d="M11 13h8a8 8 0 0 1-2.4 5.7z"/></svg></span>Share capital</button></li><li><button disabled><span class="dot ic s-mem"><svg class="duo" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle class="b" cx="16" cy="8" r="3"/><path class="b" d="M11.5 20a4.5 4.5 0 0 1 9 0z"/><circle class="a" cx="9" cy="9" r="3.5"/><path class="a" d="M2.5 21a6.5 6.5 0 0 1 13 0z"/></svg></span>Members</button></li></ol></div></aside></div></div>
+    <div class="spec"><header><h3>Progressive disclosure</h3><code>.rail · .dot</code></header><div class="stage"><aside class="rail" style="display:flex;position:static;width:260px;border-radius:var(--sys-radius-container)"><div class="brand"><span class="logo" aria-hidden="true">G</span><span>Guide<span class="dotai">.ai</span></span></div><div><h4>Your application</h4><ol style="margin-top:8px"><li><button><span class="dot done"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>Company</button></li><li><button aria-current="step"><span class="dot ic s-acts now"><svg class="duo" width="22" height="22" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M224,118.31V200a8,8,0,0,1-8,8H40a8,8,0,0,1-8-8V118.31h0A191.14,191.14,0,0,0,128,144,191.08,191.08,0,0,0,224,118.31Z" opacity="0.2"/><path d="M104,112a8,8,0,0,1,8-8h32a8,8,0,0,1,0,16H112A8,8,0,0,1,104,112ZM232,72V200a16,16,0,0,1-16,16H40a16,16,0,0,1-16-16V72A16,16,0,0,1,40,56H80V48a24,24,0,0,1,24-24h48a24,24,0,0,1,24,24v8h40A16,16,0,0,1,232,72ZM96,56h64V48a8,8,0,0,0-8-8H104a8,8,0,0,0-8,8ZM40,72v41.62A184.07,184.07,0,0,0,128,136a184,184,0,0,0,88-22.39V72ZM216,200V131.63A200.25,200.25,0,0,1,128,152a200.19,200.19,0,0,1-88-20.36V200H216Z"/></svg></span>Activities</button></li><li><button disabled><span class="dot ic s-cap"><svg class="duo" width="22" height="22" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M96,37.5v72l-62.4,36A96,96,0,0,1,96,37.5Z" opacity="0.2"/><path d="M100,116.43a8,8,0,0,0,4-6.93v-72A8,8,0,0,0,93.34,30,104.06,104.06,0,0,0,25.73,147a8,8,0,0,0,4.52,5.81,7.86,7.86,0,0,0,3.35.74,8,8,0,0,0,4-1.07ZM88,49.62v55.26L40.12,132.51C40,131,40,129.48,40,128A88.12,88.12,0,0,1,88,49.62ZM128,24a8,8,0,0,0-8,8v91.82L41.19,169.73a8,8,0,0,0-2.87,11A104,104,0,1,0,128,24Zm0,192a88.47,88.47,0,0,1-71.49-36.68l75.52-44a8,8,0,0,0,4-6.92V40.36A88,88,0,0,1,128,216Z"/></svg></span>Share capital</button></li><li><button disabled><span class="dot ic s-mem"><svg class="duo" width="22" height="22" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M136,108A52,52,0,1,1,84,56,52,52,0,0,1,136,108Z" opacity="0.2"/><path d="M117.25,157.92a60,60,0,1,0-66.5,0A95.83,95.83,0,0,0,3.53,195.63a8,8,0,1,0,13.4,8.74,80,80,0,0,1,134.14,0,8,8,0,0,0,13.4-8.74A95.83,95.83,0,0,0,117.25,157.92ZM40,108a44,44,0,1,1,44,44A44.05,44.05,0,0,1,40,108Zm210.14,98.7a8,8,0,0,1-11.07-2.33A79.83,79.83,0,0,0,172,168a8,8,0,0,1,0-16,44,44,0,1,0-16.34-84.87,8,8,0,1,1-5.94-14.85,60,60,0,0,1,55.53,105.64,95.83,95.83,0,0,1,47.22,37.71A8,8,0,0,1,250.14,206.7Z"/></svg></span>Members</button></li></ol></div></aside></div></div>
   </section>
 
   <!-- SAAS -->
@@ -299,7 +306,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-copy]');if
 const REACT={
 setup:`// main.jsx: load the design system once, at the app root
 import "./ds.css";
-// Lato and Noto Kufi Arabic come from Google Fonts (see the <link> in prototype.html).
+// Lato and Dubai come from Google Fonts (see the <link> in prototype.html).
 // Every snippet below is plain JSX that uses the ds.css classes shown in each header.
 // Colours are Radix Colors (indigo, slate) and ds.css also defines shadcn/ui's variables
 // (--background, --primary, --muted, --ring, --radius), so shadcn components pick up the theme.
@@ -316,7 +323,8 @@ export function LinkButton(props) {
 }
 
 // Usage
-// variant: "primary" | "secondary" | "neutral" | "ghost" | "danger" (omit for outline)   size: "sm"
+// variant: "primary" | "secondary" | "neutral" | "ghost" | "danger" (omit for outline)
+// size: "sm" (32px) | omit for 36px | "lg" (40px)
 <Button variant="secondary">I'll change it</Button>
 <Button variant="primary">Continue</Button>
 <Button>Skip</Button>
@@ -530,7 +538,7 @@ export function PhoneField({ id, label, codes, ...input }) {
 <Field id="shares" label="Number of shares" type="number" error="That makes USD 500. The minimum is USD 1,000." />
 <Field id="nominal" label="Nominal value per share" type="number" suffix="USD" />
 <PhoneField id="phone" label="Phone number" codes={["🇦🇪 +971"]} placeholder="50 123 4567" />
-<Field id="name-ar" label="Name in Arabic" dir="rtl" lang="ar" hint="Right-to-left input in Noto Kufi Arabic" />
+<Field id="name-ar" label="Name in Arabic" dir="rtl" lang="ar" hint="Right-to-left input in Dubai" />
 <Field as="textarea" id="desc" label="Description of proposed activities" hint="9 / 2,000 words" />`,
 
 "badges:0":`// tone: "ok" | "warn" | "bad" | "ai"   (omit for the neutral badge)
@@ -875,7 +883,7 @@ export function OutcomeCard({ title, reference, status, steps }) {
   );
 }`,
 
-"rail:0":`// icons: one two-tone 3D icon per step. Give each .dot a class like "s-acts" to pick its hue.
+"rail:0":`// icons: one Phosphor duotone icon per step (MIT, phosphoricons.com), drawn in two tones of the brand colour.
 // current: zero-based index of the active step. Earlier steps show a check, later ones are disabled.
 export function StepRail({ steps, icons, current }) {
   return (

@@ -1,0 +1,8 @@
+/* Baseline resets and link colours. */
+:root{color-scheme:light}
+body{margin:0;font-family:var(--font-sans);color:var(--text-body-primary);background:var(--surface-primary);-webkit-font-smoothing:antialiased}
+*{text-wrap:pretty}
+a{color:var(--text-action-primary);text-decoration:none}
+a:hover{color:var(--primary-brand);text-decoration:underline}
+a:active{color:var(--primary-dark)}
+:focus-visible{outline:none;box-shadow:var(--focus-ring-brand)}

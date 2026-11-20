@@ -1,0 +1,1732 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="_ds/core-ui-design-system-4a51f803-7e76-4b40-9f67-9a3c280aefe1/tokens/fonts.css">
+  <link rel="stylesheet" href="_ds/core-ui-design-system-4a51f803-7e76-4b40-9f67-9a3c280aefe1/tokens/fig-tokens.css">
+  <link rel="stylesheet" href="_ds/core-ui-design-system-4a51f803-7e76-4b40-9f67-9a3c280aefe1/tokens/typography.css">
+  <link rel="stylesheet" href="_ds/core-ui-design-system-4a51f803-7e76-4b40-9f67-9a3c280aefe1/tokens/shadows.css">
+  <link rel="stylesheet" href="_ds/core-ui-design-system-4a51f803-7e76-4b40-9f67-9a3c280aefe1/tokens/base.css">
+  <link rel="stylesheet" href="_ds/core-ui-design-system-4a51f803-7e76-4b40-9f67-9a3c280aefe1/styles.css">
+  <script src="_ds/core-ui-design-system-4a51f803-7e76-4b40-9f67-9a3c280aefe1/_ds_bundle.js"></script>
+  <script src="./image-slot.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <style>
+    body { margin:0; background:var(--surface-secondary); font-family:var(--font-sans),Inter,sans-serif; color:var(--text-body-primary); -webkit-font-smoothing:antialiased; }
+    a { color:var(--text-action-primary); text-decoration:none; }
+    :root {
+      --blue-50:#EFF8F6; --blue-100:#D4EEE9; --blue-200:#A9DCD3; --blue-300:#72C3B6; --blue-400:#3BA697;
+      --blue-500:#168B7D; --blue-600:#0F766E; --blue-700:#0C5F58; --blue-800:#0E4C47; --blue-900:#0F3F3B; --blue-950:#062926;
+      --primary-transparent:rgb(15,118,110); --primary-transparent-dark:rgb(15,118,110);
+      --surface-action-primary-disabled:rgb(15,118,110); --text-action-primary-disabled:rgb(15,118,110);
+    }
+    a:hover { color:var(--blue-700); }
+    * { box-sizing:border-box; }
+    input, textarea, select, button { font-family:var(--font-sans),Inter,sans-serif; }
+    input::placeholder, textarea::placeholder { color:var(--text-neutral-placeholder); }
+    button:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-visible, [role="button"]:focus-visible {
+      outline:none; box-shadow:0 0 0 2px var(--border-action-primary-solid), 0 0 0 6px rgba(15,118,110,0.28);
+    }
+    @media (pointer: coarse) { button, select, [role="button"] { min-height:44px; } }
+    @keyframes ahtRise { from { opacity:0; transform:translateY(18px); } to { opacity:1; transform:none; } }
+    @keyframes ahtPanel { from { opacity:0; transform:translateY(16px) scale(.985); } to { opacity:1; transform:none; } }
+    @keyframes ahtZoom { from { transform:scale(1.06); } to { transform:scale(1); } }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration:.01ms !important; animation-delay:0ms !important; transition-duration:.01ms !important; } }
+    @keyframes cuiUp { from { opacity:0; transform:translateY(6px); } to { opacity:1; transform:none; } }
+    @keyframes cuiFade { from { opacity:0; } to { opacity:1; } }
+    @keyframes cuiBlink { 0%,100% { opacity:.3; } 50% { opacity:1; } }
+    @keyframes cuiSpin { to { transform:rotate(360deg); } }
+    @keyframes cuiPop { 0% { transform:scale(.4); opacity:0; } 60% { transform:scale(1.08); opacity:1; } 100% { transform:scale(1); opacity:1; } }
+    @keyframes cuiRing { 0% { transform:scale(.6); opacity:.55; } 100% { transform:scale(1.9); opacity:0; } }
+    @keyframes cuiDraw { to { stroke-dashoffset:0; } }
+    @keyframes cuiRise { from { opacity:0; transform:translateY(14px); } to { opacity:1; transform:none; } }
+  </style>
+</helmet>
+
+<div style="width:100%;overflow-x:hidden;">
+
+  <header style="position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:16px 32px;background:var(--surface-primary);border-bottom:1px solid var(--border-secondary);">
+    <div style="display:flex;align-items:center;gap:10px;">
+      <span style="width:28px;height:28px;border-radius:8px;background:var(--surface-action-primary-default);display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M6 20V11a6 6 0 0 1 12 0v9" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"></path>
+          <path d="M12 20v-5.5" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"></path>
+          <path d="M3.5 20h17" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"></path>
+        </svg>
+      </span>
+      <span style="font-size:16px;font-weight:600;">Al Hateem Tours</span>
+      <x-import component-from-global-scope="CoreUIDesignSystem_4a51f8.Badge" label="AI concierge" color="brand" badge-style="subtle" size="sm" hint-size="auto,21px"></x-import>
+    </div>
+    <nav style="display:flex;align-items:center;gap:20px;">
+      <a href="#journeys" style="font-size:12px;font-weight:500;color:var(--text-body-secondary);">Journeys</a>
+      <a href="#how" style="font-size:12px;font-weight:500;color:var(--text-body-secondary);">How it works</a>
+      <a href="#travel-for" style="font-size:12px;font-weight:500;color:var(--text-body-secondary);">Travel types</a>
+      <span onClick="{{ openBlank }}" style="display:inline-flex;">
+        <x-import component-from-global-scope="CoreUIDesignSystem_4a51f8.Button" label="Plan with AI" size="md" hierarchy="primary" hint-size="auto,36px"></x-import>
+      </span>
+    </nav>
+  </header>
+
+  <section style="padding:56px 32px 64px;background:var(--surface-primary);border-bottom:1px solid var(--border-secondary);">
+    <div style="max-width:1200px;margin:0 auto;display:flex;flex-wrap:wrap;gap:48px;align-items:center;">
+      <div style="flex:1 1 440px;min-width:0;">
+        <div style="font-size:12px;font-weight:600;letter-spacing:0.08em;color:var(--text-action-primary);margin-bottom:16px;">AI travel concierge</div>
+        <h1 style="font-size:48px;font-weight:600;line-height:1.1;letter-spacing:-0.02em;margin:0 0 16px;text-wrap:pretty;">Tell us where you want to go. We'll plan the rest.</h1>
+        <p style="margin:0 0 28px;font-size:16px;line-height:1.5;color:var(--text-body-secondary);max-width:36em;">Your AI travel concierge for holidays, Umrah, Hajj and meaningful journeys — across Kashmir, Kerala, Rajasthan, the Gulf and Iraq.</p>
+
+        <div style="background:var(--surface-primary);border-radius:12px;box-shadow:inset 0 0 0 1px var(--card-border-default),var(--shadow-sm);padding:16px;">
+          <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;">
+            <input value="{{ heroDraft }}" onChange="{{ onHeroChange }}" onKeyDown="{{ onHeroKeyDown }}" placeholder="Where would you like to go?" style="flex:1 1 240px;min-width:0;height:48px;padding:12px;border:none;box-shadow:inset 0 0 0 1px var(--border-primary);border-radius:8px;font-size:12px;color:var(--text-body-primary);background:var(--surface-primary);outline:none;" />
+            <span onClick="{{ startFromHero }}" style="display:inline-flex;">
+              <x-import component-from-global-scope="CoreUIDesignSystem_4a51f8.Button" label="Start planning" size="lg" hierarchy="primary" trailing-icon="IconArrowRight" hint-size="auto,44px"></x-import>
+            </span>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:6px;padding-top:12px;">
+            <span style="font-size:12px;font-weight:400;color:var(--text-neutral-tertiary);">Try one of these.</span>
+            <div style="display:flex;flex-wrap:wrap;gap:6px;">
+              <sc-for list="{{ heroExamples }}" as="ex" hint-placeholder-count="3">
+                <button onClick="{{ ex.go }}" style="cursor:pointer;border:none;background:var(--surface-primary);box-shadow:inset 0 0 0 1px var(--border-primary);border-radius:6px;min-height:36px;padding:9px 14px;font-size:12px;font-weight:500;color:var(--text-body-secondary);text-align:left;">{{ ex.label }}</button>
+              </sc-for>
+            </div>
+          </div>
+        </div>
+
+        <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:20px;">
+          <sc-for list="{{ heroChips }}" as="c" hint-placeholder-count="8">
+            <button onClick="{{ c.go }}" style="cursor:pointer;border:none;background:var(--surface-action-secondary-default);box-shadow:inset 0 0 0 1px var(--border-action-primary-solid);border-radius:6px;min-height:36px;padding:9px 14px;font-size:12px;font-weight:500;color:var(--text-action-primary);">{{ c.label }}</button>
+          </sc-for>
+        </div>
+      </div>
+
+      <div style="flex:1 1 360px;min-width:280px;max-width:520px;margin:0 auto;display:flex;flex-direction:column;gap:12px;">
+        <div style="aspect-ratio:4/3;max-height:340px;border-radius:12px;overflow:hidden;box-shadow:inset 0 0 0 1px var(--card-border-default);background:var(--surface-neutral-tertiary-default);">
+          <image-slot id="cui-hero" shape="rect" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Dal_Lake_Hazratbal_Srinagar.jpg/1280px-Dal_Lake_Hazratbal_Srinagar.jpg" placeholder="Dal Lake, Srinagar"></image-slot>
+        </div>
+        <div style="display:flex;gap:12px;">
+          <div style="flex:1;aspect-ratio:1/1;max-height:160px;border-radius:12px;overflow:hidden;box-shadow:inset 0 0 0 1px var(--card-border-default);background:var(--surface-neutral-tertiary-default);">
+            <image-slot id="cui-hero-2" shape="rect" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/LiddarRiverJhelum.jpeg/1280px-LiddarRiverJhelum.jpeg" placeholder="Lidder river, Pahalgam"></image-slot>
+          </div>
+          <div style="flex:1;aspect-ratio:1/1;max-height:160px;border-radius:12px;overflow:hidden;box-shadow:inset 0 0 0 1px var(--card-border-default);background:var(--surface-neutral-tertiary-default);">
+            <image-slot id="cui-hero-3" shape="rect" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/Ancient_Temple%2C_Gulmarg.jpg/1280px-Ancient_Temple%2C_Gulmarg.jpg" placeholder="Gulmarg"></image-slot>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding:56px 32px;max-width:1200px;margin:0 auto;">
+    <div style="display:flex;flex-wrap:wrap;gap:40px;align-items:flex-start;">
+      <div style="flex:1 1 320px;min-width:0;">
+        <h2 style="font-size:30px;font-weight:600;line-height:1.2;margin:0 0 12px;">Explore with AI</h2>
+        <p style="margin:0;font-size:16px;line-height:1.5;color:var(--text-body-secondary);max-width:32em;">Tell us what you're imagining. Our AI travel concierge turns it into a journey — asking only what it still needs, then handing a structured enquiry to a human specialist.</p>
+      </div>
+      <div style="flex:1 1 420px;min-width:0;display:grid;gap:12px;">
+        <sc-for list="{{ aiPoints }}" as="p" hint-placeholder-count="3">
+          <div style="display:flex;gap:12px;align-items:flex-start;background:var(--surface-primary);border-radius:12px;box-shadow:inset 0 0 0 1px var(--card-border-default);padding:20px;">
+            <span style="font-size:12px;font-weight:600;color:var(--text-action-primary);padding-top:1px;">{{ p.n }}</span>
+            <div style="display:flex;flex-direction:column;gap:6px;">
+              <div style="font-size:12px;font-weight:600;">{{ p.title }}</div>
+              <div style="font-size:12px;font-weight:400;line-height:1.5;color:var(--text-body-secondary);">{{ p.body }}</div>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <section id="journeys" style="padding:0 32px 56px;max-width:1200px;margin:0 auto;">
+    <div style="display:flex;align-items:baseline;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:20px;">
+      <h2 style="font-size:30px;font-weight:600;margin:0;">Popular journeys</h2>
+      <span style="font-size:12px;color:var(--text-neutral-tertiary);">Select a journey to start planning it with the concierge.</span>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;">
+      <sc-for list="{{ journeyCards }}" as="j" hint-placeholder-count="8">
+        <button onClick="{{ j.go }}" style="all:unset;cursor:pointer;display:block;background:var(--surface-primary);border-radius:12px;box-shadow:inset 0 0 0 1px var(--card-border-default),var(--shadow-sm);overflow:hidden;">
+          <div style="height:160px;background:var(--surface-neutral-tertiary-default);">
+            <image-slot id="{{ j.slot }}" shape="rect" src="{{ j.img }}" placeholder="{{ j.ph }}"></image-slot>
+          </div>
+          <div style="padding:20px;display:flex;flex-direction:column;gap:8px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+              <span style="font-size:12px;font-weight:600;color:var(--text-body-primary);">{{ j.name }}</span>
+              <x-import component-from-global-scope="CoreUIDesignSystem_4a51f8.Badge" label="{{ j.tag }}" color="gray" badge-style="subtle" size="sm" hint-size="auto,21px"></x-import>
+            </div>
+            <div style="font-size:12px;font-weight:400;line-height:1.5;color:var(--text-body-secondary);">{{ j.blurb }}</div>
+          </div>
+        </button>
+      </sc-for>
+    </div>
+  </section>
+
+  <section id="how" style="padding:48px 32px;background:var(--surface-primary);border-top:1px solid var(--border-secondary);border-bottom:1px solid var(--border-secondary);">
+    <div style="max-width:1200px;margin:0 auto;">
+      <h2 style="font-size:30px;font-weight:600;margin:0 0 24px;">How it works</h2>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px;">
+        <sc-for list="{{ howSteps }}" as="s" hint-placeholder-count="5">
+          <div style="background:var(--surface-secondary);border-radius:12px;box-shadow:inset 0 0 0 1px var(--card-border-default);padding:20px;display:flex;flex-direction:column;gap:12px;">
+            <span style="width:24px;height:24px;border-radius:9999px;background:var(--surface-action-secondary-default);color:var(--text-action-primary);font-size:12px;font-weight:600;display:flex;align-items:center;justify-content:center;">{{ s.n }}</span>
+            <span style="font-size:12px;font-weight:600;line-height:1.4;">{{ s.t }}</span>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <section id="travel-for" style="padding:56px 32px;max-width:1200px;margin:0 auto;">
+    <h2 style="font-size:30px;font-weight:600;margin:0 0 8px;">Travel for every journey</h2>
+    <p style="margin:0 0 20px;font-size:16px;color:var(--text-body-secondary);">From a honeymoon in the valley to Umrah in Ramadan — the same concierge, a different tone for each.</p>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;">
+      <sc-for list="{{ travelTypes }}" as="t" hint-placeholder-count="8">
+        <x-import component-from-global-scope="CoreUIDesignSystem_4a51f8.Tag" label="{{ t }}" size="md" dismissible="{{ false }}" hint-size="auto,28px"></x-import>
+      </sc-for>
+    </div>
+  </section>
+
+  <section style="padding:0 32px 72px;max-width:1200px;margin:0 auto;">
+    <div style="background:var(--surface-neutral-inverse);border-radius:12px;padding:40px;display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between;">
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <h2 style="font-size:30px;font-weight:600;color:var(--text-on-action);margin:0;max-width:24em;">Your next journey can start with one sentence.</h2>
+        <p style="font-size:12px;color:var(--gray-300);margin:0;">Enquiry-based planning. No payment is taken in this phase.</p>
+      </div>
+      <span onClick="{{ openBlank }}" style="display:inline-flex;">
+        <x-import component-from-global-scope="CoreUIDesignSystem_4a51f8.Button" label="Start planning with AI" size="lg" hierarchy="primary" hint-size="auto,44px"></x-import>
+      </span>
+    </div>
+  </section>
+
+  <footer style="padding:24px 32px 40px;background:var(--surface-primary);border-top:1px solid var(--border-secondary);">
+    <div style="max-width:1200px;margin:0 auto;display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;font-size:12px;color:var(--text-neutral-tertiary);">
+      <span>Al Hateem Tours — enquiry-based planning, reviewed by a human specialist.</span>
+      <span>Srinagar · Delhi · Dubai</span>
+    </div>
+  </footer>
+
+  <sc-if value="{{ open }}" hint-placeholder-val="{{ false }}">
+    <div style="position:fixed;inset:0;z-index:60;background:var(--surface-overlay);backdrop-filter:blur(2px);display:flex;align-items:stretch;justify-content:center;padding:clamp(0px,2vw,24px);animation:cuiFade .12s ease;">
+      <div style="width:100%;max-width:840px;max-height:100%;background:var(--surface-secondary);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;box-shadow:var(--shadow-2xl);animation:ahtPanel .32s cubic-bezier(.2,.8,.2,1) both;">
+
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 20px;background:var(--surface-primary);border-bottom:1px solid var(--border-secondary);">
+          <div style="display:flex;align-items:center;gap:10px;min-width:0;">
+            <span style="width:24px;height:24px;border-radius:8px;background:var(--surface-action-primary-default);display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M6 20V11a6 6 0 0 1 12 0v9" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"></path>
+          <path d="M12 20v-5.5" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"></path>
+          <path d="M3.5 20h17" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"></path>
+        </svg>
+      </span>
+            <span style="font-size:12px;font-weight:600;white-space:nowrap;">Al Hateem Concierge</span>
+            <x-import component-from-global-scope="CoreUIDesignSystem_4a51f8.Badge" label="{{ stageLabel }}" color="{{ stageColor }}" badge-style="subtle" size="sm" dot="{{ true }}" hint-size="auto,21px"></x-import>
+          </div>
+          <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
+            <sc-if value="{{ canStartOver }}" hint-placeholder-val="{{ false }}">
+              <button onClick="{{ startOver }}" title="Clear this conversation and begin again" style="cursor:pointer;border:none;background:transparent;box-shadow:inset 0 0 0 1px var(--border-primary);border-radius:8px;height:32px;padding:0 12px;font-size:12px;font-weight:500;color:var(--text-body-secondary);">Start over</button>
+            </sc-if>
+            <button onClick="{{ toggleSound }}" title="{{ soundTitle }}" style="cursor:pointer;border:none;background:{{ soundBg }};box-shadow:inset 0 0 0 1px var(--border-primary);border-radius:8px;height:32px;padding:0 12px;font-size:12px;font-weight:500;color:{{ soundFg }};">{{ soundLabel }}</button>
+            <span onClick="{{ close }}" style="display:inline-flex;">
+              <x-import component-from-global-scope="CoreUIDesignSystem_4a51f8.Button" label="Close" size="sm" hierarchy="tertiary" leading-icon="IconClose" hint-size="auto,32px"></x-import>
+            </span>
+          </div>
+        </div>
+
+        <div style="flex:1;min-height:0;display:flex;flex-direction:column;background:var(--surface-secondary);">
+
+          <sc-if value="{{ hasContext }}" hint-placeholder-val="{{ false }}">
+            <div style="display:flex;align-items:center;gap:14px;padding:10px 20px;background:var(--surface-primary);border-bottom:1px solid var(--border-secondary);">
+              <div style="display:flex;flex-direction:column;gap:1px;flex-shrink:0;">
+                <span style="font-size:12px;font-weight:600;color:var(--text-body-primary);line-height:1.3;">Your trip</span>
+                <span style="font-size:11px;color:var(--text-neutral-tertiary);line-height:1.3;">Tap a detail to edit</span>
+              </div>
+              <span aria-hidden="true" style="width:1px;align-self:stretch;background:var(--border-secondary);flex-shrink:0;"></span>
+              <div style="display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px 0;flex:1;min-width:0;">
+                <sc-for list="{{ contextChips }}" as="c" hint-placeholder-count="4">
+                  <button onClick="{{ c.edit }}" title="Change {{ c.text }}" style="cursor:pointer;border:none;background:{{ c.bg }};box-shadow:{{ c.ring }};border-radius:9999px;height:32px;padding:0 12px;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;flex-shrink:0;font-size:12px;" style-hover="background:var(--surface-action-secondary-default);">
+                    <span style="color:var(--text-neutral-tertiary);font-weight:400;">{{ c.label }}</span>
+                    <span style="color:var(--text-body-primary);font-weight:600;">{{ c.value }}</span>
+                    <sc-if value="{{ c.assumed }}" hint-placeholder-val="{{ false }}">
+                      <span style="font-size:11px;font-weight:600;color:var(--text-warning);background:var(--surface-primary);border-radius:9999px;padding:1px 6px;">check</span>
+                    </sc-if>
+                  </button>
+                </sc-for>
+              </div>
+            </div>
+          </sc-if>
+
+          <div role="log" aria-live="polite" aria-label="Conversation with the concierge" style="flex:1;min-height:0;overflow-y:auto;padding:20px 20px 8px;display:flex;flex-direction:column;gap:12px;">
+            <sc-if value="{{ showResume }}" hint-placeholder-val="{{ false }}">
+              <div style="flex:0 0 auto;border-radius:12px;background:var(--surface-information);box-shadow:inset 0 0 0 1px var(--border-action-primary-solid);padding:14px 16px;display:flex;flex-direction:column;gap:10px;">
+                <span style="font-size:14px;font-weight:600;">{{ resumeTitle }}</span>
+                <span style="font-size:12px;line-height:1.5;color:var(--text-body-secondary);">{{ resumeBody }}</span>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                  <button onClick="{{ resumeKeep }}" style="cursor:pointer;border:none;background:var(--surface-action-primary-default);color:var(--text-on-action);border-radius:8px;height:36px;padding:0 14px;font-size:12px;font-weight:600;">Continue where I left off</button>
+                  <button onClick="{{ resumeForget }}" style="cursor:pointer;border:none;background:var(--surface-primary);box-shadow:inset 0 0 0 1px var(--border-primary);color:var(--text-body-primary);border-radius:8px;height:36px;padding:0 14px;font-size:12px;font-weight:600;">Forget this draft</button>
+                </div>
+              </div>
+            </sc-if>
+            <sc-for list="{{ messages }}" as="m" hint-placeholder-count="3">
+              <div role="group" aria-label="{{ m.sr }}" style="display:flex;gap:8px;align-items:flex-start;animation:cuiUp .16s ease;justify-content:{{ m.align }};">
+                <sc-if value="{{ m.showAvatar }}" hint-placeholder-val="{{ false }}">
+                  <span aria-hidden="true" style="width:28px;height:28px;border-radius:9999px;background:var(--surface-action-primary-default);display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:22px;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 20V11a6 6 0 0 1 12 0v9" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"></path><path d="M12 20v-5.5" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"></path><path d="M3.5 20h17" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"></path></svg></span>
+                </sc-if>
+                <sc-if value="{{ m.avatarGap }}" hint-placeholder-val="{{ false }}">
+                  <span aria-hidden="true" style="width:28px;flex-shrink:0;"></span>
+                </sc-if>
+                <div style="max-width:78%;min-width:0;display:flex;flex-direction:column;gap:4px;align-items:{{ m.align }};">
+                  <sc-if value="{{ m.showAvatar }}" hint-placeholder-val="{{ false }}">
+                    <span style="font-size:12px;font-weight:600;color:var(--text-body-secondary);padding-left:2px;">Concierge</span>
+                  </sc-if>
+                  <div style="border-radius:{{ m.radius }};padding:{{ m.pad }};font-size:14px;font-weight:{{ m.weight }};line-height:1.55;white-space:pre-line;overflow-wrap:anywhere;background:{{ m.bg }};color:{{ m.fg }};box-shadow:{{ m.ring }};display:flex;flex-direction:column;gap:6px;">
+                    <sc-if value="{{ m.eyebrow }}" hint-placeholder-val="{{ false }}">
+                      <span style="font-size:12px;font-weight:600;color:var(--text-action-primary);">{{ m.eyebrow }}</span>
+                    </sc-if>
+                    <span>{{ m.text }}</span>
+                  </div>
+                  <sc-if value="{{ m.isSnap }}" hint-placeholder-val="{{ false }}">
+                    <div style="width:100%;min-width:260px;border-radius:12px;background:var(--surface-primary);box-shadow:inset 0 0 0 1px var(--card-border-default),var(--shadow-sm);padding:14px 16px;display:flex;flex-direction:column;gap:10px;">
+                      <div style="display:flex;flex-direction:column;gap:2px;">
+                        <span style="font-size:14px;font-weight:600;">{{ m.snapTitle }}</span>
+                        <span style="font-size:12px;color:var(--text-body-secondary);">{{ m.snapMeta }}</span>
+                      </div>
+                      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                        <button onClick="{{ m.onPdf }}" style="cursor:pointer;border:none;background:var(--surface-action-secondary-default);box-shadow:inset 0 0 0 1px var(--border-action-primary-solid);color:var(--text-action-primary);border-radius:8px;height:36px;padding:0 12px;font-size:12px;font-weight:600;display:inline-flex;align-items:center;gap:6px;">
+                          <svg width="14" height="14" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M224,144v64a8,8,0,0,1-8,8H40a8,8,0,0,1-8-8V144a8,8,0,0,1,16,0v56H208V144a8,8,0,0,1,16,0Zm-101.66,5.66a8,8,0,0,0,11.32,0l40-40a8,8,0,0,0-11.32-11.32L136,124.69V32a8,8,0,0,0-16,0v92.69L93.66,98.34a8,8,0,0,0-11.32,11.32Z"></path></svg>
+                          Download itinerary PDF
+                        </button>
+                        <button onClick="{{ m.onBack }}" style="cursor:pointer;border:none;background:var(--surface-primary);box-shadow:inset 0 0 0 1px var(--border-primary);color:var(--text-body-primary);border-radius:8px;height:36px;padding:0 12px;font-size:12px;font-weight:600;">View full plan</button>
+                      </div>
+                    </div>
+                  </sc-if>
+                </div>
+              </div>
+            </sc-for>
+
+            <sc-if value="{{ typing }}" hint-placeholder-val="{{ false }}">
+              <div style="display:flex;gap:4px;padding:6px 2px;">
+                <span style="width:6px;height:6px;border-radius:9999px;background:var(--icon-neutral-tertiary);animation:cuiBlink 1s infinite;"></span>
+                <span style="width:6px;height:6px;border-radius:9999px;background:var(--icon-neutral-tertiary);animation:cuiBlink 1s infinite .2s;"></span>
+                <span style="width:6px;height:6px;border-radius:9999px;background:var(--icon-neutral-tertiary);animation:cuiBlink 1s infinite .4s;"></span>
+              </div>
+            </sc-if>
+
+            <sc-if value="{{ isPlanning }}" hint-placeholder-val="{{ false }}">
+              <div style="max-width:76%;border-radius:12px;padding:16px;background:var(--surface-primary);box-shadow:inset 0 0 0 1px var(--card-border-default);display:flex;flex-direction:column;gap:10px;">
+                <div style="display:flex;align-items:center;gap:8px;">
+                  <span style="width:14px;height:14px;border-radius:9999px;border:2px solid var(--border-primary);border-top-color:var(--surface-action-primary-default);animation:cuiSpin .8s linear infinite;"></span>
+                  <span style="font-size:12px;font-weight:600;flex:1;">{{ planningTitle }}</span>
+                  <button onClick="{{ stopPlanning }}" aria-label="Stop planning" style="cursor:pointer;border:none;background:var(--surface-primary);box-shadow:inset 0 0 0 1px var(--border-primary);border-radius:8px;height:32px;padding:0 12px;font-size:12px;font-weight:600;color:var(--text-body-secondary);">Stop</button>
+                </div>
+                <sc-for list="{{ progressSteps }}" as="s" hint-placeholder-count="6">
+                  <div style="display:flex;align-items:center;gap:8px;font-size:12px;font-weight:400;color:{{ s.fg }};">
+                    <span style="width:16px;text-align:center;font-weight:600;">{{ s.mark }}</span>
+                    <span>{{ s.label }}</span>
+                  </div>
+                </sc-for>
+              </div>
+            </sc-if>
+
+            <sc-if value="{{ showPlan }}" hint-placeholder-val="{{ false }}">
+              <div style="flex:0 0 auto;border-radius:12px;background:var(--surface-primary);box-shadow:inset 0 0 0 1px var(--card-border-default),var(--shadow-sm);overflow:hidden;animation:cuiUp .16s ease;">
+                <div style="display:flex;gap:12px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;padding:20px 20px 12px;">
+                  <div style="display:flex;flex-direction:column;gap:6px;min-width:0;">
+                    <span style="display:flex;"><x-import component-from-global-scope="CoreUIDesignSystem_4a51f8.Badge" label="Draft plan" color="warning" badge-style="subtle" size="sm" hint-size="auto,21px"></x-import></span>
+                    <span style="font-size:24px;font-weight:600;line-height:1.2;">{{ planTitle }}</span>
+                    <span style="font-size:12px;color:var(--text-neutral-tertiary);">{{ planMeta }}</span>
+                    <button onClick="{{ downloadPdf }}" style="cursor:pointer;align-self:flex-start;margin-top:6px;border:none;background:var(--surface-action-secondary-default);box-shadow:inset 0 0 0 1px var(--border-action-primary-solid);color:var(--text-action-primary);border-radius:8px;height:32px;padding:0 12px;font-size:12px;font-weight:600;display:inline-flex;align-items:center;gap:6px;">
+                      <svg width="14" height="14" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M224,144v64a8,8,0,0,1-8,8H40a8,8,0,0,1-8-8V144a8,8,0,0,1,16,0v56H208V144a8,8,0,0,1,16,0Zm-101.66,5.66a8,8,0,0,0,11.32,0l40-40a8,8,0,0,0-11.32-11.32L136,124.69V32a8,8,0,0,0-16,0v92.69L93.66,98.34a8,8,0,0,0-11.32,11.32Z"></path></svg>
+                      Download PDF
+                    </button>
+                  </div>
+                  <div style="width:96px;height:64px;border-radius:8px;overflow:hidden;flex-shrink:0;background:var(--surface-neutral-tertiary-default);">
+                    <image-slot id="cui-context" shape="rect" src="{{ contextImage }}" placeholder="Destination"></image-slot>
+                  </div>
+                </div>
+                <div style="display:flex;flex-direction:column;gap:14px;padding:0 20px 20px;">
+                  <span style="font-size:14px;font-weight:400;line-height:1.55;color:var(--text-body-secondary);">{{ planNote }}</span>
+                  <div style="display:flex;align-items:stretch;border-radius:16px;box-shadow:inset 0 0 0 1px var(--card-border-default);overflow:hidden;">
+                    <sc-for list="{{ highlights }}" as="h" hint-placeholder-count="3">
+                      <div style="flex:1 1 0;min-width:0;padding:12px 14px;display:flex;flex-direction:column;gap:2px;border-left:{{ h.divider }};">
+                        <span style="font-size:16px;font-weight:600;line-height:1.3;color:var(--text-body-primary);">{{ h.v }}</span>
+                        <span style="font-size:12px;color:var(--text-neutral-tertiary);">{{ h.k }}</span>
+                      </div>
+                    </sc-for>
+                  </div>
+                  <span style="font-size:12px;line-height:1.5;color:var(--text-body-secondary);">Draft only: built from typical itineraries, nothing is held and no price is shown. A specialist confirms both.</span>
+                  <button onClick="{{ togglePlanInfo }}" style="cursor:pointer;align-self:flex-start;border:none;background:transparent;padding:0;font-size:12px;font-weight:600;color:var(--text-action-primary);text-decoration:underline;text-underline-offset:3px;">{{ planInfoLabel }}</button>
+                  <sc-if value="{{ planInfoOpen }}" hint-placeholder-val="{{ false }}">
+                    <div style="border-radius:16px;background:var(--surface-secondary);padding:14px 16px;display:flex;flex-direction:column;gap:10px;">
+                      <div style="display:flex;flex-wrap:wrap;gap:6px;">
+                        <sc-for list="{{ confidence }}" as="c" hint-placeholder-count="3">
+                          <x-import component-from-global-scope="CoreUIDesignSystem_4a51f8.Badge" label="{{ c.label }}" color="{{ c.color }}" badge-style="subtle" size="sm" hint-size="auto,21px"></x-import>
+                        </sc-for>
+                      </div>
+                      <span style="font-size:12px;line-height:1.55;color:var(--text-body-secondary);">{{ planWhy }}</span>
+                    </div>
+                  </sc-if>
+                </div>
+
+                <div style="padding:4px 20px 20px;display:flex;flex-direction:column;">
+                  <sc-for list="{{ days }}" as="d" hint-placeholder-count="4">
+                    <div style="display:grid;grid-template-columns:40px 1fr;column-gap:12px;">
+                      <div style="display:flex;flex-direction:column;align-items:center;">
+                        <span style="width:32px;height:32px;border-radius:9999px;background:var(--surface-neutral-inverse);color:var(--text-neutral-inverse);font-size:12px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;">{{ d.n }}</span>
+                        <span style="display:{{ d.lineDisplay }};flex:1;width:2px;margin:6px 0;background:var(--border-secondary);border-radius:2px;"></span>
+                      </div>
+                      <div style="display:flex;flex-direction:column;gap:6px;padding:2px 0 28px;min-width:0;">
+                        <span style="font-size:12px;font-weight:600;letter-spacing:0.04em;text-transform:uppercase;color:var(--text-neutral-tertiary);">{{ d.place }} · {{ d.timing }}</span>
+                        <span style="font-size:16px;font-weight:600;line-height:1.35;">{{ d.title }}</span>
+                        <span style="font-size:14px;line-height:1.55;color:var(--text-body-secondary);display:{{ d.shortDisplay }};">{{ d.short }}</span>
+                        <sc-if value="{{ d.whyOpen }}" hint-placeholder-val="{{ false }}">
+                          <div style="display:flex;flex-direction:column;gap:10px;">
+                            <span style="font-size:14px;line-height:1.55;color:var(--text-body-secondary);">{{ d.acts }}</span>
+                            <div style="display:flex;flex-wrap:wrap;gap:6px;">
+                              <x-import component-from-global-scope="CoreUIDesignSystem_4a51f8.Badge" label="{{ d.hotel }}" color="gray" badge-style="subtle" size="sm" hint-size="auto,21px"></x-import>
+                              <x-import component-from-global-scope="CoreUIDesignSystem_4a51f8.Badge" label="{{ d.extra }}" color="gray" badge-style="subtle" size="sm" hint-size="auto,21px"></x-import>
+                            </div>
+                            <div style="border-radius:12px;background:var(--surface-secondary);padding:10px 12px;font-size:12px;line-height:1.55;color:var(--text-body-secondary);">{{ d.whyText }}</div>
+                          </div>
+                        </sc-if>
+                        <button onClick="{{ d.toggleWhy }}" style="cursor:pointer;align-self:flex-start;border:none;background:transparent;padding:0;min-height:28px;font-size:12px;font-weight:600;color:var(--text-body-primary);text-decoration:underline;text-underline-offset:3px;">{{ d.whyLabel }}</button>
+                      </div>
+                    </div>
+                  </sc-for>
+                </div>
+                <sc-if value="{{ hasStays }}" hint-placeholder-val="{{ false }}">
+                  <div style="padding:4px 20px 20px;display:flex;flex-direction:column;gap:12px;">
+                    <span style="font-size:16px;font-weight:600;">Where you could stay</span>
+                    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,220px));gap:14px;">
+                      <sc-for list="{{ stays }}" as="st" hint-placeholder-count="2">
+                        <div style="display:flex;flex-direction:column;gap:8px;">
+                          <img src="{{ st.img }}" alt="{{ st.alt }}" loading="lazy" style="display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:16px;background:var(--surface-neutral-tertiary-default);" />
+                          <div style="display:flex;flex-direction:column;gap:2px;">
+                            <span style="font-size:14px;font-weight:600;line-height:1.3;">{{ st.name }}</span>
+                            <span style="font-size:12px;color:var(--text-body-secondary);">{{ st.place }}</span>
+                          </div>
+                        </div>
+                      </sc-for>
+                    </div>
+                    <span style="font-size:12px;color:var(--text-neutral-tertiary);">Examples of the kind of stay we book. Your specialist confirms the actual hotel.</span>
+                  </div>
+                </sc-if>
+
+
+
+
+
+              </div>
+            </sc-if>
+
+            <sc-if value="{{ compareOpen }}" hint-placeholder-val="{{ false }}">
+              <div style="flex:0 0 auto;border-radius:16px;background:var(--surface-primary);box-shadow:inset 0 0 0 1px var(--card-border-default),var(--shadow-sm);padding:16px;display:flex;flex-direction:column;gap:12px;animation:cuiUp .16s ease;">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+                  <span style="font-size:14px;font-weight:600;">Compare two versions</span>
+                  <button onClick="{{ closeCompare }}" style="cursor:pointer;border:none;background:transparent;padding:0;font-size:12px;font-weight:600;color:var(--text-body-secondary);text-decoration:underline;text-underline-offset:3px;">Close</button>
+                </div>
+                <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;">
+                  <sc-for list="{{ compareCols }}" as="c" hint-placeholder-count="2">
+                    <div style="border-radius:12px;background:var(--surface-secondary);padding:14px;display:flex;flex-direction:column;gap:10px;">
+                      <div style="display:flex;flex-direction:column;gap:2px;">
+                        <span style="font-size:16px;font-weight:600;">{{ c.title }}</span>
+                        <span style="font-size:12px;color:var(--text-neutral-tertiary);">{{ c.sub }}</span>
+                      </div>
+                      <sc-for list="{{ c.rows }}" as="r" hint-placeholder-count="3">
+                        <div style="display:flex;justify-content:space-between;font-size:12px;border-top:1px solid var(--border-secondary);padding-top:8px;"><span style="color:var(--text-body-secondary);">{{ r.k }}</span><span style="font-weight:600;">{{ r.v }}</span></div>
+                      </sc-for>
+                      <span style="font-size:12px;line-height:1.5;color:var(--text-body-secondary);">{{ c.note }}</span>
+                      <button onClick="{{ c.pick }}" style="cursor:pointer;border:none;border-radius:8px;height:36px;padding:0 14px;background:var(--surface-neutral-inverse);color:var(--text-neutral-inverse);font-size:12px;font-weight:600;">{{ c.cta }}</button>
+                    </div>
+                  </sc-for>
+                </div>
+                <span style="font-size:12px;color:var(--text-neutral-tertiary);">Both are drafts from typical itineraries. Nothing is held and no price is shown.</span>
+              </div>
+            </sc-if>
+
+            <sc-if value="{{ showFeedback }}" hint-placeholder-val="{{ false }}">
+              <div style="flex:0 0 auto;border-radius:16px;box-shadow:inset 0 0 0 1px var(--card-border-default);background:var(--surface-primary);padding:14px 16px;display:flex;flex-direction:column;gap:10px;">
+                <span style="font-size:12px;font-weight:600;line-height:1.5;">{{ fbQuestion }}</span>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                  <button onClick="{{ fbUp }}" style="cursor:pointer;border:none;background:var(--surface-primary);box-shadow:{{ fbUpRing }};border-radius:9999px;height:32px;padding:0 14px;font-size:12px;font-weight:600;color:var(--text-body-primary);">Useful</button>
+                  <button onClick="{{ fbDown }}" style="cursor:pointer;border:none;background:var(--surface-primary);box-shadow:{{ fbDownRing }};border-radius:9999px;height:32px;padding:0 14px;font-size:12px;font-weight:600;color:var(--text-body-primary);">Not quite</button>
+                </div>
+                <sc-if value="{{ fbShowReasons }}" hint-placeholder-val="{{ false }}">
+                  <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                    <sc-for list="{{ fbReasons }}" as="r" hint-placeholder-count="5">
+                      <button onClick="{{ r.go }}" style="cursor:pointer;border:none;background:{{ r.bg }};box-shadow:{{ r.ring }};border-radius:9999px;height:30px;padding:0 12px;font-size:12px;font-weight:500;color:var(--text-body-primary);">{{ r.t }}</button>
+                    </sc-for>
+                  </div>
+                </sc-if>
+              </div>
+            </sc-if>
+
+            <sc-if value="{{ showPreview }}" hint-placeholder-val="{{ false }}">
+              <div style="flex:0 0 auto;border-radius:12px;background:var(--surface-primary);box-shadow:inset 0 0 0 1px var(--border-action-primary-solid),var(--shadow-sm);padding:16px;display:flex;flex-direction:column;gap:12px;animation:cuiUp .16s ease;">
+                <span style="font-size:14px;font-weight:600;">Before you send — what happens</span>
+                <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;">
+                  <div style="display:flex;flex-direction:column;gap:6px;">
+                    <span style="font-size:12px;font-weight:600;color:var(--text-success);">I will</span>
+                    <sc-for list="{{ previewWill }}" as="w" hint-placeholder-count="3">
+                      <div style="display:flex;gap:8px;font-size:12px;line-height:1.5;color:var(--text-body-primary);"><span style="color:var(--text-success);font-weight:700;">✓</span><span>{{ w.t }}</span></div>
+                    </sc-for>
+                  </div>
+                  <div style="display:flex;flex-direction:column;gap:6px;">
+                    <span style="font-size:12px;font-weight:600;color:var(--text-error);">I will not</span>
+                    <sc-for list="{{ previewWont }}" as="w" hint-placeholder-count="3">
+                      <div style="display:flex;gap:8px;font-size:12px;line-height:1.5;color:var(--text-body-primary);"><span style="color:var(--text-error);font-weight:700;">✕</span><span>{{ w.t }}</span></div>
+                    </sc-for>
+                  </div>
+                </div>
+                <span style="font-size:12px;color:var(--text-neutral-tertiary);">Nothing leaves this device until you press Send enquiry.</span>
+              </div>
+            </sc-if>
+
+            <sc-if value="{{ agentError }}" hint-placeholder-val="{{ false }}">
+              <div role="alert" style="flex:0 0 auto;border-radius:12px;background:var(--surface-primary);box-shadow:inset 0 0 0 1px var(--border-error),var(--shadow-sm);padding:16px;display:flex;flex-direction:column;gap:10px;">
+                <span style="font-size:14px;font-weight:600;color:var(--text-error);">I cannot confirm your enquiry was sent</span>
+                <span style="font-size:12px;line-height:1.5;color:var(--text-body-secondary);">{{ agentError }} Your trip, plan and contact details are all still here.</span>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                  <button onClick="{{ retry }}" style="cursor:pointer;border:none;background:var(--surface-action-primary-default);color:var(--text-on-action);border-radius:8px;height:36px;padding:0 14px;font-size:12px;font-weight:600;">Try again</button>
+                  <a href="{{ mailtoHref }}" style="display:inline-flex;align-items:center;border-radius:8px;height:36px;padding:0 14px;font-size:12px;font-weight:600;box-shadow:inset 0 0 0 1px var(--border-primary);color:var(--text-body-primary);background:var(--surface-primary);">Email it instead</a>
+                </div>
+              </div>
+            </sc-if>
+
+            <sc-if value="{{ isConfirmed }}" hint-placeholder-val="{{ false }}">
+              <div style="flex:0 0 auto;border-radius:12px;background:var(--surface-primary);box-shadow:inset 0 0 0 1px var(--card-border-default),var(--shadow-md);overflow:hidden;animation:cuiUp .16s ease;">
+                <div style="background:var(--surface-success-secondary-default);box-shadow:inset 0 -1px 0 var(--border-success);padding:40px 28px 32px;display:flex;flex-direction:column;gap:16px;align-items:center;text-align:center;">
+                  <span style="position:relative;width:76px;height:76px;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;">
+                    <span style="position:absolute;inset:0;border-radius:9999px;background:var(--success-500);animation:cuiRing 1.5s ease-out .15s 2;"></span>
+                    <span style="position:relative;width:76px;height:76px;border-radius:9999px;background:var(--surface-success);display:inline-flex;align-items:center;justify-content:center;animation:cuiPop .5s cubic-bezier(.2,.9,.3,1.2) both;">
+                      <svg width="40" height="40" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <path d="M5 13l4 4L19 7" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="26" stroke-dashoffset="26" style="animation:cuiDraw .45s ease-out .32s forwards;"></path>
+                      </svg>
+                    </span>
+                  </span>
+                  <div style="display:flex;flex-direction:column;gap:8px;align-items:center;animation:cuiRise .4s ease-out .2s both;">
+                    <span style="font-size:36px;font-weight:600;line-height:1.1;color:var(--text-body-primary);">Your enquiry has been received.</span>
+                    <span style="font-size:14px;font-weight:500;color:var(--text-success);">Sent to our travel team · {{ confirmChannel }} follow-up</span>
+                  </div>
+                </div>
+
+                <div style="padding:28px;display:flex;flex-direction:column;gap:20px;animation:cuiRise .4s ease-out .3s both;">
+                  <div style="border-radius:12px;background:var(--surface-neutral-inverse);padding:24px;display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;">
+                    <div style="display:flex;flex-direction:column;gap:6px;">
+                      <span style="font-size:12px;font-weight:500;color:var(--gray-400);">Enquiry reference</span>
+                      <span style="font-size:36px;font-weight:700;line-height:1;color:var(--text-neutral-inverse);letter-spacing:0.08em;">{{ reference }}</span>
+                    </div>
+                    <div style="display:flex;flex-direction:column;gap:6px;align-items:flex-end;">
+                      <span style="font-size:12px;font-weight:500;color:var(--gray-400);">Destination</span>
+                      <span style="font-size:12px;font-weight:600;color:var(--text-neutral-inverse);">{{ confirmTrip }}</span>
+                    </div>
+                  </div>
+
+                  <div style="display:flex;flex-direction:column;gap:8px;">
+                    <span style="font-size:12px;font-weight:500;color:var(--text-body-secondary);">What happens next</span>
+                    <sc-for list="{{ nextSteps }}" as="n" hint-placeholder-count="3">
+                      <div style="display:flex;gap:10px;align-items:flex-start;border-radius:12px;background:var(--surface-secondary);box-shadow:inset 0 0 0 1px var(--card-border-default);padding:14px 16px;">
+                        <span style="width:20px;height:20px;border-radius:9999px;background:var(--surface-action-secondary-default);color:var(--text-action-primary);font-size:12px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;">{{ n.n }}</span>
+                        <div style="display:flex;flex-direction:column;gap:4px;min-width:0;">
+                          <span style="font-size:12px;font-weight:600;">{{ n.title }}</span>
+                          <span style="font-size:12px;font-weight:400;line-height:1.5;color:var(--text-body-secondary);">{{ n.body }}</span>
+                        </div>
+                      </div>
+                    </sc-for>
+                  </div>
+
+                  <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+                    <span onClick="{{ startOver }}" style="display:inline-flex;">
+                      <x-import component-from-global-scope="CoreUIDesignSystem_4a51f8.Button" label="Plan another trip" size="md" hierarchy="secondary" hint-size="auto,36px"></x-import>
+                    </span>
+                    <span style="flex:1 1 180px;min-width:0;font-size:12px;font-weight:400;line-height:1.5;color:var(--text-neutral-tertiary);">Quote your reference when you contact us. Your draft has been cleared from this device.</span>
+                  </div>
+                </div>
+              </div>
+            </sc-if>
+          </div>
+
+          <sc-if value="{{ composerOpen }}" hint-placeholder-val="{{ true }}">
+          <div style="padding:4px 20px 16px;background:var(--surface-secondary);">
+            <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:10px;">
+              <sc-for list="{{ replies }}" as="r" hint-placeholder-count="4">
+                <span onClick="{{ r.go }}" style="display:inline-flex;">
+                  <x-import component-from-global-scope="CoreUIDesignSystem_4a51f8.Button" label="{{ r.label }}" size="sm" hierarchy="secondary" hint-size="auto,36px"></x-import>
+                </span>
+              </sc-for>
+              <sc-if value="{{ canUndo }}" hint-placeholder-val="{{ false }}">
+                <button onClick="{{ undoRefine }}" style="cursor:pointer;border:none;background:transparent;min-height:36px;padding:0 8px;font-size:12px;font-weight:600;color:var(--text-action-primary);">Undo last change</button>
+              </sc-if>
+            </div>
+            <sc-if value="{{ showCta }}" hint-placeholder-val="{{ false }}">
+              <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:12px;">
+                <sc-if value="{{ isPlanStage }}" hint-placeholder-val="{{ false }}">
+                  <button onClick="{{ primaryAction }}" style="cursor:pointer;border:none;border-radius:8px;height:44px;padding:0 20px;background:var(--surface-neutral-inverse);color:var(--text-neutral-inverse);font-size:14px;font-weight:600;line-height:20px;display:inline-flex;align-items:center;gap:8px;flex-shrink:0;" style-hover="{{ darkHover }}">{{ primaryLabel }}</button>
+                </sc-if>
+                <sc-if value="{{ isSendReady }}" hint-placeholder-val="{{ false }}">
+                  <div onClick="{{ primaryAction }}" style="{{ ctaWrap }}">
+                    <x-import component-from-global-scope="CoreUIDesignSystem_4a51f8.Button" label="{{ primaryLabel }}" size="lg" hierarchy="primary" disabled="{{ ctaDisabled }}" trailing-icon="IconArrowRight" hint-size="auto,44px"></x-import>
+                  </div>
+                </sc-if>
+                <sc-if value="{{ isSendWaiting }}" hint-placeholder-val="{{ false }}">
+                  <span style="border-radius:8px;height:44px;padding:0 20px;background:var(--surface-disabled);color:var(--text-disabled);box-shadow:inset 0 0 0 1px var(--border-disabled);font-size:14px;font-weight:600;line-height:20px;display:inline-flex;align-items:center;gap:8px;flex-shrink:0;cursor:not-allowed;">{{ primaryLabel }}</span>
+                </sc-if>
+                <span style="flex:1 1 180px;min-width:0;font-size:12px;font-weight:400;color:var(--text-neutral-tertiary);line-height:1.5;">{{ ctaHint }}</span>
+              </div>
+            </sc-if>
+            <sc-if value="{{ answering }}" hint-placeholder-val="{{ false }}">
+              <div style="display:flex;align-items:center;gap:6px;margin-bottom:6px;font-size:12px;font-weight:600;color:var(--text-action-primary);">
+                <svg width="14" height="14" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M232,128a8,8,0,0,1-8,8H59.31l58.35,58.34a8,8,0,0,1-11.32,11.32l-72-72a8,8,0,0,1,0-11.32l72-72a8,8,0,0,1,11.32,11.32L59.31,120H224A8,8,0,0,1,232,128Z" transform="rotate(90 128 128)"></path></svg>
+                <span>{{ answering }}</span>
+              </div>
+            </sc-if>
+            <div style="display:flex;gap:8px;align-items:center;background:var(--surface-primary);border-radius:12px;box-shadow:{{ composerRing }};padding:8px 8px 8px 8px;">
+              <sc-if value="{{ askingPhone }}" hint-placeholder-val="{{ false }}">
+                <select value="{{ dial }}" onChange="{{ onDial }}" aria-label="Country code" style="border:none;outline:none;background:var(--surface-secondary);box-shadow:inset 0 0 0 1px var(--border-primary);border-radius:8px;height:40px;padding:0 10px;font-size:12px;font-weight:500;color:var(--text-body-primary);cursor:pointer;flex-shrink:0;">
+                  <sc-for list="{{ countries }}" as="c" hint-placeholder-count="6">
+                    <option value="{{ c.dial }}">{{ c.label }}</option>
+                  </sc-for>
+                </select>
+              </sc-if>
+              <input value="{{ draft }}" onChange="{{ onDraftChange }}" onKeyDown="{{ onDraftKeyDown }}" placeholder="{{ placeholder }}" inputMode="{{ inputMode }}" style="flex:1;min-width:0;border:none;outline:none;background:transparent;font-size:12px;padding:10px 4px;color:var(--text-body-primary);" />
+              <span onClick="{{ commitDraft }}" style="display:inline-flex;">
+                <x-import component-from-global-scope="CoreUIDesignSystem_4a51f8.Button" label="Send" size="md" hierarchy="primary" hint-size="auto,36px"></x-import>
+              </span>
+            </div>
+            <sc-if value="{{ fieldError }}" hint-placeholder-val="{{ false }}">
+              <div style="display:flex;gap:6px;align-items:flex-start;padding:8px 2px 0;">
+                <span style="color:var(--icon-error);font-size:12px;font-weight:600;line-height:1.5;">!</span>
+                <span style="font-size:12px;font-weight:500;color:var(--text-error);line-height:1.5;">{{ fieldError }}</span>
+              </div>
+            </sc-if>
+            <div style="font-size:12px;font-weight:400;color:var(--text-neutral-tertiary);padding:8px 2px 0;line-height:1.5;">{{ composerHint }} <button onClick="{{ deleteData }}" style="cursor:pointer;border:none;background:transparent;padding:0;font-size:12px;font-weight:600;color:var(--text-body-secondary);text-decoration:underline;text-underline-offset:3px;">Delete my data</button></div>
+          </div>
+          </sc-if>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;openPlannerOnLoad&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Behaviour&quot;}}">
+const DESTS = {
+  kashmir:'Kashmir', srinagar:'Kashmir', gulmarg:'Kashmir', pahalgam:'Kashmir',
+  kerala:'Kerala', munnar:'Kerala', alleppey:'Kerala',
+  rajasthan:'Rajasthan', jaipur:'Rajasthan', udaipur:'Rajasthan', jodhpur:'Rajasthan',
+  goa:'Goa', ladakh:'Ladakh', leh:'Ladakh', andaman:'Andaman', himachal:'Himachal', manali:'Himachal',
+  umrah:'Umrah', makkah:'Umrah', mecca:'Umrah', hajj:'Hajj',
+  baghdad:'Baghdad', iraq:'Baghdad', karbala:'Baghdad', najaf:'Baghdad',
+  india:'India'
+};
+const MONTHS = ['january','february','march','april','may','june','july','august','september','october','november','december','ramadan'];
+const TYPE_OF = { Umrah:'umrah', Hajj:'hajj', Baghdad:'baghdad' };
+
+const FLOWS = {
+  leisure: [
+    { k:'destination', q:'Where would you like to go?', r:['Kashmir','Kerala','Rajasthan','Ladakh','Goa'] },
+    { k:'month', q:'Which month are you thinking of travelling?', r:['December','January','March','April','Flexible'] },
+    { k:'duration', q:'And how many days do you have?', r:['5 days','7 days','10 days','Two weeks'] },
+    { k:'group', q:'Who are you travelling with?', r:['Just me','Couple','Family','Friends'] },
+    { k:'pax', q:'How many adults and children will be travelling?', r:['2 adults','2 adults + 2 children','4 adults'] },
+    { k:'origin', q:'Where will you be travelling from?', r:['Dubai','Delhi','Mumbai','Bengaluru','Doha'] },
+    { k:'style', q:'What kind of experience would you prefer?', r:['Snow & mountains','Relaxed family','Adventure','Luxury','Mix of everything'] },
+    { k:'hotel', q:'What hotel category suits you?', r:['3 star','4 star','5 star','Not sure'] }
+  ],
+  umrah: [
+    { k:'month', q:'When would you like to travel for Umrah?', r:['Ramadan','Shawwal','Rajab','Flexible'] },
+    { k:'duration', q:'How long would you like to stay in the Haramain?', r:['7 days','10 days','14 days','21 days'] },
+    { k:'pax', q:'How many travellers, including any children?', r:['2 adults','2 adults + 2 children','4 adults'] },
+    { k:'origin', q:'Which city will you depart from?', r:['Mumbai','Delhi','Hyderabad','Dubai','Srinagar'] },
+    { k:'proximity', q:'How close to the Haram would you like your hotel to be?', r:['Walking distance','Under 500m','Shuttle is fine'] },
+    { k:'hotel', q:'Which package level should I prepare?', r:['Economy','Comfort','Premium'] }
+  ],
+  hajj: [
+    { k:'month', q:'Which Hajj season are you planning for?', r:['Hajj 2027','Hajj 2028','Not decided'] },
+    { k:'pax', q:'How many travellers in your family group?', r:['2 adults','4 adults','2 adults + 2 children'] },
+    { k:'origin', q:'Which country and city will you travel from?', r:['India — Mumbai','India — Delhi','UAE — Dubai','UK — London'] },
+    { k:'hotel', q:'What accommodation standard are you considering?', r:['Standard','Comfort','Premium (close to Haram)'] },
+    { k:'group', q:'Would you prefer a group departure or a private family package?', r:['Group departure','Private family','Either'] }
+  ],
+  baghdad: [
+    { k:'style', q:'What brings you to Iraq — ziyarat, heritage, or both?', r:['Ziyarat','Heritage & history','Both'] },
+    { k:'month', q:'Which month are you considering?', r:['October','November','February','Flexible'] },
+    { k:'duration', q:'How many days can you travel for?', r:['5 days','7 days','10 days'] },
+    { k:'pax', q:'How many travellers?', r:['2 adults','4 adults','2 adults + 2 children'] },
+    { k:'origin', q:'Departing from which city?', r:['Delhi','Mumbai','Dubai','Istanbul'] },
+    { k:'hotel', q:'Hotel standard near the shrines?', r:['3 star','4 star','5 star','Not sure'] }
+  ]
+};
+
+const POOLS = {
+  Kashmir: [
+    { place:'Srinagar', title:'Arrival and the lake', acts:'Airport pickup, houseboat check-in, evening shikara ride on Dal Lake, Mughal gardens if light allows.', timing:'Afternoon arrival', extra:'Wazwan dinner' },
+    { place:'Gulmarg', title:'Into the snow', acts:'Drive up to Gulmarg (2 hrs), Gondola Phase 1, snow play and sledging with the family.', timing:'09:00 departure', extra:'Gondola included' },
+    { place:'Gulmarg', title:'Slopes and pine walks', acts:'Gondola Phase 2 if weather permits, beginner ski lesson, hot kahwa at the meadow.', timing:'Full day', extra:'Ski instructor' },
+    { place:'Pahalgam', title:'Valley of shepherds', acts:'Scenic drive via saffron fields and Awantipora ruins, Betaab Valley, riverside walk.', timing:'Scenic drive day', extra:'Saffron stop' },
+    { place:'Pahalgam', title:'Aru and Chandanwari', acts:'Aru Valley pony ride, Chandanwari snow point, slow afternoon by the Lidder.', timing:'Relaxed day', extra:'Pony ride' },
+    { place:'Sonmarg', title:'Meadow of gold', acts:'Day trip to Sonmarg, Thajiwas glacier viewpoint, sledge ride, return to Srinagar.', timing:'Long day trip', extra:'Glacier view' },
+    { place:'Srinagar', title:'Old city and crafts', acts:'Jamia Masjid, Hazratbal, Nishat and Shalimar gardens, papier-mâché and pashmina workshops.', timing:'Half day', extra:'Craft visit' },
+    { place:'Srinagar', title:'Departure', acts:'Slow morning, last lakeside breakfast, transfer to airport.', timing:'Midday flight', extra:'Late checkout' }
+  ],
+  Kerala: [
+    { place:'Kochi', title:'Arrival in Fort Kochi', acts:'Heritage walk, Chinese fishing nets, Kathakali performance in the evening.', timing:'Afternoon arrival', extra:'Heritage stay' },
+    { place:'Munnar', title:'Tea country', acts:'Drive through the Western Ghats, tea estate visit, Mattupetty dam viewpoint.', timing:'4 hr drive', extra:'Estate bungalow' },
+    { place:'Munnar', title:'High range morning', acts:'Eravikulam park, Top Station sunrise, spice garden walk.', timing:'Early start', extra:'Park permits' },
+    { place:'Thekkady', title:'Spice and forest', acts:'Periyar lake cruise, bamboo rafting option, plantation tour.', timing:'Full day', extra:'Lake cruise' },
+    { place:'Alleppey', title:'Backwaters', acts:'Board a private houseboat, lunch on the water, village stops, sunset on the paddy canals.', timing:'12:00 boarding', extra:'Houseboat' },
+    { place:'Marari', title:'Beach slow-down', acts:'Beach villa, ayurvedic massage, nothing scheduled.', timing:'Free day', extra:'Ayurveda' },
+    { place:'Kochi', title:'Departure', acts:'Coffee in Fort Kochi, transfer to airport.', timing:'Midday flight', extra:'Late checkout' }
+  ],
+  Rajasthan: [
+    { place:'Jaipur', title:'Pink city arrival', acts:'Hawa Mahal, City Palace, evening at Jal Mahal.', timing:'Afternoon arrival', extra:'Haveli stay' },
+    { place:'Jaipur', title:'Amber and stepwells', acts:'Amber Fort, Panna Meena stepwell, block-printing workshop.', timing:'Full day', extra:'Jeep ascent' },
+    { place:'Jodhpur', title:'Blue city', acts:'Mehrangarh Fort, Toorji stepwell, rooftop dinner facing the fort.', timing:'5 hr drive', extra:'Fort views' },
+    { place:'Udaipur', title:'City of lakes', acts:'Lake Pichola boat ride, City Palace, Ambrai ghat sunset.', timing:'Scenic drive', extra:'Lake-view room' },
+    { place:'Udaipur', title:'Craft and quiet', acts:'Shilpgram artisans, Sajjangarh monsoon palace, slow afternoon.', timing:'Relaxed day', extra:'Artisan visit' },
+    { place:'Pushkar', title:'Desert town', acts:'Brahma temple, ghats at dusk, camel ride on the dunes.', timing:'Half day drive', extra:'Dune sunset' },
+    { place:'Jaipur', title:'Departure', acts:'Last bazaar stop, transfer to airport.', timing:'Midday flight', extra:'Shopping stop' }
+  ],
+  Umrah: [
+    { place:'Makkah', title:'Arrival and Umrah', acts:'Jeddah arrival, transfer to Makkah, hotel check-in, performing Umrah with a group guide.', timing:'Arrival day', extra:'Guided Umrah' },
+    { place:'Makkah', title:'Ibadah in the Haram', acts:'Five prayers in the Haram, optional ziyarat of Jabal al-Nour and Mina.', timing:'Free schedule', extra:'Ziyarat option' },
+    { place:'Makkah', title:'Makkah ziyarat', acts:'Historic sites tour, Arafat and Muzdalifah, additional Umrah from Masjid Aisha.', timing:'Half day', extra:'Transport included' },
+    { place:'Madinah', title:'Journey to Madinah', acts:'Haramain high-speed train, hotel near Masjid an-Nabawi, Rawdah booking assistance.', timing:'Morning train', extra:'Train tickets' },
+    { place:'Madinah', title:'Madinah ziyarat', acts:'Masjid Quba, Uhud, Qiblatain, dates market.', timing:'Half day', extra:'Guided ziyarat' },
+    { place:'Madinah', title:'Departure', acts:'Final prayer, transfer to Madinah airport.', timing:'Evening flight', extra:'Late checkout' }
+  ],
+  Hajj: [
+    { place:'Madinah', title:'Arrival and settling in', acts:'Madinah arrival, hotel near the Haram, orientation session with the group leader.', timing:'Arrival day', extra:'Group briefing' },
+    { place:'Madinah', title:'Ziyarat days', acts:'Masjid Quba, Uhud, guided history sessions, prayers in Masjid an-Nabawi.', timing:'Flexible', extra:'Scholar with group' },
+    { place:'Makkah', title:'Ihram and Umrah', acts:'Travel to Makkah in ihram, Umrah al-Tamattu with guides.', timing:'Transfer day', extra:'Guided Umrah' },
+    { place:'Mina', title:'Days of Hajj — 8th Dhul Hijjah', acts:'Move to Mina, camp accommodation, preparation for Arafat.', timing:'8 Dhul Hijjah', extra:'Camp category' },
+    { place:'Arafat', title:'Day of Arafat', acts:'Wuquf at Arafat, Muzdalifah overnight, return to Mina.', timing:'9 Dhul Hijjah', extra:'Meals included' },
+    { place:'Makkah', title:'Rami, Tawaf and rest', acts:'Rami al-Jamarat, Tawaf al-Ifadah, remaining days of Mina, farewell Tawaf.', timing:'10–13 Dhul Hijjah', extra:'Medical support' }
+  ],
+  Baghdad: [
+    { place:'Baghdad', title:'Arrival', acts:'Baghdad airport pickup, hotel check-in, evening at Al-Kadhimiya shrine.', timing:'Afternoon arrival', extra:'Local guide' },
+    { place:'Baghdad', title:'City and heritage', acts:'Al-Mustansiriya school, Mutanabbi Street booksellers, Iraq Museum, Abbasid palace.', timing:'Full day', extra:'Museum entry' },
+    { place:'Karbala', title:'Ziyarat in Karbala', acts:'Drive to Karbala, ziyarat of Imam Husayn and al-Abbas, walk between the two shrines.', timing:'2 hr drive', extra:'Hotel near shrine' },
+    { place:'Najaf', title:'Najaf and Kufa', acts:'Ziyarat of Imam Ali, Wadi us-Salaam, Masjid Kufa and Sahla.', timing:'Full day', extra:'Shrine proximity' },
+    { place:'Samarra', title:'Samarra day trip', acts:'Al-Askari shrine, the spiral Malwiya minaret, return to Baghdad.', timing:'Long day trip', extra:'Escorted transport' },
+    { place:'Baghdad', title:'Departure', acts:'Souq stop for gifts, transfer to airport.', timing:'Midday flight', extra:'Late checkout' }
+  ],
+  India: [
+    { place:'Delhi', title:'Arrival', acts:'Old Delhi walk, Humayun\u2019s tomb, dinner in Nizamuddin.', timing:'Afternoon arrival', extra:'Heritage hotel' },
+    { place:'Agra', title:'Taj at sunrise', acts:'Early Taj Mahal visit, Agra Fort, drive onward.', timing:'06:00 start', extra:'Skip-line tickets' },
+    { place:'Jaipur', title:'Rajasthan colour', acts:'Amber Fort, City Palace, bazaar evening.', timing:'Full day', extra:'Jeep ascent' },
+    { place:'Kashmir', title:'Valley break', acts:'Fly to Srinagar, houseboat night, shikara at dusk.', timing:'Morning flight', extra:'Houseboat' },
+    { place:'Kerala', title:'Backwaters finish', acts:'Fly south, houseboat in Alleppey, beach day at Marari.', timing:'Flight day', extra:'Houseboat' },
+    { place:'Kochi', title:'Departure', acts:'Fort Kochi morning, transfer to airport.', timing:'Midday flight', extra:'Late checkout' }
+  ]
+};
+
+const HOTELS = { '3 star':'3-star, clean and central', '4 star':'4-star boutique', '5 star':'5-star luxury', 'Not sure':'Hand-picked 4-star', 'Economy':'Economy, 1.2km from Haram', 'Comfort':'Comfort, 700m from Haram', 'Premium':'Premium, walking distance', 'Standard':'Standard category', 'Premium (close to Haram)':'Premium, close to Haram' };
+const IMAGES = {
+  Kashmir: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Dal_Lake_Hazratbal_Srinagar.jpg/1280px-Dal_Lake_Hazratbal_Srinagar.jpg',
+  Kerala: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/House_Boat_DSW.jpg/1280px-House_Boat_DSW.jpg',
+  Rajasthan: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/East_facade_Hawa_Mahal_Jaipur_from_ground_level_%28July_2022%29_-_img_01.jpg/1280px-East_facade_Hawa_Mahal_Jaipur_from_ground_level_%28July_2022%29_-_img_01.jpg',
+  Ladakh: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/Leh_City_seen_from_Shanti_Stupa.JPG/1280px-Leh_City_seen_from_Shanti_Stupa.JPG',
+  Goa: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Palolem_Beach%2C_South_Goa.jpg/1280px-Palolem_Beach%2C_South_Goa.jpg',
+  Umrah: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/The_Ka%27ba%2C_Great_Mosque_of_Mecca%2C_Saudi_Arabia_%284%29.jpg/1280px-The_Ka%27ba%2C_Great_Mosque_of_Mecca%2C_Saudi_Arabia_%284%29.jpg',
+  Hajj: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/Masjid_Nabawi_The_Prophet%27s_Mosque%2C_Madina.jpg/1280px-Masjid_Nabawi_The_Prophet%27s_Mosque%2C_Madina.jpg',
+  Baghdad: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/5628442718_b10fc2c47f_o.jpg/1280px-5628442718_b10fc2c47f_o.jpg',
+  India: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Munnar_Overview.jpg/1280px-Munnar_Overview.jpg',
+  Himachal: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/Leh_City_seen_from_Shanti_Stupa.JPG/1280px-Leh_City_seen_from_Shanti_Stupa.JPG',
+  Andaman: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Palolem_Beach%2C_South_Goa.jpg/1280px-Palolem_Beach%2C_South_Goa.jpg'
+};
+const COUNTRIES = [
+  { c:'AE', dial:'+971', name:'United Arab Emirates', min:8, max:9 },
+  { c:'SA', dial:'+966', name:'Saudi Arabia', min:8, max:9 },
+  { c:'IN', dial:'+91', name:'India', min:10, max:10 },
+  { c:'QA', dial:'+974', name:'Qatar', min:8, max:8 },
+  { c:'KW', dial:'+965', name:'Kuwait', min:8, max:8 },
+  { c:'BH', dial:'+973', name:'Bahrain', min:8, max:8 },
+  { c:'OM', dial:'+968', name:'Oman', min:8, max:8 },
+  { c:'GB', dial:'+44', name:'United Kingdom', min:9, max:10 },
+  { c:'US', dial:'+1', name:'United States', min:10, max:10 },
+  { c:'PK', dial:'+92', name:'Pakistan', min:10, max:10 },
+  { c:'BD', dial:'+880', name:'Bangladesh', min:9, max:10 },
+  { c:'MY', dial:'+60', name:'Malaysia', min:9, max:10 },
+  { c:'ID', dial:'+62', name:'Indonesia', min:9, max:12 },
+  { c:'TR', dial:'+90', name:'Türkiye', min:10, max:10 },
+  { c:'EG', dial:'+20', name:'Egypt', min:10, max:10 }
+];
+const CONTACT = [
+  { k:'name', q:'Could you please share your full name?' },
+  { k:'phone', q:'Could you share the best phone number to reach you on? Choose your country code first, then type the number in the box below.' },
+  { k:'email', q:'And could you share your email address? I will send your itinerary there too.' },
+  { k:'method', q:'How would you like the specialist to get in touch?', r:['WhatsApp','Phone call','Email'] },
+  { k:'notes', q:'Is there anything else they should know — dietary needs, mobility, or flexible dates? This one is optional.', r:['Nothing else'] }
+];
+const STAYS = {
+  Kashmir: [{ name:'Heritage houseboat', place:'Dal Lake, Srinagar', img:'https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/Dal_lake_by_Ahanger_HOBO.jpg/960px-Dal_lake_by_Ahanger_HOBO.jpg' }],
+  Kerala: [{ name:'Kumarakom Lake Resort', place:'Kumarakom backwaters', img:'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Kumarakom_Lake_Resort_%28HDR%29_%288660427371%29.jpg/960px-Kumarakom_Lake_Resort_%28HDR%29_%288660427371%29.jpg' },
+           { name:'Brunton Boatyard', place:'Fort Kochi', img:'https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/Brunton_Boatyard_Hotel.jpg/960px-Brunton_Boatyard_Hotel.jpg' }],
+  Rajasthan: [{ name:'Rambagh Palace', place:'Jaipur', img:'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/Rambagh_Palace_hotel_Jaipur_lobby_courtyard.jpg/960px-Rambagh_Palace_hotel_Jaipur_lobby_courtyard.jpg' },
+              { name:'Taj Lake Palace', place:'Lake Pichola, Udaipur', img:'https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/Udaipur_Lake_Palace.jpg/960px-Udaipur_Lake_Palace.jpg' }],
+  Goa: [{ name:'Taj Fort Aguada Resort', place:'Candolim, North Goa', img:'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/Taj_Fort_Aguada_Resort.jpg/960px-Taj_Fort_Aguada_Resort.jpg' }],
+  Ladakh: [{ name:'Nimmu House', place:'Nimmu, near Leh', img:'https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/Nimmu_House_-_Heritage_Hotel_In_Leh%2C_Ladakh.jpg/960px-Nimmu_House_-_Heritage_Hotel_In_Leh%2C_Ladakh.jpg' }],
+  Umrah: [{ name:'Abraj Al Bait towers', place:'Facing the Haram, Makkah', img:'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Abraj_Al_Bait_Tower_2017.jpg/960px-Abraj_Al_Bait_Tower_2017.jpg' },
+          { name:'Hotels by Masjid an-Nabawi', place:'Central zone, Madinah', img:'https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Hotel_di_Sekitar_Masjid_Nabawi_%28Umroh_Ramadhan_2023%29-2.jpg/960px-Hotel_di_Sekitar_Masjid_Nabawi_%28Umroh_Ramadhan_2023%29-2.jpg' }],
+  Hajj: [{ name:'Mina camp', place:'Tent city, Mina', img:'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/Mina_Overview.JPG/960px-Mina_Overview.JPG' },
+         { name:'Abraj Al Bait towers', place:'Facing the Haram, Makkah', img:'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Abraj_Al_Bait_Tower_2017.jpg/960px-Abraj_Al_Bait_Tower_2017.jpg' }],
+  Baghdad: [{ name:'Palestine Hotel', place:'Firdos Square, Baghdad', img:'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/The_Baghdad_Meridien_Hotel_-_Flickr_-_Al_Jazeera_English.jpg/960px-The_Baghdad_Meridien_Hotel_-_Flickr_-_Al_Jazeera_English.jpg' }],
+  India: [{ name:'Rambagh Palace', place:'Jaipur', img:'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/Rambagh_Palace_hotel_Jaipur_lobby_courtyard.jpg/960px-Rambagh_Palace_hotel_Jaipur_lobby_courtyard.jpg' },
+          { name:'Brunton Boatyard', place:'Fort Kochi', img:'https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/Brunton_Boatyard_Hotel.jpg/960px-Brunton_Boatyard_Hotel.jpg' }]
+};
+const PROGRESS = ['Reading your answers','Choosing a route','Placing the nights','Matching experiences','Matching hotels to your preference','Drafting the enquiry'];
+const IN_SCOPE = 'We plan India — Kashmir, Kerala, Rajasthan, Ladakh, Goa, Himachal and the Andamans — plus Umrah, Hajj and ziyarat travel in Saudi Arabia and Iraq.';
+
+class Component extends DCLogic {
+  state = {
+    open: false, heroDraft: '', draft: '', messages: [], trip: {}, asking: null,
+    stage: 'idle', progressIdx: 0, itinerary: null, planMods: [], history: [], typing: false,
+    name: '', phone: '', email: '', notes: '', method: 'WhatsApp',
+    formError: '', agentError: '', reference: '', submitting: false, pendingSubmit: false, stacked: false,
+    sound: true, dial: '+971', fieldError: '', rejected: [], pendingRef: '', inferred: {}, resumed: false, whyOpen: {}, feedback: { rating: '', reasons: [] }, compare: null
+  };
+  scrollRef = React.createRef();
+  timers = [];
+
+  componentDidMount() {
+    this.onResize = () => { const st = window.innerWidth < 760; if (st !== this.state.stacked) this.setState({ stacked: st }); };
+    window.addEventListener('resize', this.onResize);
+    this.onResize();
+    try {
+      const saved = JSON.parse(localStorage.getItem('aht-planner-v1') || 'null');
+      if (saved && saved.messages && saved.messages.length && saved.stage !== 'confirmed') {
+        if (saved.stage === 'planning') { saved.stage = 'idle'; saved.stopped = true; }
+        // personal details are never restored from this device
+        ['name','phone','email','notes'].forEach(k => { delete saved[k]; });
+        if (saved.stage === 'enquiry') { saved.stage = saved.itinerary ? 'plan' : 'idle'; saved.asking = null; saved.notesAsked = false; saved.methodAsked = false; }
+        this.setState(Object.assign({}, saved, { resumed: true }));
+      }
+    } catch (e) {}
+    this.demo = /demo/.test(location.hash);
+    if (this.demo) { try { localStorage.removeItem('aht-planner-v1'); } catch (e) {} this.setState({ resumed: false }); this.openPlanner(null, true); }
+    else if (this.props.openPlannerOnLoad) { document.body.style.overflow = 'hidden'; this.setState({ open: true }); }
+    this.later(() => this.setupMotion(), 60);
+  }
+  setupMotion() {
+    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const sections = [...document.querySelectorAll('section')];
+    if (!sections.length) return;
+    const ease = 'cubic-bezier(.2,.8,.2,1)';
+    // hero: staggered entrance on load, slow settle on imagery
+    const hero = sections[0];
+    const heroKids = [...(hero.querySelector('div > div') || hero).children];
+    const textCol = heroKids[0] ? [...heroKids[0].children] : [];
+    textCol.forEach((el, i) => { el.style.animation = 'ahtRise .7s ' + ease + ' ' + (0.08 + i * 0.09) + 's both'; });
+    if (heroKids[1]) {
+      heroKids[1].style.animation = 'ahtRise .8s ' + ease + ' .25s both';
+      heroKids[1].querySelectorAll('image-slot, img').forEach(im => { im.style.animation = 'ahtZoom 1.6s ' + ease + ' .25s both'; });
+    }
+    if (reduce || !('IntersectionObserver' in window)) return;
+    // later sections: reveal on scroll, children staggered
+    const rest = sections.slice(1).concat([...document.querySelectorAll('footer')]);
+    const prep = el => { el.style.opacity = '0'; el.style.transform = 'translateY(24px)'; el.style.transition = 'opacity .7s ' + ease + ', transform .7s ' + ease; };
+    const groups = rest.map(sec => {
+      const grid = sec.querySelector('[style*="grid-template-columns"]');
+      const items = grid ? [...grid.children].slice(0, 12) : [];
+      prep(sec);
+      items.forEach((it, i) => { prep(it); it.style.transitionDelay = (0.12 + i * 0.06) + 's'; });
+      return { sec, items };
+    });
+    this.motionIO = new IntersectionObserver(entries => {
+      entries.forEach(en => {
+        if (!en.isIntersecting) return;
+        const g = groups.find(x => x.sec === en.target);
+        [en.target].concat(g ? g.items : []).forEach(el => { el.style.opacity = '1'; el.style.transform = 'none'; });
+        this.motionIO.unobserve(en.target);
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    groups.forEach(g => this.motionIO.observe(g.sec));
+  }
+  persist() {
+    const s = this.state;
+    try {
+      if (s.stage === 'confirmed' || !s.messages.length) { localStorage.removeItem('aht-planner-v1'); return; }
+      const keep = {};
+      ['messages','trip','stage','itinerary','planMods','history','asking','method','notesAsked','methodAsked','dial','escalated','stopped','rejected','pendingRef','inferred','feedback'].forEach(k => { keep[k] = s[k]; });
+      localStorage.setItem('aht-planner-v1', JSON.stringify(keep));
+    } catch (e) {}
+  }
+  componentWillUnmount() { this.timers.forEach(clearTimeout); window.removeEventListener('resize', this.onResize); if (this.motionIO) this.motionIO.disconnect(); }
+  later(fn, ms) { const t = setTimeout(fn, ms); this.timers.push(t); return t; }
+
+  componentDidUpdate() {
+    this.persist();
+    const q = this.state.typing ? '' : (this.state.asking || '');
+    if (q !== this.lastFocusQ) {
+      this.lastFocusQ = q;
+      if (['name','phone','email','notes'].includes(q)) {
+        const inp = [...document.querySelectorAll('input')].find(i => i.style.background === 'transparent');
+        if (inp) this.later(() => inp.focus({ preventScroll: true }), 60);
+      }
+    }
+    const key = this.state.messages.length + '|' + this.state.typing + '|' + this.state.stage;
+    if (key === this.lastScrollKey) return;
+    this.lastScrollKey = key;
+    this.scrollDown();
+  }
+  findPane() { return [...document.querySelectorAll('div')].find(d => d.style.padding === '20px 20px 8px' && d.style.overflowY === 'auto'); }
+  scrollDown() {
+    const run = () => {
+      const el = this.findPane();
+      if (!el || !el.isConnected) return;
+      // 1. the conversation pane itself, when it is the scrolling box
+      const own = el.scrollHeight - el.clientHeight;
+      if (own > 2) el.scrollTop = own;
+      // 2. in stacked layouts the planner body scrolls instead — bring the pane's bottom into view
+      let node = el.parentElement;
+      while (node && node !== document.body) {
+        if (node.scrollHeight - node.clientHeight > 2) {
+          const delta = el.getBoundingClientRect().bottom - node.getBoundingClientRect().bottom;
+          if (delta > 2) {
+            node.scrollTop = Math.min(node.scrollTop + delta, node.scrollHeight - node.clientHeight);
+          }
+        }
+        node = node.parentElement;
+      }
+    };
+    run();
+    [40, 130, 280, 520].forEach(ms => this.later(run, ms));
+  }
+
+  /* short, quiet WebAudio cues — no asset loading, respects the sound toggle */
+  tone(freq, dur, type, gain, at, slideTo) {
+    const ctx = this.ctx; const t0 = ctx.currentTime + (at || 0);
+    const o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = type || 'sine'; o.frequency.setValueAtTime(freq, t0);
+    if (slideTo) o.frequency.exponentialRampToValueAtTime(slideTo, t0 + dur);
+    g.gain.setValueAtTime(0.0001, t0);
+    g.gain.exponentialRampToValueAtTime(gain || 0.05, t0 + 0.012);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    o.connect(g); g.connect(ctx.destination); o.start(t0); o.stop(t0 + dur + 0.02);
+  }
+  sfx(kind) {
+    if (!this.state.sound) return;
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
+      if (!this.ctx) this.ctx = new AC();
+      if (this.ctx.state === 'suspended') this.ctx.resume();
+      if (kind === 'tap') this.tone(1180, 0.05, 'sine', 0.035);
+      else if (kind === 'send') this.tone(560, 0.09, 'sine', 0.045, 0, 900);
+      else if (kind === 'receive') this.tone(430, 0.12, 'sine', 0.04, 0, 360);
+      else if (kind === 'open') { this.tone(420, 0.1, 'sine', 0.035); this.tone(630, 0.12, 'sine', 0.03, 0.06); }
+      else if (kind === 'step') this.tone(760, 0.045, 'triangle', 0.022);
+      else if (kind === 'success') { this.tone(660, 0.13, 'sine', 0.05); this.tone(880, 0.13, 'sine', 0.045, 0.1); this.tone(1320, 0.22, 'sine', 0.04, 0.2); }
+      else if (kind === 'error') { this.tone(300, 0.14, 'triangle', 0.045); this.tone(220, 0.18, 'triangle', 0.04, 0.1); }
+    } catch (e) {}
+  }
+
+  pushUser(text) { this.sfx('send'); this.setState(s => ({ resumed: false, messages: [...s.messages, { role: 'user', text }] })); this.scrollDown(); }
+  say(text, delay) {
+    this.setState({ typing: true });
+    this.scrollDown();
+    this.later(() => {
+      this.sfx('receive');
+      this.setState(s => ({ typing: false, messages: [...s.messages, { role: 'ai', text }] }));
+      this.scrollDown();
+    }, delay || 700);
+  }
+  ask(slot, prefix) {
+    this.setState({ asking: slot.k });
+    this.say((prefix ? prefix + '\n\n' : '') + slot.q, prefix ? 900 : 650);
+  }
+
+  openPlanner(seed, force) {
+    // an in-progress conversation is never thrown away silently
+    if (!force && this.state.messages.length && this.state.stage !== 'confirmed') {
+      this.setState({ open: true });
+      document.body.style.overflow = 'hidden';
+      this.sfx('open');
+      if (seed) this.later(() => this.handleUser(seed), 220);
+      else this.scrollDown();
+      return;
+    }
+    this.timers.forEach(clearTimeout); this.timers = [];
+    this.setState({ open: true, stage: 'idle', messages: [], trip: {}, itinerary: null, planMods: [], history: [], asking: null, agentError: '', formError: '', reference: '', draft: '', fieldError: '', notesAsked: false, methodAsked: false, escalated: false, stopped: false, rejected: [], pendingRef: '', inferred: {}, resumed: false, whyOpen: {}, feedback: { rating: '', reasons: [] }, compare: null, name: '', phone: '', email: '', notes: '' });
+    document.body.style.overflow = 'hidden';
+    this.sfx('open');
+    if (seed) this.later(() => this.handleUser(seed), 220);
+    else this.say('I plan journeys across India, Saudi Arabia and Iraq — leisure, family, honeymoon, Umrah, Hajj and ziyarat.\n\nI draft a plan and pass it to a specialist. I cannot quote prices, take payment or book anything myself, and I do not give religious rulings, visa or medical advice \u2014 those go to a person.\n\nTell me what you have in mind, in your own words.', 450);
+  }
+  close = () => { if (this.demo) { this.openPlanner(null, true); return; } document.body.style.overflow = ''; this.setState({ open: false }); };
+
+  extract(text) {
+    const t = ' ' + text.toLowerCase() + ' ';
+    const out = {};
+    const found = [];
+    Object.keys(DESTS).forEach(k => { if (t.indexOf(k) > -1 && found.indexOf(DESTS[k]) < 0) found.push(DESTS[k]); });
+    if (found.length) { out.destination = found[0]; out._multi = found; }
+    const m = MONTHS.find(x => t.indexOf(x) > -1);
+    if (m) out.month = m === 'ramadan' ? 'Ramadan' : m.charAt(0).toUpperCase() + m.slice(1);
+    if (/\bflexible\b/.test(t)) out.month = out.month || 'Flexible';
+    const yr = t.match(/\b20(2[6-9]|3[0-5])\b/); if (yr) out.month = 'Hajj ' + yr[0];
+    let d = t.match(/(\d+)\s*(?:day|days|nights?)/); if (d) out.duration = +d[1];
+    let w = t.match(/(\d+)\s*week/); if (w) out.duration = +w[1] * 7;
+    if (/two weeks|fortnight/.test(t)) out.duration = 14;
+    if (/\ba week\b/.test(t)) out.duration = 7;
+    if (/\bfamily\b/.test(t)) out.group = 'Family';
+    if (/\bcouple\b|honeymoon\b/.test(t)) out.group = 'Couple';
+    if (/\bfriends\b/.test(t)) out.group = 'Friends';
+    if (/\bsolo\b|just me|by myself|\balone\b/.test(t)) { out.group = 'Just me'; out.pax = '1 adult'; }
+    const ad = t.match(/(\d+)\s*adult/); const ch = t.match(/(\d+)\s*(?:child|children|kid|kids)/);
+    const fam = t.match(/family of\s*(\d+)/);
+    if (ad || ch) out.pax = [ad ? ad[1] + ' adult' + (+ad[1] > 1 ? 's' : '') : '', ch ? ch[1] + ' child' + (+ch[1] > 1 ? 'ren' : '') : ''].filter(Boolean).join(' + ');
+    else if (fam) out.pax = 'Family of ' + fam[1];
+    const or = text.match(/from\s+([A-Za-z][A-Za-z\s]{2,18}?)(?=\s*(?:,|\.|and|for|in|with|to|$))/i);
+    out._inferred = [];
+    if (or) { const c = or[1].trim(); if (c.length > 2 && !MONTHS.includes(c.toLowerCase())) { out.origin = c.replace(/\b\w/g, x => x.toUpperCase()); out._inferred.push('origin'); } }
+    const st = t.match(/(\d)\s*star/); if (st) out.hotel = st[1] + ' star';
+    if (/\bluxur/.test(t)) { out.style = 'Luxury'; if (!out.hotel) { out.hotel = '5 star'; out._inferred.push('hotel'); } }
+    if (/\bsnow\b|\bski\b/.test(t)) out.style = 'Snow & mountains';
+    if (/\badventure\b|trek/.test(t)) out.style = 'Adventure';
+    if (/\brelax|\bslow\b/.test(t)) out.style = 'Relaxed family';
+    if (/\bbudget\b|\bcheap\b|affordable|low cost/.test(t)) out.budget = 'Budget';
+    if (/walking distance/.test(t)) out.proximity = 'Walking distance';
+    return out;
+  }
+
+  country() { return COUNTRIES.find(c => c.dial === this.state.dial) || COUNTRIES[0]; }
+  validName(raw) {
+    const nm = raw.replace(/^(my name is|i am|i'm|it's|this is)\s+/i, '').trim().replace(/\s+/g, ' ');
+    if (nm.length < 2) return { error: 'I need a name for the enquiry — first name is enough.' };
+    if (/\d/.test(nm)) return { error: 'Names should not contain numbers — could you type it again?' };
+    if (!/^[A-Za-z\u00C0-\u024F' .-]+$/.test(nm)) return { error: 'That has characters I cannot read as a name. Letters, spaces, hyphens and apostrophes only.' };
+    if (nm.length > 60) return { error: 'That is longer than a name field allows — please shorten it.' };
+    return { value: nm.replace(/\b[a-z]/g, c => c.toUpperCase()) };
+  }
+  validPhone(raw) {
+    const co = this.country();
+    let t = raw.trim().replace(/[\s()\-.]/g, '');
+    const typed = t.match(/^\+(\d{1,4})/);
+    if (typed) {
+      const hit = COUNTRIES.find(c => c.dial === '+' + typed[1]) || COUNTRIES.find(c => t.startsWith(c.dial));
+      if (!hit) return { error: 'I do not recognise that country code. Pick your country from the list beside the field.' };
+      return this.checkLocal(t.slice(hit.dial.length), hit, true);
+    }
+    if (t.startsWith('00')) return this.validPhone('+' + t.slice(2));
+    return this.checkLocal(t, co, false);
+  }
+  checkLocal(local, co, explicit) {
+    local = local.replace(/^0+/, '');
+    if (!/^\d+$/.test(local)) return { error: 'A phone number should be digits only, apart from the country code.' };
+    if (/^(\d)\1+$/.test(local)) return { error: 'That looks like a placeholder rather than a real number.' };
+    if (local.length < co.min) return { error: 'Numbers in ' + co.name + ' need ' + (co.min === co.max ? co.min : co.min + '–' + co.max) + ' digits after ' + co.dial + '. That one has ' + local.length + '.' };
+    if (local.length > co.max) return { error: 'That is ' + local.length + ' digits — ' + co.name + ' numbers are ' + (co.min === co.max ? co.min : co.min + '–' + co.max) + ' after ' + co.dial + '.' };
+    return { value: co.dial + ' ' + local, dial: co.dial, changed: explicit && co.dial !== this.state.dial, country: co.name };
+  }
+  validEmail(raw) {
+    const em = raw.trim().replace(/\s+/g, '').replace(/^mailto:/i, '');
+    if ((em.match(/@/g) || []).length > 1) return { error: 'That has more than one @ in it — an email address needs exactly one.' };
+    if (!/^[^@\s]+@[^@\s]+$/.test(em)) return { error: 'An email address needs an @ — could you type it again?' };
+    const [, domain] = em.split('@');
+    if (!domain.includes('.')) return { error: 'The part after the @ needs a domain, like gmail.com.' };
+    if (!/^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/.test(em)) return { error: 'That email address does not look complete — could you check it?' };
+    if (/\.\./.test(em)) return { error: 'There are two dots together in that address.' };
+    return { value: em.toLowerCase() };
+  }
+
+  flow(trip) { return FLOWS[TYPE_OF[trip.destination] || 'leisure']; }
+  missing(trip) {
+    return this.flow(trip).find(s => {
+      if (trip[s.k]) return false;
+      if (s.k === 'pax' && trip.group === 'Just me') return false;
+      return true;
+    });
+  }
+
+  handleUser(text) {
+    const raw = text.trim(); if (!raw) return;
+    this.pushUser(raw);
+    const t = raw.toLowerCase();
+    const got = this.extract(raw);
+    const trip = Object.assign({}, this.state.trip);
+    const asking = this.state.asking;
+    let prefix = '';
+
+// once the enquiry is sent, anything further is a note for the specialist
+    if (this.state.stage === 'confirmed') {
+      this.setState({ notes: [this.state.notes, raw].filter(Boolean).join(' · ') });
+      this.say('Noted — I have added that to enquiry ' + this.state.reference + ', and the specialist will see it when they call you.', 700);
+      return;
+    }
+
+    // out-of-bounds topics are handed to a person with the context attached, never answered by the AI
+    if (!CONTACT.some(c => c.k === asking)) {
+      const d = this.deferTopic(t);
+      if (d) {
+        const merged = [this.state.notes, 'Asked the concierge: "' + raw + '"'].filter(Boolean).join(' \u00B7 ');
+        this.setState({ notes: merged }); this.state.notes = merged;
+        const hasTrip = Object.keys(got).some(k => k[0] !== '_');
+        const tail = 'I have attached your question to your enquiry so you will not have to repeat it.';
+        if (!hasTrip) { this.say(d + '\n\n' + tail + ' Your answers so far are kept.', 800); return; }
+        prefix = d + ' ' + tail;
+      }
+    }
+
+    // during contact capture, anything unrecognised is a refinement or a note — never a re-plan
+    if (this.state.stage === 'enquiry' && !CONTACT.some(c => c.k === asking)) {
+      const mod = this.matchRefine(t);
+      if (mod) { this.applyRefine(mod); return; }
+      const missing = CONTACT.find(c => !String(this.state[c.k] || '').trim() && c.k !== 'notes');
+      if (missing) { this.askContact('Let me capture that with your details.'); return; }
+      const merged = [this.state.notes, raw].filter(Boolean).join(' · ');
+      this.setState({ notes: merged }); this.state.notes = merged;
+      this.say('Added that to your enquiry. Press Send enquiry below when you are ready.', 650);
+      return;
+    }
+
+    // a pending confirmation answers itself — never re-read it as a destination
+    if (asking === 'region') {
+      if (/pakistan|azad|muzaffarabad|somewhere else|\bno\b/.test(t)) {
+        trip.region = 'Other';
+        this.setState({ trip, asking: null });
+        this.say('We only operate in Indian Kashmir, with Srinagar as the base. I can plan that, or suggest Himachal or Ladakh instead. Shall I continue with Srinagar?', 800);
+        return;
+      }
+      trip.region = 'India'; trip.destination = 'Kashmir';
+      this.setState({ trip, asking: null }, () => this.advance('Srinagar it is.'));
+      return;
+    }
+
+    // contact details are collected in conversation, not in a form
+    if (CONTACT.some(c => c.k === asking)) {
+      if (asking === 'name') {
+        const r = this.validName(raw);
+        if (r.error) { this.reject(r.error); return; }
+        this.setState({ name: r.value, fieldError: '' }); this.state.name = r.value;
+        this.askContact('Thank you, ' + r.value.split(' ')[0] + '.');
+        return;
+      }
+      if (asking === 'phone') {
+        const r = this.validPhone(raw);
+        if (r.error) { this.reject(r.error); return; }
+        this.setState({ phone: r.value, dial: r.dial, fieldError: '' });
+        this.state.phone = r.value; this.state.dial = r.dial;
+        this.askContact(r.changed ? 'Got it — I have set the country to ' + r.country + '.' : 'Got it.');
+        return;
+      }
+      if (asking === 'email') {
+        const r = this.validEmail(raw);
+        if (r.error) { this.reject(r.error); return; }
+        this.setState({ email: r.value, fieldError: '' }); this.state.email = r.value;
+        this.askContact('Saved.');
+        return;
+      }
+      if (asking === 'method') {
+        const m = /whats/i.test(raw) ? 'WhatsApp' : /call|phone/i.test(raw) ? 'Phone call' : /mail/i.test(raw) ? 'Email' : 'WhatsApp';
+        this.setState({ method: m }); this.state.method = m;
+        this.askContact('Noted — ' + m + '.');
+        return;
+      }
+      if (asking === 'notes') {
+        const none = /^(no|none|nothing|nothing else|nope|that's all|thats all)\b/i.test(raw);
+        this.setState({ notes: none ? '' : raw.trim(), asking: null });
+        this.say(this.summaryText(), 750);
+        return;
+      }
+    }
+
+    if (asking && Object.keys(got).filter(k => k[0] !== '_').length === 0) {
+      // an answer I cannot read is clarified, not guessed
+      const unclear = (asking === 'pax' && !/\d|\b(one|two|three|four|five|six|couple|family|solo|alone|just me)\b/i.test(raw))
+        || (asking === 'month' && !/\d|jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec|ramadan|shawwal|rajab|shaban|muharram|dhul|hajj|eid|flexible|decided|summer|winter|spring|autumn|monsoon|soon|next|this/i.test(raw));
+      if (unclear) {
+        this.say('I am not sure I read \u201C' + raw + '\u201D correctly, and I would rather not guess.\n\n' + (asking === 'pax' ? 'Could you give me a number \u2014 for example \u201C2 adults and 2 children\u201D?' : 'Could you give me a month or season \u2014 for example \u201CMarch\u201D or \u201CRamadan\u201D \u2014 or say flexible?'), 700);
+        return;
+      }
+      if (asking === 'duration') { const n = parseInt(raw, 10); if (n) trip.duration = n; }
+      else if (asking !== 'destination') trip[asking] = raw.replace(/^\w/, c => c.toUpperCase());
+    }
+
+    const prevDest = trip.destination, prevDur = trip.duration;
+    Object.keys(got).forEach(k => { if (k[0] !== '_') trip[k] = got[k]; });
+    {
+      const inf = Object.assign({}, this.state.inferred);
+      Object.keys(got).forEach(k => { if (k[0] !== '_') delete inf[k]; });
+      (got._inferred || []).forEach(k => { inf[k] = true; });
+      if (asking && inf[asking]) delete inf[asking];
+      this.state.inferred = inf; this.setState({ inferred: inf });
+    }
+    if (got.destination && prevDest && got.destination !== prevDest) {
+      ['style','hotel','proximity','month','duration'].forEach(k => { if (TYPE_OF[got.destination] || TYPE_OF[prevDest]) delete trip[k]; });
+      this.setState({ itinerary: null, planMods: [] });
+      prefix = 'No problem — switching to ' + got.destination + '. I\u2019ll keep your traveller details and rebuild the rest.';
+    }
+
+    if (got._multi && got._multi.length > 2 && trip.duration && trip.duration <= 4) {
+      trip.destination = got._multi[0]; delete trip.duration;
+      this.setState({ trip, asking: 'duration' });
+      this.say(got._multi.slice(0, 3).join(', ') + ' in ' + (got.duration || 2) + ' days would be almost entirely travel.\n\nEither give me 12\u201314 days for all three, or let\u2019s do ' + got._multi[0] + ' properly in 5\u20137. Which would you prefer?', 1000);
+      return;
+    }
+
+    if (trip.destination === 'Kashmir' && !trip.region && !trip.month && !trip.duration) {
+      trip.region = 'pending';
+      this.setState({ trip, asking: 'region' });
+      this.say('Absolutely. Just to confirm — you mean Kashmir in India, flying into Srinagar?', 700);
+      return;
+    }
+    if (trip.destination === 'Kashmir' && !trip.region) trip.region = 'India';
+
+    if (this.state.itinerary && !got.destination) {
+      const mod = this.matchRefine(t);
+      if (mod) { this.setState({ trip }); this.applyRefine(mod, trip); return; }
+      if (got.duration && got.duration !== prevDur) { this.setState({ trip }); this.applyRefine({ key: 'duration', label: got.duration + ' days' }, trip); return; }
+    }
+
+    if (trip.budget === 'Budget' && (trip.hotel === '5 star' || trip.style === 'Luxury')) {
+      delete trip.budget;
+      this.setState({ trip, asking: null });
+      this.say('A five-star, luxury-paced trip and a tight budget pull against each other. Two honest options: keep 5-star but shorten to 4\u20135 days, or keep the full length in strong 4-star properties with the same experiences.\n\nWhich trade-off would you rather make?', 1000);
+      return;
+    }
+
+    if (!trip.destination) {
+      // a named place we do not cover is answered honestly, not planned anyway
+      const named = raw.match(/\b(japan|thailand|bali|vietnam|europe|paris|london|switzerland|turkey|istanbul|egypt|maldives|singapore|australia|canada|america|usa|china|korea|nepal|bhutan|sri lanka|mauritius|morocco|spain|italy|greece|georgia|azerbaijan|baku|tbilisi)\b/i);
+      if (named) {
+        this.setState({ trip, asking: 'destination' });
+        this.say('I cannot plan ' + named[0].replace(/\b\w/g, c => c.toUpperCase()) + ' — it is outside where we operate.\n\n' + IN_SCOPE + '\n\nWould any of those work, or shall I pass your enquiry to a specialist who can advise?', 850);
+        return;
+      }
+      this.setState({ trip, asking: 'destination' });
+      this.say((prefix ? prefix + '\n\n' : '') + 'Happy to plan it. I just need a direction to start from — where would you like to go, or what kind of trip is it?', 800);
+      return;
+    }
+
+    const filled = Object.keys(got).filter(k => k[0] !== '_');
+    if (!prefix && filled.length >= 2) {
+      const bits = [trip.destination, trip.month, trip.duration ? trip.duration + ' days' : '', trip.pax || trip.group, trip.origin ? 'from ' + trip.origin : '', trip.style, trip.hotel].filter(Boolean);
+      prefix = 'Here is how I read that: ' + bits.join(' · ') + '.\nNothing is fixed — tap anything under Your trip if I misread it.';
+    }
+    this.setState({ trip, stopped: false }, () => this.advance(prefix));
+  }
+
+  advance(prefix) {
+    const next = this.missing(this.state.trip);
+    if (next) { this.ask(next, prefix || this.ack(this.state.trip, next)); return; }
+    this.startPlanning(prefix);
+  }
+
+  ack(trip, next) {
+    const d = trip.destination;
+    if (next.k === 'group' && trip.month && trip.duration) return d + ' in ' + trip.month + ' for ' + trip.duration + ' days works well' + (d === 'Kashmir' ? ' — that\u2019s peak snow season' : '') + '.';
+    if (next.k === 'pax') return 'Noted.';
+    if (next.k === 'style') return 'Got it' + (trip.origin ? ' — departing ' + trip.origin + '.' : '.');
+    if (next.k === 'proximity') return 'Thank you.';
+    if (next.k === 'hotel' && trip.style) return trip.style === 'Snow & mountains' ? 'Then I\u2019ll build it around Gulmarg, snow experiences and scenic stays, at a comfortable pace.' : 'Understood.';
+    return '';
+  }
+
+  deferTopic(t) {
+    if (/\b(price|prices|pricing|quote|how much|payment|deposit|refund|discount)\b/.test(t))
+      return 'I cannot quote prices or take payment — only a specialist can, once availability is confirmed.';
+    if (/\b(fatwa|ruling|permissible|halal or haram|is it (haram|halal|allowed)|ihram rule|miqat|menstruat|period during|hajj badal|badal)\b/.test(t))
+      return 'That is a religious ruling, and I should not answer it. A scholar or your group leader can — your specialist will connect you.';
+    if (/\b(visa|passport|vaccin|meningitis|medical|medication|pregnan|doctor|diabet|heart condition|surgery|fit to travel)\b/.test(t))
+      return 'Visa, health and medical questions need a person who can check your situation — I should not advise on them. A specialist will.';
+    return '';
+  }
+
+  stopPlanning = () => {
+    this.timers.forEach(clearTimeout); this.timers = [];
+    this.sfx('tap');
+    this.setState({ stage: 'idle', typing: false, stopped: true, asking: null });
+    this.state.stage = 'idle';
+    this.say('Stopped. Your answers are kept — build the plan when you are ready, or change anything first.', 300);
+  };
+  escalate = () => {
+    this.pushUser('I would rather talk to a specialist');
+    this.setState({ stage: 'enquiry', escalated: true, stopped: false });
+    this.state.stage = 'enquiry'; this.state.escalated = true;
+    this.askContact('Of course. I will pass what we have so far to a specialist — I just need how to reach you.');
+  };
+  startPlanning(prefix) {
+    const trip = this.state.trip;
+    this.setState({ asking: null, stage: 'planning', progressIdx: 0, agentError: '', stopped: false });
+    if (prefix) this.say(prefix, 400);
+    this.say('That\u2019s everything I need. Planning your ' + trip.destination + ' journey now.', 500);
+    const step = i => this.later(() => {
+      if (i >= PROGRESS.length) { this.buildItinerary(); return; }
+      this.sfx('step'); this.setState({ progressIdx: i }); step(i + 1);
+    }, 620);
+    step(0);
+  }
+
+  nights(trip) {
+    const d = trip.duration;
+    if (typeof d === 'number') return Math.max(3, Math.min(10, d));
+    const n = parseInt(d, 10);
+    return n ? Math.max(3, Math.min(10, n)) : 6;
+  }
+
+  makeDays(trip) {
+    const pool = POOLS[trip.destination] || POOLS.India;
+    const n = this.nights(trip);
+    const days = [];
+    for (let i = 0; i < n; i++) {
+      const src = pool[i < pool.length - 1 ? i % (pool.length - 1) : pool.length - 1];
+      days.push(Object.assign({}, src, { n: i + 1 }));
+    }
+    days[days.length - 1] = Object.assign({}, pool[pool.length - 1], { n: n });
+    return days;
+  }
+
+  // GAP 2: branching \u2014 compare two versions of the plan before choosing
+  openCompare = () => {
+    this.sfx('tap');
+    const n = this.nights(this.state.trip);
+    const alt = n <= 8 ? n + 2 : n - 2;
+    this.pushUser('Compare options');
+    this.setState({ compare: { n, alt } });
+    this.say('Here are two versions side by side. Pick one and I will keep the other as ruled out.', 500);
+  };
+  pickCompare = which => {
+    const c = this.state.compare; if (!c) return;
+    this.sfx('tap');
+    if (which === 'a') {
+      const rej = this.state.rejected.concat([{ key: 'cmp-' + c.alt, label: c.alt + ' days' }]);
+      this.state.rejected = rej; this.setState({ compare: null, rejected: rej });
+      this.pushUser('Keep ' + c.n + ' days');
+      this.say('Keeping ' + c.n + ' days. I have noted ' + c.alt + ' days as ruled out.', 500);
+    } else {
+      this.pushUser('Switch to ' + c.alt + ' days');
+      const t = Object.assign({}, this.state.trip, { duration: c.alt });
+      this.setState({ compare: null });
+      this.applyRefine({ key: 'duration', label: c.alt + ' days' }, t);
+    }
+  };
+
+  // GAP 3: user-driven training \u2014 rate the plan and say why
+  rate = r => { this.sfx('tap'); const f = { rating: r, reasons: r === 'up' ? [] : this.state.feedback.reasons }; this.state.feedback = f; this.setState({ feedback: f }); };
+  toggleReason = t => { this.sfx('tap'); const cur = this.state.feedback.reasons; const reasons = cur.includes(t) ? cur.filter(x => x !== t) : cur.concat([t]); const f = { rating: 'down', reasons }; this.state.feedback = f; this.setState({ feedback: f }); };
+
+  buildItinerary(keepMods) {
+    if (!keepMods) { this.setState({ planMods: [] }); this.state.planMods = []; }
+    const trip = this.state.trip;
+    const n = this.nights(trip);
+    const days = this.makeDays(trip);
+    this.setState({ itinerary: days, stage: 'plan' });
+    const tone = TYPE_OF[trip.destination]
+      ? 'Your ' + trip.destination + ' plan is ready on the right, with the ziyarat and hotel proximity you asked for. Please review it and tell me what to adjust.'
+      : 'Here\u2019s your ' + n + '-day ' + trip.destination + ' journey. Have a look on the right — I can make it slower, add experiences, cut driving or change the hotels.';
+    this.say(tone, 800);
+  }
+
+  matchRefine(t) {
+    if (/relax|slower|slow down|less rushed/.test(t)) return { key: 'relaxed', label: 'more relaxed' };
+    if (/more snow|snow activ/.test(t)) return { key: 'snow', label: 'more snow' };
+    if (/less driv|reduce driv|too much driv/.test(t)) return { key: 'drive', label: 'less driving' };
+    if (/upgrade|better hotel|nicer hotel/.test(t)) return { key: 'upgrade', label: 'upgraded hotels' };
+    if (/budget|cheaper|affordable/.test(t)) return { key: 'budget', label: 'budget-friendly' };
+    if (/add (a|one more|another) day|one more day|extra day/.test(t)) return { key: 'addday', label: 'one more day' };
+    return null;
+  }
+
+  snapshot(applies) {
+    const snap = { itinerary: this.state.itinerary, trip: Object.assign({}, this.state.trip), planMods: this.state.planMods.slice(), applies: applies || null };
+    const history = [...this.state.history, snap].slice(-8);
+    this.setState({ history }); this.state.history = history;
+  }
+  undoRefine = () => {
+    const h = this.state.history.slice();
+    const prev = h.pop();
+    if (!prev) return;
+    this.sfx('tap');
+    const rej = this.state.rejected.slice();
+    if (prev.applies && !rej.some(r => r.key === prev.applies.key)) rej.push(prev.applies);
+    this.setState({ history: h, itinerary: prev.itinerary, trip: prev.trip, planMods: prev.planMods, rejected: rej });
+    this.state.history = h; this.state.planMods = prev.planMods; this.state.rejected = rej;
+    this.say('Reverted' + (prev.applies ? ' “' + prev.applies.label + '”' : ' the last change') + '. I will not suggest it again, and I will tell the specialist you ruled it out.', 500);
+  };
+  applyRefine(mod, tripIn) {
+    this.snapshot({ key: mod.key, label: mod.label });
+    const trip = Object.assign({}, tripIn || this.state.trip);
+    let days = (this.state.itinerary || []).map(d => Object.assign({}, d));
+    let note = '';
+    if (mod.key === 'relaxed') {
+      days = days.map(d => /drive|Drive/.test(d.acts) ? Object.assign({}, d, { title: d.title + ' (easy pace)', timing: 'Late start', acts: 'Unhurried morning, then ' + d.acts }) : d);
+      note = 'Softened the pace — later starts and one unstructured afternoon in each leg.';
+    } else if (mod.key === 'snow') {
+      days = days.map(d => d.place === 'Gulmarg' ? Object.assign({}, d, { acts: d.acts + ' Added snowmobile ride and tubing park.', extra: 'Snow gear included' }) : d);
+      note = 'Added snowmobiles and tubing in Gulmarg, with a buffer day in case the Gondola closes.';
+    } else if (mod.key === 'drive') {
+      days = days.filter((d, i) => !(i > 0 && i < days.length - 1 && /\bdrive|hr drive/.test(d.timing + d.acts))).map((d, i) => Object.assign({}, d, { n: i + 1 }));
+      note = 'Dropped the longest transfer and gave those hours back to the places you already stay in.';
+    } else if (mod.key === 'upgrade') {
+      trip.hotel = trip.hotel === '5 star' ? '5 star' : (trip.hotel === '4 star' ? '5 star' : '4 star');
+      note = 'Moved the stays up to ' + trip.hotel + ' — lake-facing and heritage properties where available.';
+    } else if (mod.key === 'budget') {
+      trip.hotel = '3 star'; trip.budget = 'Budget';
+      note = 'Kept every experience, moved to well-reviewed 3-star stays and shared transfers where sensible.';
+    } else if (mod.key === 'addday') {
+      trip.duration = this.nights(trip) + 1;
+      this.setState({ trip }, () => { this.buildItinerary(true); this.say('Added a day — the extra night sits where it helps the pace most.', 700); });
+      return;
+    } else if (mod.key === 'duration') {
+      this.setState({ trip }, () => { this.buildItinerary(true); this.say('Rebuilt the whole plan for ' + this.nights(trip) + ' days.', 700); });
+      return;
+    }
+    this.setState({ itinerary: days, trip, planMods: [...this.state.planMods, mod.label] });
+    this.say(note, 750);
+  }
+
+  summaryText() {
+    const s = this.state, t = s.trip;
+    const trip = [(t.duration ? t.duration + '-day ' : '') + (t.destination || 'trip') + ' journey', t.month, t.pax || t.group, t.origin ? 'from ' + t.origin : ''].filter(Boolean).join(' · ');
+    const prefs = [t.style, t.hotel, t.proximity].filter(Boolean).join(' · ');
+    const lines = ['Here is what I will send to the team:', '', trip];
+    if (prefs) lines.push(prefs);
+    if (s.planMods.length) lines.push('Adjusted for ' + s.planMods.join(', '));
+    if (s.rejected.length) lines.push('Ruled out by you: ' + s.rejected.map(r => r.label).join(', '));
+    if (s.feedback.rating) lines.push('Your feedback on the plan: ' + (s.feedback.rating === 'up' ? 'useful' : 'not quite' + (s.feedback.reasons.length ? ' (' + s.feedback.reasons.join(', ') + ')' : '')));
+    lines.push('', [s.name, s.phone].filter(Boolean).join(' · '), s.email, 'Reach you on ' + s.method);
+    if (s.notes) lines.push('Note: ' + s.notes);
+    if (s.escalated) lines.push('You asked to speak with a specialist directly.');
+    lines.push('', 'This is only a draft enquiry. Nothing is booked, held or paid for, and only the details above are shared.', '', 'Does everything look right?');
+    return lines.join('\n');
+  }
+  reject(msg) { this.sfx('error'); this.setState({ fieldError: msg }); this.say(msg, 650); }
+  askContact = (prefix) => {
+    const next = CONTACT.find(c => c.k !== 'notes' && c.k !== 'method' && !String(this.state[c.k] || '').trim())
+      || (this.state.methodAsked ? null : CONTACT.find(c => c.k === 'method'))
+      || (this.state.notesAsked ? null : CONTACT.find(c => c.k === 'notes'));
+    if (!next) { this.setState({ asking: null }); this.state.asking = null; this.say((prefix ? prefix + '\n\n' : '') + this.summaryText(), 750); return; }
+    if (next.k === 'notes') { this.setState({ notesAsked: true }); this.state.notesAsked = true; }
+    if (next.k === 'method') { this.setState({ methodAsked: true }); this.state.methodAsked = true; }
+    this.setState({ asking: next.k, fieldError: '' });
+    this.say((prefix ? prefix + '\n\n' : '') + next.q, prefix ? 850 : 650);
+  };
+  reviewEnquiry = () => {
+    this.sfx('tap');
+    this.pushUser('Looks good — continue');
+    this.setState(st => ({ stage: 'enquiry', messages: [...st.messages, { role: 'ai', kind: 'snap', text: 'Here is your plan so far. You can download it or go back to it at any time.' }] }));
+    this.state.stage = 'enquiry';
+    this.say('To pass it to a specialist I need three quick details: your name, a phone number and an email. They are only used to contact you about this trip. They are emailed to the Al Hateem team through our form provider (FormSubmit) and are not saved on this device.', 700);
+    this.later(() => this.askContact(), 900);
+  };
+  backToPlan = () => { this.sfx('tap'); this.setState({ stage: 'plan', asking: null }); this.state.asking = null; };
+  downloadPdf = () => {
+    const s = this.state, t = s.trip;
+    const lib = window.jspdf && window.jspdf.jsPDF;
+    if (!lib || !s.itinerary) { this.say('I could not create the PDF just now. Please try again in a moment.', 500); return; }
+    this.sfx('tap');
+    const doc = new lib({ unit: 'pt', format: 'a4' });
+    const W = doc.internal.pageSize.getWidth(), H = doc.internal.pageSize.getHeight(), M = 52, TW = W - M * 2;
+    let y = M;
+    const need = h => { if (y + h > H - M) { doc.addPage(); y = M; } };
+    const text = (str, size, style, color, gap) => {
+      doc.setFont('helvetica', style || 'normal'); doc.setFontSize(size); doc.setTextColor.apply(doc, color || [16, 24, 40]);
+      const lines = doc.splitTextToSize(String(str), TW);
+      lines.forEach(line => { need(size * 1.4); doc.text(line, M, y); y += size * 1.4; });
+      y += gap || 0;
+    };
+    doc.setFillColor(15, 118, 110); doc.rect(0, 0, W, 6, 'F');
+    text('AL HATEEM TOURS  ·  DRAFT ITINERARY', 9, 'bold', [15, 118, 110], 10);
+    text((t.duration ? t.duration + '-day ' : '') + (t.destination || '') + ' journey', 22, 'bold', null, 4);
+    text([t.month, t.pax || t.group, t.origin ? 'from ' + t.origin : '', t.hotel].filter(Boolean).join('  ·  '), 11, 'normal', [71, 84, 103], 12);
+    text('This is a draft. A specialist confirms availability and price before anything is booked. Inclusions are typical, not held.', 10, 'italic', [181, 71, 8], 16);
+    s.itinerary.forEach(d => {
+      need(70);
+      doc.setDrawColor(228, 231, 236); doc.line(M, y - 6, W - M, y - 6); y += 8;
+      text('Day ' + d.n + '  ·  ' + d.place + '   —   ' + d.timing, 10, 'bold', [15, 118, 110], 2);
+      text(d.title, 13, 'bold', null, 2);
+      text(d.acts, 10.5, 'normal', [71, 84, 103], 2);
+      text((HOTELS[t.hotel] || 'Hotel to be advised') + '  ·  ' + d.extra, 9.5, 'normal', [102, 112, 133], 10);
+    });
+    const stays = STAYS[t.destination] || [];
+    if (stays.length) { y += 6; text('Where you could stay (examples)', 12, 'bold', null, 4); stays.forEach(x => text('•  ' + x.name + ', ' + x.place, 10.5, 'normal', [71, 84, 103], 0)); y += 10; }
+    if (s.planMods.length) text('Adjusted for: ' + s.planMods.join(', '), 10, 'normal', [71, 84, 103], 10);
+    need(40); y += 8;
+    text('Prepared by the Al Hateem Tours concierge on ' + new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) + '. Reply to your specialist to change anything.', 9, 'normal', [102, 112, 133], 0);
+    doc.save('Al-Hateem-' + (t.destination || 'trip') + '-itinerary.pdf');
+  };
+  editTrip = () => this.setState({ stage: 'plan', formError: '' });
+
+  startOver = () => this.openPlanner(null, true);
+  deleteData = () => { this.sfx('tap'); try { localStorage.removeItem('aht-planner-v1'); } catch (e) {} this.openPlanner(null, true); };
+  retry = () => { this.setState({ agentError: '' }); if (this.state.pendingSubmit) this.submit(); };
+
+  submit = () => {
+    const { name, phone, email } = this.state;
+    if (!name.trim() || !phone.trim() || !email.trim()) { this.sfx('error'); this.askContact('I still need a couple of details before I can send this.'); return; }
+    this.sfx('tap');
+    const trip = this.state.trip;
+    const ref = this.state.pendingRef || ('AHT-' + String(Math.floor(Math.random() * 9000) + 1000));
+    this.state.pendingRef = ref;
+    this.setState({ formError: '', submitting: true, pendingSubmit: true, pendingRef: ref, agentError: '' });
+    const body = {
+      _subject: 'Trip enquiry ' + ref + ' — ' + (trip.destination || 'Travel'),
+      Reference: ref, Name: name, Phone: phone, Email: email, 'Preferred contact': this.state.method,
+      Destination: trip.destination || '', Month: trip.month || '', Duration: trip.duration || '',
+      Travellers: trip.pax || trip.group || '', Origin: trip.origin || '', Style: trip.style || '',
+      Hotel: trip.hotel || '', Proximity: trip.proximity || '', Refinements: this.state.planMods.join(', '), 'Ruled out by traveller': this.state.rejected.map(r => r.label).join(', '), 'Plan feedback': this.state.feedback.rating ? (this.state.feedback.rating === 'up' ? 'Useful' : 'Not quite: ' + this.state.feedback.reasons.join(', ')) : '',
+      Notes: this.state.notes,
+      'Asked for a specialist': this.state.escalated ? 'Yes' : 'No'
+    };
+    const ctl = window.AbortController ? new AbortController() : null;
+    const to = ctl ? setTimeout(() => ctl.abort(), 15000) : null;
+    const sendReq = this.demo
+      ? new Promise(res => setTimeout(() => res({ ok: true, json: () => ({}) }), 900))
+      : fetch('https://formsubmit.co/ajax/zubair3ahmed@gmail.com', {
+      method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(body), signal: ctl ? ctl.signal : undefined
+    });
+    sendReq.then(r => { if (!r.ok) throw new Error('bad'); return r.json(); })
+      .then(() => { this.sfx('success'); clearTimeout(to); this.setState({ submitting: false, pendingSubmit: false, pendingRef: '', reference: ref, stage: 'confirmed', asking: null, notesAsked: true }); this.state.asking = null; })
+      .catch(() => { this.sfx('error'); clearTimeout(to); this.setState({ submitting: false, agentError: 'I did not get a confirmation back from our inbox, so I cannot tell whether it arrived. If you try again it goes under the same reference (' + ref + '), so the team can spot a repeat rather than treat it as two enquiries.' }); });
+  };
+
+  renderVals() {
+    const s = this.state, trip = s.trip;
+    const cur = this.flow(trip).find(f => f.k === s.asking) || CONTACT.find(c => c.k === s.asking && c.r);
+    const refineShort = [
+      { label: 'More relaxed', key: 'relaxed' },
+      { label: trip.destination === 'Kashmir' ? 'More snow' : 'More experiences', key: 'snow' },
+      { label: 'Less driving', key: 'drive' },
+      { label: 'Upgrade hotels', key: 'upgrade' },
+      { label: 'Add a day', key: 'addday' }
+    ].filter(c => !s.rejected.some(r => r.key === c.key)).map(c => ({ label: c.label, go: () => { this.pushUser(c.label); this.applyRefine({ key: c.key, label: c.label.toLowerCase() }); } }));
+    const canEscalate = !!trip.destination && s.stage !== 'enquiry' && s.stage !== 'confirmed';
+    const talkChip = { label: 'Talk to a specialist', go: () => this.escalate() };
+    const replies = s.stage === 'planning' || s.typing ? []
+      : s.asking === 'region' ? [{ label: 'Yes — India', go: () => this.handleUser('Yes, India') }, { label: 'Somewhere else', go: () => this.handleUser('Somewhere else') }]
+      : s.stopped ? [{ label: 'Build my plan', go: () => { this.pushUser('Build my plan'); this.startPlanning(); } }]
+      : cur ? cur.r.map(r => ({ label: r, go: () => this.handleUser(r) })).concat(canEscalate ? [talkChip] : [])
+      : s.stage === 'plan' && s.itinerary ? refineShort.concat([{ label: 'Compare options', go: this.openCompare }, talkChip])
+      : s.stage === 'enquiry' ? (s.name && s.phone && s.email && !s.asking ? [{ label: 'Yes, send my enquiry', go: () => { this.pushUser('Yes, send my enquiry'); this.submit(); } }].concat([['Change name','name'],['Change phone','phone'],['Change email','email'],['Change contact method','method']].map(([label, key]) => ({ label, go: () => {
+          this.pushUser(label); this.setState({ [key]: key === 'method' ? s.method : '' });
+          if (key === 'method') { this.state.methodAsked = false; } else { this.state[key] = ''; }
+          this.askContact('Sure.');
+        } }))) : [])
+      : s.stage === 'confirmed' ? []
+      : s.messages.length === 0 || (!trip.destination && !s.asking) ? ['Kashmir in December','Plan a family trip to Kerala','Umrah in Ramadan','I want to visit Baghdad'].map(r => ({ label: r, go: () => this.handleUser(r) }))
+      : [];
+
+    const chipDefs = [['destination','Destination'],['month','When'],['duration','Days'],['group','Travelling as'],['pax','Travellers'],['origin','From'],['style','Style'],['hotel','Hotel'],['proximity','Haram'],['budget','Budget']];
+    const contextChips = chipDefs.filter(([k]) => trip[k] && trip[k] !== 'pending').map(([k, label]) => ({
+      text: label + ': ' + (k === 'duration' ? trip[k] + ' days' : trip[k]),
+      label, value: k === 'duration' ? trip[k] + ' days' : trip[k],
+      bg: s.inferred[k] ? 'var(--surface-secondary)' : 'var(--surface-secondary)',
+      ring: s.inferred[k] ? 'inset 0 0 0 1px var(--text-warning)' : 'inset 0 0 0 1px var(--border-secondary)',
+      assumed: !!s.inferred[k],
+      edit: () => { const t = Object.assign({}, trip); delete t[k]; const inf = Object.assign({}, s.inferred); delete inf[k]; this.state.inferred = inf; this.setState({ inferred: inf, trip: t, itinerary: k === 'destination' ? null : s.itinerary }, () => this.advance('Sure — let\u2019s change that.')); }
+    }));
+
+    const hotelText = HOTELS[trip.hotel] || 'Hotel to be advised';
+    const nDays = (s.itinerary || []).length;
+    const whyFor = (d, i) => {
+      const r = [];
+      if (i === 0) r.push('Arrival day kept light so the first evening is not rushed.');
+      else if (i === nDays - 1) r.push('Departure day left open so the transfer is never tight.');
+      else if (/drive/i.test(d.timing + d.acts)) r.push('The long transfer sits on its own day, followed by something lighter.');
+      else r.push('Placed after ' + ((s.itinerary[i - 1] || {}).place || 'the previous stop') + ' so you do not backtrack.');
+      const ty = TYPE_OF[trip.destination];
+      if (ty === 'umrah' || ty === 'hajj') r.push('Ibadah comes first; ziyarat and transfers are arranged around prayer times.');
+      const basis = [trip.month, trip.pax || trip.group, trip.hotel].filter(Boolean).join(', ');
+      if (basis) r.push('Shaped by what you told me: ' + basis + '.');
+      r.push('Source: our typical itinerary for ' + (trip.destination || 'this route') + '. Availability and price are not checked.');
+      return r.join(' ');
+    };
+    const days = (s.itinerary || []).map((d, i) => Object.assign({}, d, {
+      hotel: hotelText, label: 'Day ' + d.n + ' \u00B7 ' + d.place,
+      whyOpen: !!s.whyOpen[d.n], whyText: whyFor(d, i), whyLabel: s.whyOpen[d.n] ? 'Show less' : 'Show details',
+      short: (String(d.acts).match(/^.*?[.!?](?=\s|$)/) || [d.acts])[0],
+      shortDisplay: s.whyOpen[d.n] ? 'none' : 'block',
+      lineDisplay: i === nDays - 1 ? 'none' : 'block',
+      toggleWhy: () => { this.sfx('tap'); const w = Object.assign({}, this.state.whyOpen); w[d.n] = !w[d.n]; this.state.whyOpen = w; this.setState({ whyOpen: w }); }
+    }));
+
+    const contactReady = !!(s.name.trim() && s.phone.trim() && s.email.trim());
+    const ASK_LABELS = { name: 'Step 1 of 3 · Your name', phone: 'Step 2 of 3 · Your phone number', email: 'Step 3 of 3 · Your email', method: 'Almost done · How to reach you', notes: 'Optional · Anything else' };
+    const ANSWERING = { name: 'your full name', phone: 'your phone number', email: 'your email address', method: 'how to contact you', notes: 'an optional note' };
+    const askLabel = ASK_LABELS[s.asking] || '';
+    const type = TYPE_OF[trip.destination];
+    const fb = s.feedback || { rating: '', reasons: [] };
+    const FB_REASONS = ['Too rushed', 'Too much travel', 'Wrong places', 'Wrong stays', 'Something else'];
+    const statsFor = days => ({
+      days: days.length, places: new Set(days.map(d => d.place)).size,
+      drives: days.filter(d => /drive|transfer/i.test(d.timing + ' ' + d.acts)).length
+    });
+    let cmp = null;
+    if (s.compare && s.itinerary) {
+      const a = statsFor(s.itinerary), b = statsFor(this.makeDays(Object.assign({}, trip, { duration: s.compare.alt })));
+      const row = st => [{ k: 'Days', v: String(st.days) }, { k: 'Places', v: String(st.places) }, { k: 'Long transfers', v: String(st.drives) }];
+      const note = (x, y) => y.days > x.days ? 'More time per place, a gentler pace, and a longer trip overall.' : 'Fewer days: tighter, with less time at each stop.';
+      cmp = [
+        { id: 'a', title: 'Your plan', sub: s.compare.n + ' days', rows: row(a), note: 'What you have now.', cta: 'Keep this', pick: () => this.pickCompare('a') },
+        { id: 'b', title: s.compare.alt > s.compare.n ? 'Slower' : 'Shorter', sub: s.compare.alt + ' days', rows: row(b), note: note(a, b), cta: 'Switch to this', pick: () => this.pickCompare('b') }
+      ];
+    }
+    return {
+      compareOpen: !!cmp, compareCols: cmp || [],
+      closeCompare: () => { this.sfx('tap'); this.setState({ compare: null }); },
+      showFeedback: s.stage === 'plan' && !!s.itinerary,
+      fbQuestion: fb.rating === 'up' ? 'Thanks \u2014 the specialist will see that this plan worked for you.' : fb.rating === 'down' ? 'What was off? Pick any that apply. The specialist will see this.' : 'Is this plan useful so far?',
+      fbUp: () => this.rate('up'), fbDown: () => this.rate('down'),
+      fbUpRing: fb.rating === 'up' ? 'inset 0 0 0 2px var(--border-action-primary-solid)' : 'inset 0 0 0 1px var(--border-primary)',
+      fbDownRing: fb.rating === 'down' ? 'inset 0 0 0 2px var(--border-action-primary-solid)' : 'inset 0 0 0 1px var(--border-primary)',
+      fbShowReasons: fb.rating === 'down',
+      fbReasons: FB_REASONS.map(t => ({ t, on: fb.reasons.includes(t), ring: fb.reasons.includes(t) ? 'inset 0 0 0 2px var(--border-action-primary-solid)' : 'inset 0 0 0 1px var(--border-primary)', bg: fb.reasons.includes(t) ? 'var(--surface-action-secondary-default)' : 'var(--surface-primary)', go: () => this.toggleReason(t) })),
+      deleteData: this.deleteData,
+      open: s.open, typing: s.typing, draft: s.draft, heroDraft: s.heroDraft,
+      fullWidth: { width: '100%' }, pointer: { cursor: 'pointer' }, noActions: [],
+      messages: s.messages.map((m, i) => {
+        const live = m.role === 'ai' && i === s.messages.length - 1 && !s.typing && !!askLabel;
+        return {
+          showAvatar: m.role === 'ai' && (i === 0 || s.messages[i - 1].role !== 'ai'),
+          avatarGap: m.role === 'ai' && !(i === 0 || s.messages[i - 1].role !== 'ai'),
+          sr: m.role === 'ai' ? 'Concierge says' : 'You said',
+          isSnap: m.kind === 'snap',
+          snapTitle: (trip.duration ? trip.duration + '-day ' : '') + (trip.destination || '') + ' journey',
+          snapMeta: [trip.month, trip.pax || trip.group, trip.origin ? 'from ' + trip.origin : ''].filter(Boolean).join(' · '),
+          onPdf: this.downloadPdf, onBack: this.backToPlan,
+          radius: m.role === 'ai' ? '4px 16px 16px 16px' : '16px 4px 16px 16px',
+          text: m.text, align: m.role === 'user' ? 'flex-end' : 'flex-start',
+          eyebrow: live ? askLabel : '',
+          pad: live ? '14px 16px' : '12px 14px',
+          weight: live ? 500 : 400,
+          bg: m.role === 'user' ? 'var(--surface-action-primary-default)' : live ? 'var(--surface-information)' : 'var(--surface-primary)',
+          fg: m.role === 'user' ? 'var(--text-on-action)' : 'var(--text-body-primary)',
+          ring: m.role === 'user' ? 'none' : live ? 'inset 0 0 0 2px var(--border-action-primary-solid)' : 'inset 0 0 0 1px var(--card-border-default)'
+        };
+      }),
+      replies, contextChips, days,
+      soundLabel: s.sound ? 'Sound on' : 'Sound off',
+      soundTitle: s.sound ? 'Mute interface sounds' : 'Unmute interface sounds',
+      soundBg: s.sound ? 'var(--surface-action-secondary-default)' : 'var(--surface-primary)',
+      soundFg: s.sound ? 'var(--text-action-primary)' : 'var(--text-body-secondary)',
+      toggleSound: () => { const on = !s.sound; this.setState({ sound: on }); if (on) { this.state.sound = true; this.sfx('tap'); } },
+      hasContext: contextChips.length > 0,
+      askingPhone: s.asking === 'phone',
+      answering: ANSWERING[s.asking] && !s.typing ? 'Replying with ' + ANSWERING[s.asking] : '',
+      downloadPdf: this.downloadPdf,
+      isPlanStage: s.stage === 'plan',
+      canUndo: s.history.length > 0 && s.stage === 'plan',
+      canStartOver: s.messages.length > 0,
+      undoRefine: this.undoRefine,
+      isSendStage: s.stage === 'enquiry',
+      composerOpen: s.stage !== 'confirmed',
+      isSendReady: s.stage === 'enquiry' && contactReady,
+      isSendWaiting: s.stage === 'enquiry' && !contactReady,
+      darkHover: { background: 'var(--gray-800)' },
+      dial: s.dial,
+      countries: COUNTRIES.map(c => ({ dial: c.dial, label: c.c.replace(/./g, ch => String.fromCodePoint(127397 + ch.charCodeAt(0))) + '  ' + c.dial })),
+      onDial: e => { const v = e.target.value; this.sfx('tap'); this.setState({ dial: v, fieldError: '' }); this.state.dial = v; },
+      inputMode: s.asking === 'phone' ? 'tel' : s.asking === 'email' ? 'email' : 'text',
+      fieldError: s.fieldError,
+      composerRing: s.fieldError ? 'inset 0 0 0 2px var(--input-border-error)' : 'inset 0 0 0 1px var(--card-border-default)',
+      contextImage: IMAGES[trip.destination] || IMAGES.Kashmir,
+      placeholder: s.stage === 'confirmed' ? 'Add a note for the specialist' : s.asking === 'name' ? 'Type your full name' : s.asking === 'phone' ? 'Type your number, e.g. 50 123 4567' : s.asking === 'email' ? 'Type your email address' : s.asking === 'method' ? 'Tap an option above, or type it' : s.asking === 'notes' ? 'Type a note, or tap Nothing else' : s.asking === 'pax' ? '2 adults and 2 children' : s.asking === 'origin' ? 'Dubai' : 'Tell the concierge anything',
+      confidence: [{ label: 'From your answers', color: 'success' }, { label: 'Typical itinerary \u2014 not live', color: 'warning' }, { label: 'Availability & price: unchecked', color: 'gray' }],
+      stageLabel: s.stage === 'planning' ? 'Working' : s.stage === 'plan' ? 'Plan ready' : s.stage === 'enquiry' ? 'Almost done' : s.stage === 'confirmed' ? 'Enquiry sent' : 'Listening',
+      stageColor: s.stage === 'confirmed' ? 'success' : s.stage === 'planning' ? 'warning' : 'brand',
+      showPlan: !!s.itinerary && s.stage === 'plan',
+      showRecap: s.stage === 'enquiry',
+      recapRows: (s.stage === 'enquiry' ? [
+        ['Name', s.name, 'name'], ['Phone', s.phone, 'phone'], ['Email', s.email, 'email'],
+        ['Preferred contact', s.method, 'method'], ['Notes', s.notes || (s.notesAsked ? 'None' : ''), 'notes']
+      ] : []).map(([k, v, key]) => ({
+        k, v: v || 'The concierge is asking this now', filled: !!v,
+        fg: v ? 'var(--text-body-primary)' : 'var(--text-neutral-tertiary)',
+        edit: () => { this.sfx('tap'); this.setState({ [key]: '' }); this.state[key] = ''; this.askContact('Sure — let\u2019s update that.'); }
+      })),
+      primaryLabel: s.submitting ? 'Sending' : s.stage === 'plan' ? 'Looks good — continue' : contactReady ? 'Send enquiry to a specialist' : 'Answer the questions above to send',
+      primaryAction: s.stage === 'plan' ? this.reviewEnquiry : this.submit,
+      ctaHint: s.stage === 'plan'
+        ? 'Happy with the plan? Continue and the concierge will take your contact details in the chat. You can still change anything by typing.'
+        : contactReady ? 'Sends only the trip and contact details shown above to the Al Hateem Tours team by email. Nothing is booked, held or paid for — you approve this before it goes.' : 'Answer the concierge\u2019s questions in the chat and this will unlock.',
+      ctaDisabled: s.submitting || (s.stage === 'enquiry' && !contactReady),
+      composerHint: s.stage === 'plan'
+        ? 'Type a change any time — "make it more relaxed", "add one more day", "upgrade the hotels".'
+        : 'You can change anything at any time — "actually make it 10 days", "switch to Kerala".',
+      ctaWrap: { cursor: s.submitting || (s.stage === 'enquiry' && !contactReady) ? 'not-allowed' : 'pointer' },
+      isPlanning: s.stage === 'planning',
+      stopPlanning: this.stopPlanning,
+      stays: (STAYS[trip.destination] || []).map(x => Object.assign({ alt: x.name + ', ' + x.place }, x)),
+      hasStays: !!(STAYS[trip.destination] || []).length,
+      showCta: (!!s.itinerary && (s.stage === 'plan' || s.stage === 'enquiry')) || (s.stage === 'enquiry' && !!s.escalated),
+      planWhy: 'Built from what you told me: ' + [trip.month, trip.duration ? trip.duration + ' days' : '', trip.pax || trip.group, trip.style, trip.hotel].filter(Boolean).join(', ') + '. The route avoids backtracking, and each day is paced for ' + (trip.group ? trip.group.toLowerCase() : 'your group') + '. Change any of these and I rebuild it. I do not have live availability, so treat every hotel and timing as indicative.',
+      mailtoHref: 'mailto:zubair3ahmed@gmail.com?subject=' + encodeURIComponent('Trip enquiry — ' + (trip.destination || 'Travel')) + '&body=' + encodeURIComponent([
+        'Destination: ' + (trip.destination || ''), 'When: ' + (trip.month || ''), 'Duration: ' + (trip.duration ? trip.duration + ' days' : ''),
+        'Travellers: ' + (trip.pax || trip.group || ''), 'From: ' + (trip.origin || ''), 'Style: ' + (trip.style || ''), 'Hotel: ' + (trip.hotel || ''),
+        '', 'Name: ' + s.name, 'Phone: ' + s.phone, 'Email: ' + s.email, 'Preferred contact: ' + s.method, 'Notes: ' + (s.notes || '')].join('\n')),
+      isConfirmed: s.stage === 'confirmed',
+      highlights: [
+        { k: 'Days', v: String(nDays) },
+        { k: 'Places', v: String(new Set((s.itinerary || []).map(d => d.place)).size) },
+        { k: 'Stays', v: (trip.hotel && HOTELS[trip.hotel] ? HOTELS[trip.hotel].split(',')[0] : 'To be advised') }
+      ].map((h, i) => Object.assign(h, { divider: i ? '1px solid var(--border-secondary)' : 'none' })),
+      planInfoOpen: !!s.whyOpen.plan,
+      planInfoLabel: s.whyOpen.plan ? 'Hide how this was made' : 'How sure am I, and why this plan?',
+      togglePlanInfo: () => { this.sfx('tap'); const w = Object.assign({}, this.state.whyOpen); w.plan = !w.plan; this.state.whyOpen = w; this.setState({ whyOpen: w }); },
+      showResume: s.resumed && s.messages.length > 0 && s.stage !== 'confirmed',
+      resumeTitle: 'Welcome back \u2014 I kept your draft on this device.',
+      resumeBody: [(trip.duration ? trip.duration + '-day ' : '') + (trip.destination || 'trip'), trip.month, trip.pax || trip.group].filter(Boolean).join(' \u00B7 ') + '. Contact details are never stored on this device, and nothing has been sent.',
+      resumeKeep: () => { this.sfx('tap'); this.setState({ resumed: false }); },
+      resumeForget: () => { this.sfx('tap'); try { localStorage.removeItem('aht-planner-v1'); } catch (e) {} this.openPlanner(null, true); },
+      showPreview: s.stage === 'enquiry' && contactReady && !s.submitting && !s.agentError,
+      previewWill: ['Email this plan and your contact details to the Al Hateem team', 'Include your changes' + (s.planMods.length ? ' (' + s.planMods.join(', ') + ')' : '') + (s.rejected.length ? ' and what you ruled out' : '') + (fb.rating ? ', plus your feedback' : ''), 'Reach you on ' + s.method + ' within one working day'].map(t => ({ t })),
+      previewWont: ['Book, hold or charge anything', 'Share more than what is listed above', 'Contact anyone else or use your details for marketing'].map(t => ({ t })),
+      planningTitle: 'Planning your ' + (trip.destination || 'trip') + ' journey',
+      progressSteps: PROGRESS.map((p, i) => ({ label: p, mark: i < s.progressIdx ? '✓' : i === s.progressIdx ? '›' : '·', fg: i <= s.progressIdx ? 'var(--text-body-primary)' : 'var(--text-neutral-tertiary)' })),
+      planTitle: (trip.duration ? trip.duration + '-day ' : '') + (trip.destination || '') + ' journey',
+      planMeta: [trip.month, trip.pax || trip.group, trip.origin].filter(Boolean).join(' · '),
+      planNote: type === 'umrah' ? 'Built around ibadah first, with ziyarat and transfers arranged so prayer times are never rushed.'
+        : type === 'hajj' ? 'An enquiry outline for the Hajj season — the final days follow the official Mina and Arafat schedule.'
+        : 'Paced for ' + (trip.group ? trip.group.toLowerCase() : 'your group') + ', with ' + hotelText.toLowerCase() + ' stays.' + (s.planMods.length ? ' Adjusted for: ' + s.planMods.join(', ') + '.' : ''),
+      name: s.name, phone: s.phone, email: s.email, notes: s.notes, formError: s.formError, agentError: s.agentError,
+      reference: s.reference, confirmChannel: s.method,
+      confirmTrip: [trip.destination, trip.duration ? trip.duration + ' days' : '', trip.month].filter(Boolean).join(' · '),
+      nextSteps: [
+        { n: '1', title: 'A specialist reviews your plan', body: 'Your itinerary, hotel preference and traveller details are already attached to ' + (s.reference || 'your reference') + '.' },
+        { n: '2', title: 'They contact you within one working day', body: 'On ' + s.method + ', to confirm availability and give you a price.' },
+        { n: '3', title: 'You confirm when you are ready', body: 'This is an enquiry, not a booking. Nothing is booked and no payment is taken until you say yes — and you will get written confirmation.' }
+      ],
+      onDraftChange: e => this.setState({ draft: e.target.value }),
+      onDraftKeyDown: e => { if (e.key === 'Enter') { e.preventDefault(); const v = this.state.draft.trim(); if (!v) return; this.setState({ draft: '' }); this.handleUser(v); } },
+      commitDraft: () => { const v = this.state.draft.trim(); if (!v) return; this.setState({ draft: '' }); this.handleUser(v); },
+      onHeroChange: e => this.setState({ heroDraft: e.target.value }),
+      onHeroKeyDown: e => { if (e.key === 'Enter') { e.preventDefault(); this.startFromHero(); } },
+      startFromHero: () => this.startFromHero(),
+      openBlank: () => this.openPlanner(null),
+      close: this.close, retry: this.retry, submit: this.submit, startOver: this.startOver,
+      heroExamples: ['I want to visit Kashmir in December for 7 days','Plan a family trip to Kerala','I want to perform Umrah in Ramadan'].map(l => ({ label: l, go: () => this.openPlanner(l) })),
+      heroChips: ['Kashmir','Kerala','Rajasthan','Umrah','Hajj','Baghdad','Family holidays','Honeymoon'].map(l => ({
+        label: l, go: () => this.openPlanner(l === 'Family holidays' ? 'I want a family holiday' : l === 'Honeymoon' ? 'I need a honeymoon trip to Kashmir' : 'I want to visit ' + l)
+      })),
+      journeyCards: [
+        { name:'Kashmir', tag:'Snow', blurb:'Srinagar houseboats, Gulmarg gondola, Pahalgam valleys.', img:IMAGES['Kashmir'], slot:'cui-j-kashmir', ph:'Kashmir photo' },
+        { name:'Kerala', tag:'Backwaters', blurb:'Tea country, houseboats and slow beach days.', img:IMAGES['Kerala'], slot:'cui-j-kerala', ph:'Kerala photo' },
+        { name:'Rajasthan', tag:'Heritage', blurb:'Forts, havelis and desert evenings.', img:IMAGES['Rajasthan'], slot:'cui-j-raj', ph:'Rajasthan photo' },
+        { name:'Ladakh', tag:'High altitude', blurb:'Pangong, monasteries and mountain passes.', img:IMAGES['Ladakh'], slot:'cui-j-ladakh', ph:'Ladakh photo' },
+        { name:'Goa', tag:'Leisure', blurb:'Quiet south beaches and Portuguese lanes.', img:IMAGES['Goa'], slot:'cui-j-goa', ph:'Goa photo' },
+        { name:'Umrah', tag:'Religious', blurb:'Haramain stays chosen by walking distance.', img:IMAGES['Umrah'], slot:'cui-j-umrah', ph:'Haram photo' },
+        { name:'Hajj', tag:'Religious', blurb:'Group and private family packages, guided throughout.', img:IMAGES['Hajj'], slot:'cui-j-hajj', ph:'Madinah photo' },
+        { name:'Baghdad', tag:'Ziyarat', blurb:'Kadhimiya, Karbala, Najaf and Samarra.', img:IMAGES['Baghdad'], slot:'cui-j-baghdad', ph:'Iraq photo' }
+      ].map(c => ({ ...c, go: () => this.openPlanner(c.name === 'Umrah' ? 'I want to perform Umrah' : c.name === 'Hajj' ? 'I\u2019m looking for a Hajj package for my family' : 'I want to visit ' + c.name) })),
+      aiPoints: [
+        { n:'01', title:'It listens first', body:'One sentence is enough. Dates, travellers and duration are read out of what you type.' },
+        { n:'02', title:'It asks only what is missing', body:'Nothing you have already said gets asked again. The trip context stays visible and editable.' },
+        { n:'03', title:'It hands over cleanly', body:'You finish with a structured enquiry a specialist can price and confirm.' }
+      ],
+      howSteps: [
+        { n:'1', t:'Tell us where you want to go' }, { n:'2', t:'AI understands your preferences' },
+        { n:'3', t:'AI builds your journey' }, { n:'4', t:'Review and refine' }, { n:'5', t:'Send your booking enquiry' }
+      ],
+      travelTypes: ['Leisure','Family','Honeymoon','Adventure','Umrah','Hajj','Heritage and religious travel','Custom private tours']
+    };
+  }
+
+  startFromHero() {
+    const v = this.state.heroDraft.trim();
+    this.setState({ heroDraft: '' });
+    this.openPlanner(v || null);
+  }
+}
+</script>
+</body>
+</html>

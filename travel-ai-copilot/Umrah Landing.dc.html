@@ -1,0 +1,1006 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+
+<helmet>
+  <link rel="stylesheet" href="_ds/core-ui-design-system-0ab9d528-5a19-42a3-9993-076224ea5a0b/tokens/fonts.css">
+  <link rel="stylesheet" href="_ds/core-ui-design-system-0ab9d528-5a19-42a3-9993-076224ea5a0b/tokens/fig-tokens.css">
+  <link rel="stylesheet" href="_ds/core-ui-design-system-0ab9d528-5a19-42a3-9993-076224ea5a0b/tokens/typography.css">
+  <link rel="stylesheet" href="_ds/core-ui-design-system-0ab9d528-5a19-42a3-9993-076224ea5a0b/styles.css">
+  <script src="_ds/core-ui-design-system-0ab9d528-5a19-42a3-9993-076224ea5a0b/_ds_bundle.js"></script>
+  <script src="./image-slot.js"></script>
+  <link rel="icon" href="assets/al-hateem-logo.jpg">
+  <style>
+    body { margin: 0; background: var(--surface-primary); font-family: 'Inter', sans-serif; -webkit-font-smoothing: antialiased; }
+    a { color: var(--indigo-600); text-decoration: none; }
+    a:hover { color: var(--indigo-700); }
+    * { box-sizing: border-box; }
+    ::selection { background: var(--indigo-100); }
+    @keyframes ripple { 0% { box-shadow: 0 0 0 0 rgba(68,76,231,0.35), 0 0 0 4px var(--surface-secondary); } 100% { box-shadow: 0 0 0 16px rgba(68,76,231,0), 0 0 0 4px var(--surface-secondary); } }
+    @keyframes typingDot { 0%, 60%, 100% { transform: translateY(0); opacity: 0.4; } 30% { transform: translateY(-4px); opacity: 1; } }
+    @keyframes successPop { 0% { transform: scale(0.4); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+    @keyframes successFill { 0% { transform: scale(0); } 100% { transform: scale(1); } }
+    @keyframes successCheck { to { stroke-dashoffset: 0; } }
+    @keyframes successRing { 0% { transform: scale(0.5); opacity: 0.6; } 100% { transform: scale(1.7); opacity: 0; } }
+    @keyframes confettiBurst { 0% { transform: translate(0,0) rotate(0deg) scale(0.4); opacity: 0; } 25% { opacity: 1; } 100% { transform: translate(var(--dx),var(--dy)) rotate(var(--rot)) scale(1); opacity: 0; } }
+    @keyframes numberFlip { 0% { transform: rotateX(-100deg); opacity: 0; } 60% { transform: rotateX(10deg); } 100% { transform: rotateX(0deg); opacity: 1; } }
+    @keyframes overlayFadeIn { 0% { opacity: 0; } 100% { opacity: 1; } }
+    @keyframes panelPopIn { 0% { opacity: 0; transform: scale(0.96) translateY(12px); } 100% { opacity: 1; transform: scale(1) translateY(0); } }
+    input::placeholder, select { color-scheme: light dark; }
+    input, select { background: var(--surface-primary); color: var(--text-body-primary); }
+    input::placeholder { color: var(--text-neutral-placeholder); }
+  </style>
+</helmet>
+
+<div style="width:100%;overflow-x:hidden;background:var(--surface-primary);">
+
+  <!-- HEADER -->
+  <header style="position:sticky;top:0;z-index:50;background:{{ headerBg }};backdrop-filter:blur(8px);border-bottom:1px solid var(--border-secondary);">
+    <div style="max-width:1200px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <img src="assets/al-hateem-logo.jpg" alt="Al Hateem Tours logo" style="width:36px;height:36px;border-radius:8px;object-fit:cover;flex-shrink:0;">
+        <div>
+          <div class="text-sm-semibold" style="color:var(--text-body-primary);line-height:1.1;">Al Hateem Tours</div>
+          <div class="text-xs-regular" style="color:var(--text-neutral-tertiary);line-height:1.1;">Bangalore</div>
+        </div>
+      </div>
+      <nav style="display:{{ desktopNavDisplay }};align-items:center;gap:28px;">
+        <a href="#departures" class="text-sm-medium" style="color:var(--text-body-secondary);">Departures</a>
+        <a href="#itinerary" class="text-sm-medium" style="color:var(--text-body-secondary);">Itinerary</a>
+        <a href="#inclusions" class="text-sm-medium" style="color:var(--text-body-secondary);">Inclusions</a>
+        <a href="#faq" class="text-sm-medium" style="color:var(--text-body-secondary);">FAQ</a>
+        <a href="#contact" class="text-sm-medium" style="color:var(--text-body-secondary);">Contact</a>
+      </nav>
+      <div style="display:{{ desktopNavDisplay }};align-items:center;gap:10px;">
+        <button onClick="{{ toggleTheme }}" style="all:unset;cursor:pointer;width:32px;height:32px;border-radius:8px;border:1px solid var(--border-secondary);display:flex;align-items:center;justify-content:center;color:var(--text-body-secondary);">{{ themeIcon }}</button>
+        <x-import component-from-global-scope="CoreUIDesignSystem_0ab9d5.Button" label="+91 78994 05897" size="sm" hierarchy="secondary" hint-size="auto,36px"></x-import>
+        <a href="#contact" style="display:contents;">
+          <x-import component-from-global-scope="CoreUIDesignSystem_0ab9d5.Button" label="Enquire now" size="sm" hierarchy="primary" hint-size="auto,36px"></x-import>
+        </a>
+      </div>
+      <button onClick="{{ toggleMobile }}" style="display:{{ mobileToggleDisplay }};background:none;border:none;width:36px;height:36px;align-items:center;justify-content:center;cursor:pointer;">
+        <x-import component-from-global-scope="CoreUIDesignSystem_0ab9d5.Icon" name="{{ mobileIconName }}" size="20" hint-size="20px,20px"></x-import>
+      </button>
+    </div>
+    <div style="display:{{ mobileMenuDisplay }};flex-direction:column;gap:2px;padding:8px 24px 18px;border-top:1px solid var(--border-secondary);">
+      <a href="#departures" onClick="{{ closeMobile }}" class="text-sm-medium" style="padding:10px 0;color:var(--text-body-secondary);">Departures</a>
+      <a href="#itinerary" onClick="{{ closeMobile }}" class="text-sm-medium" style="padding:10px 0;color:var(--text-body-secondary);">Itinerary</a>
+      <a href="#inclusions" onClick="{{ closeMobile }}" class="text-sm-medium" style="padding:10px 0;color:var(--text-body-secondary);">Inclusions</a>
+      <a href="#faq" onClick="{{ closeMobile }}" class="text-sm-medium" style="padding:10px 0;color:var(--text-body-secondary);">FAQ</a>
+      <a href="#contact" onClick="{{ closeMobile }}" class="text-sm-medium" style="padding:10px 0;color:var(--text-body-secondary);">Contact</a>
+      <div style="display:flex;gap:10px;margin-top:10px;">
+        <button onClick="{{ toggleTheme }}" style="all:unset;cursor:pointer;width:36px;height:36px;border-radius:8px;border:1px solid var(--border-secondary);display:flex;align-items:center;justify-content:center;color:var(--text-body-secondary);flex-shrink:0;">{{ themeIcon }}</button>
+        <x-import component-from-global-scope="CoreUIDesignSystem_0ab9d5.Button" label="Call" size="sm" hierarchy="secondary" hint-size="auto,36px"></x-import>
+        <a href="#contact" style="display:contents;" onClick="{{ closeMobile }}">
+          <x-import component-from-global-scope="CoreUIDesignSystem_0ab9d5.Button" label="Enquire now" size="sm" hierarchy="primary" hint-size="auto,36px"></x-import>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section style="max-width:1200px;margin:0 auto;padding:56px 24px 72px;display:grid;grid-template-columns:{{ heroGridCols }};gap:48px;align-items:center;">
+    <div>
+      <div style="display:inline-flex;align-items:center;gap:8px;margin-bottom:20px;">
+        <x-import component-from-global-scope="CoreUIDesignSystem_0ab9d5.Badge" label="IATA approved &middot; Vision 2030 registered agent" color="brand" style2="subtle" size="md" hint-size="auto,26px"></x-import>
+      </div>
+      <h1 class="text-display-lg-semibold" style="margin:0 0 18px;color:var(--text-body-primary);font-size:clamp(34px,5vw,52px);line-height:1.1;letter-spacing:-0.02em;">
+        Umrah journeys, planned with care
+      </h1>
+      <p class="text-lg-regular" style="margin:0 0 28px;color:var(--text-body-secondary);max-width:480px;line-height:1.6;">
+        Al Hateem Tours BLR runs guided Umrah departures from Bangalore &mdash; visa, flights, stay and ziyarat handled end to end, so you can focus on the journey itself.
+      </p>
+      <div style="display:flex;flex-wrap:wrap;gap:12px;margin-bottom:28px;">
+        <button onClick="{{ openChat }}" style="all:unset;cursor:pointer;display:contents;">
+          <x-import component-from-global-scope="CoreUIDesignSystem_0ab9d5.Button" label="Book with AI Umrah Agent" size="lg" hierarchy="primary" showLeadingIcon="{{ true }}" leadingIcon="{{ botIcon }}" hint-size="auto,48px"></x-import>
+        </button>
+        <a href="https://wa.me/917899405897?text=Hi%2C%20I%27d%20like%20to%20enquire%20about%20your%20Umrah%20packages." target="_blank" rel="noopener" style="display:contents;">
+          <x-import component-from-global-scope="CoreUIDesignSystem_0ab9d5.Button" label="Chat on WhatsApp" size="lg" hierarchy="secondary" showLeadingIcon="{{ true }}" leadingIcon="{{ whatsappIcon }}" hint-size="auto,48px"></x-import>
+        </a>
+      </div>
+      <div style="display:flex;align-items:baseline;gap:8px;">
+        <span class="text-2xl-semibold" style="color:var(--text-body-primary);">&#8377;89,990</span>
+        <span class="text-sm-regular" style="color:var(--text-neutral-tertiary);">starting price per person &middot; +5% GST &middot; departures from Bangalore</span>
+      </div>
+    </div>
+    <div style="position:relative;aspect-ratio:4/3;border-radius:16px;overflow:hidden;box-shadow:0 1px 2px rgba(16,24,40,0.06);">
+      <image-slot id="hero-kaaba" shape="rect" placeholder="Drop a Kaaba / Haram photo" src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8b/Masjid_al-Haram%2C_Mecca%2C_Saudi_Arabia.jpg/1280px-Masjid_al-Haram%2C_Mecca%2C_Saudi_Arabia.jpg"></image-slot>
+    </div>
+  </section>
+
+  <!-- DEPARTURES -->
+<section id="departures" data-reveal="dates" style="background:var(--indigo-50);padding:64px 24px;opacity:{{ datesStyle.opacity }};transform:{{ datesStyle.transform }};transition:opacity 0.7s ease, transform 0.7s ease;">
+  <div style="max-width:1200px;margin:0 auto;">
+    <div style="max-width:600px;margin-bottom:36px;">
+      <div style="display:inline-flex;align-items:center;gap:8px;margin-bottom:12px;">
+        <x-import component-from-global-scope="CoreUIDesignSystem_0ab9d5.Badge" label="Seats filling fast" color="brand" style2="subtle" size="md" hint-size="auto,26px"></x-import>
+      </div>
+      <h2 class="text-display-xs-semibold" style="margin:0 0 10px;color:var(--text-body-primary);font-size:clamp(28px,3.5vw,38px);">Bangalore departures this season</h2>
+      <p class="text-lg-regular" style="margin:0;color:var(--text-body-secondary);">Only a handful of confirmed dates left. Pick yours before it's gone &mdash; seats are held on a first-come basis.</p>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px;">
+      <sc-for list="{{ departureDates }}" as="d" hint-placeholder-count="4">
+        <button onClick="{{ openChat }}" style="all:unset;cursor:pointer;border:1.5px solid var(--indigo-200);border-radius:14px;padding:26px 18px;text-align:center;background:var(--surface-primary);box-shadow:0 2px 10px rgba(68,76,231,0.08);transition:border-color 0.2s ease, box-shadow 0.2s ease, transform 0.15s ease;perspective:400px;" style-hover="border-color:var(--indigo-600);box-shadow:0 8px 20px rgba(68,76,231,0.18);transform:translateY(-3px);">
+          <div class="text-display-xs-semibold" style="color:var(--text-body-primary);font-size:34px;transform-origin:center bottom;animation:numberFlip 0.7s ease {{ d.flipDelay }} both;">{{ d.day }}</div>
+          <div class="text-sm-semibold" style="color:var(--indigo-600);letter-spacing:0.04em;margin-top:2px;">{{ d.month }}</div>
+          <div style="display:flex;align-items:center;justify-content:center;gap:5px;margin-top:10px;color:var(--text-neutral-tertiary);">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17v-1a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v1"></path><circle cx="12" cy="7" r="3"></circle></svg>
+            <span class="text-xs-medium">{{ d.seatsLeft }} seats left</span>
+          </div>
+        </button>
+      </sc-for>
+    </div>
+  </div>
+  </section>
+
+
+  <!-- ITINERARY -->
+<section id="itinerary" data-reveal="itinerary" style="background:var(--surface-secondary);padding:64px 24px;opacity:{{ itineraryStyle.opacity }};transform:{{ itineraryStyle.transform }};transition:opacity 0.7s ease, transform 0.7s ease;">
+    <div style="max-width:1200px;margin:0 auto;">
+      <div style="max-width:560px;margin-bottom:36px;">
+        <div class="text-sm-semibold" style="color:var(--indigo-600);margin-bottom:8px;">The itinerary</div>
+        <h2 class="text-display-xs-semibold" style="margin:0 0 10px;color:var(--text-body-primary);font-size:clamp(24px,3vw,32px);">Twelve days across the two holy cities</h2>
+        <p class="text-md-regular" style="margin:0;color:var(--text-body-secondary);">A steady pace, built around prayer times and rest, with ziyarat led by experienced guides.</p>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;margin-bottom:40px;">
+        <div style="background:var(--surface-primary);border:1px solid var(--border-secondary);border-radius:16px;overflow:hidden;">
+          <div style="aspect-ratio:16/10;">
+            <image-slot id="itinerary-makkah" shape="rect" placeholder="Drop a Makkah photo" src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8b/Masjid_al-Haram%2C_Mecca%2C_Saudi_Arabia.jpg/1280px-Masjid_al-Haram%2C_Mecca%2C_Saudi_Arabia.jpg"></image-slot>
+          </div>
+          <div style="padding:20px 22px;">
+            <div class="text-display-xs-semibold" style="color:var(--text-body-primary);font-size:26px;">9 days</div>
+            <div class="text-sm-medium" style="color:var(--text-body-secondary);">in Makkah</div>
+          </div>
+        </div>
+        <div style="background:var(--surface-primary);border:1px solid var(--border-secondary);border-radius:16px;overflow:hidden;">
+          <div style="aspect-ratio:16/10;">
+            <image-slot id="itinerary-madinah" shape="rect" placeholder="Drop a Madinah photo" src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3d/Al-Masjid_al-Nabawi_Sunset.jpg/1280px-Al-Masjid_al-Nabawi_Sunset.jpg"></image-slot>
+          </div>
+          <div style="padding:20px 22px;">
+            <div class="text-display-xs-semibold" style="color:var(--text-body-primary);font-size:26px;">3 days</div>
+            <div class="text-sm-medium" style="color:var(--text-body-secondary);">in Madinah</div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="text-sm-semibold" style="color:var(--text-body-primary);margin-bottom:28px;">Route &amp; ziyarat stops</div>
+        <div style="position:relative;display:flex;flex-direction:{{ timelineDirection }};gap:{{ timelineGap }};" style-hover="cursor:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 24 24' fill='none' stroke='%234438e7' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M22 2 11 13'/%3E%3Cpath d='M22 2 15 22 11 13 2 9 22 2'/%3E%3C/svg%3E&quot;) 16 16, pointer;">
+          <div style="position:{{ trackPosition }};top:19px;left:38px;right:38px;height:2px;background:var(--border-secondary);z-index:0;display:{{ trackDisplay }};">
+            <div style="height:100%;background:var(--indigo-600);width:{{ trackFill }};transition:width 1.4s cubic-bezier(0.4,0,0.2,1);"></div>
+          </div>
+          <sc-for list="{{ routeSteps }}" as="s" hint-placeholder-count="4">
+            <div style="position:relative;z-index:1;flex:1;display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;opacity:{{ s.stepOpacity }};transform:{{ s.stepTransform }};transition:opacity 0.5s ease {{ s.stepDelay }}, transform 0.5s ease {{ s.stepDelay }};">
+              <div style="width:38px;height:38px;border-radius:999px;background:{{ s.color }};color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 4px var(--surface-secondary);animation:ripple 2.2s ease-out {{ s.stepDelay }} infinite;" class="text-sm-semibold">{{ s.n }}</div>
+              <div>
+                <div class="text-sm-semibold" style="color:var(--text-body-primary);">{{ s.place }}</div>
+                <div class="text-xs-regular" style="color:var(--text-neutral-tertiary);margin-top:2px;">{{ s.mode }}</div>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INCLUSIONS -->
+<section id="inclusions" data-reveal="inclusions" style="max-width:1200px;margin:0 auto;padding:64px 24px;opacity:{{ inclusionsStyle.opacity }};transform:{{ inclusionsStyle.transform }};transition:opacity 0.7s ease, transform 0.7s ease;">
+    <div style="max-width:560px;margin-bottom:36px;">
+      <div class="text-sm-semibold" style="color:var(--indigo-600);margin-bottom:8px;">What's included</div>
+      <h2 class="text-display-xs-semibold" style="margin:0 0 10px;color:var(--text-body-primary);font-size:clamp(24px,3vw,32px);">Every package covers the essentials</h2>
+      <p class="text-md-regular" style="margin:0;color:var(--text-body-secondary);">Flights, visa, stay and ziyarat logistics &mdash; one booking, nothing left to arrange yourself.</p>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;">
+      <sc-for list="{{ inclusions }}" as="item" hint-placeholder-count="8">
+        <div style="border:1px solid var(--border-secondary);border-radius:12px;padding:18px;display:flex;gap:12px;align-items:flex-start;">
+          <div style="width:36px;height:36px;border-radius:10px;background:var(--indigo-50);color:var(--indigo-600);display:flex;align-items:center;justify-content:center;flex-shrink:0;">{{ item.iconEl }}</div>
+          <div>
+            <div class="text-sm-semibold" style="color:var(--text-body-primary);">{{ item.title }}</div>
+            <div class="text-xs-regular" style="color:var(--text-neutral-tertiary);margin-top:2px;">{{ item.desc }}</div>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <!-- PARTNERS -->
+<section data-reveal="partners" style="background:var(--surface-secondary);padding:48px 24px;opacity:{{ partnersStyle.opacity }};transform:{{ partnersStyle.transform }};transition:opacity 0.7s ease, transform 0.7s ease;">
+    <div style="max-width:1200px;margin:0 auto;">
+      <div class="text-xs-semibold" style="color:var(--text-neutral-tertiary);letter-spacing:0.06em;text-transform:uppercase;margin-bottom:16px;">Accreditations &amp; airline partners</div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:16px;">
+        <sc-for list="{{ partners }}" as="p" hint-placeholder-count="7">
+          <div style="display:flex;flex-direction:column;align-items:center;gap:10px;padding:16px 10px;border-radius:12px;background:var(--surface-primary);border:1px solid var(--border-secondary);">
+            <div style="width:64px;height:64px;border-radius:10px;overflow:hidden;background:#fff;">
+              <image-slot id="{{ p.slotId }}" shape="rounded" radius="10" src="{{ p.logoSrc }}" placeholder="Logo" fit="contain"></image-slot>
+            </div>
+            <span class="text-xs-medium" style="color:var(--text-body-primary);text-align:center;">{{ p.label }}</span>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+<section id="faq" data-reveal="faq" style="max-width:800px;margin:0 auto;padding:64px 24px;opacity:{{ faqStyle.opacity }};transform:{{ faqStyle.transform }};transition:opacity 0.7s ease, transform 0.7s ease;">
+    <div style="margin-bottom:32px;">
+      <div class="text-sm-semibold" style="color:var(--indigo-600);margin-bottom:8px;">FAQ</div>
+      <h2 class="text-display-xs-semibold" style="margin:0;color:var(--text-body-primary);font-size:clamp(24px,3vw,32px);">Common questions</h2>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:0;">
+      <sc-for list="{{ faqs }}" as="f" hint-placeholder-count="5">
+        <div style="border-bottom:1px solid var(--border-secondary);">
+          <button onClick="{{ f.toggle }}" style="width:100%;background:none;border:none;padding:20px 4px;display:flex;align-items:center;justify-content:space-between;gap:16px;cursor:pointer;text-align:left;">
+            <span class="text-md-semibold" style="color:var(--text-body-primary);">{{ f.q }}</span>
+            <span style="flex-shrink:0;color:var(--text-neutral-tertiary);transform:{{ f.iconTransform }};transition:transform 0.25s ease;">
+              <x-import component-from-global-scope="CoreUIDesignSystem_0ab9d5.Icon" name="IconChevronDown" size="18" hint-size="18px,18px"></x-import>
+            </span>
+          </button>
+          <div style="max-height:{{ f.maxHeight }};overflow:hidden;transition:max-height 0.3s ease;">
+            <p class="text-md-regular" style="margin:0 4px 20px;color:var(--text-body-secondary);line-height:1.6;">{{ f.a }}</p>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+<section id="contact" data-reveal="contact" style="background:var(--surface-secondary);padding:64px 24px;opacity:{{ contactStyle.opacity }};transform:{{ contactStyle.transform }};transition:opacity 0.7s ease, transform 0.7s ease;">
+    <div style="max-width:1200px;margin:0 auto;display:grid;grid-template-columns:{{ contactGridCols }};gap:40px;">
+      <div>
+        <div class="text-sm-semibold" style="color:var(--indigo-600);margin-bottom:8px;">Get in touch</div>
+        <h2 class="text-display-xs-semibold" style="margin:0 0 14px;color:var(--text-body-primary);font-size:clamp(24px,3vw,32px);">Reserve your seat</h2>
+        <p class="text-md-regular" style="margin:0 0 28px;color:var(--text-body-secondary);line-height:1.6;">Send your details and preferred departure date, or reach us directly.</p>
+        <div style="display:flex;flex-direction:column;gap:16px;">
+          <div style="display:flex;align-items:center;gap:12px;">
+            <div style="width:36px;height:36px;border-radius:8px;background:var(--surface-primary);border:1px solid var(--border-secondary);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+              <x-import component-from-global-scope="CoreUIDesignSystem_0ab9d5.Icon" name="IconUser" size="16" hint-size="16px,16px"></x-import>
+            </div>
+            <div>
+              <div class="text-sm-semibold" style="color:var(--text-body-primary);">Call or WhatsApp</div>
+              <div class="text-sm-regular" style="color:var(--text-body-secondary);">+91 78994 05897</div>
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;gap:12px;">
+            <div style="width:36px;height:36px;border-radius:8px;background:var(--surface-primary);border:1px solid var(--border-secondary);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+              <x-import component-from-global-scope="CoreUIDesignSystem_0ab9d5.Icon" name="IconInfo" size="16" hint-size="16px,16px"></x-import>
+            </div>
+            <div>
+              <div class="text-sm-semibold" style="color:var(--text-body-primary);">Email</div>
+              <div class="text-sm-regular" style="color:var(--text-body-secondary);">info@alhateemtoursblr.com</div>
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;gap:12px;">
+            <div style="width:36px;height:36px;border-radius:8px;background:var(--surface-primary);border:1px solid var(--border-secondary);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+              <x-import component-from-global-scope="CoreUIDesignSystem_0ab9d5.Icon" name="IconSearch" size="16" hint-size="16px,16px"></x-import>
+            </div>
+            <div>
+              <div class="text-sm-semibold" style="color:var(--text-body-primary);">Address</div>
+              <div class="text-sm-regular" style="color:var(--text-body-secondary);">32 IBS Malika Manzil, Muniveerappa Layout, Bangalore, KA 560032</div>
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;gap:12px;">
+            <div style="width:36px;height:36px;border-radius:8px;background:var(--surface-primary);border:1px solid var(--border-secondary);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+              <x-import component-from-global-scope="CoreUIDesignSystem_0ab9d5.Icon" name="IconChevronDown" size="16" hint-size="16px,16px"></x-import>
+            </div>
+            <div>
+              <div class="text-sm-semibold" style="color:var(--text-body-primary);">Hours</div>
+              <div class="text-sm-regular" style="color:var(--text-body-secondary);">Mon&ndash;Fri, 9:00am&ndash;5:00pm &middot; Closed weekends</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div style="background:var(--surface-primary);border:1px solid var(--border-secondary);border-radius:16px;padding:28px;">
+        <sc-if value="{{ formSubmitted }}" hint-placeholder-val="{{ false }}">
+          <div style="padding:40px 8px;text-align:center;">
+            <div style="width:48px;height:48px;border-radius:999px;background:var(--indigo-50);color:var(--indigo-600);display:flex;align-items:center;justify-content:center;margin:0 auto 16px;">
+              <x-import component-from-global-scope="CoreUIDesignSystem_0ab9d5.Icon" name="IconCheck" size="22" hint-size="22px,22px"></x-import>
+            </div>
+            <div class="text-md-semibold" style="color:var(--text-body-primary);margin-bottom:6px;">Thanks{{ thanksName }} &mdash; we'll be in touch</div>
+            <div class="text-sm-regular" style="color:var(--text-body-secondary);">A travel consultant will call you within one business day.</div>
+          </div>
+        </sc-if>
+        <sc-if value="{{ formNotSubmitted }}" hint-placeholder-val="{{ true }}">
+          <div style="display:flex;flex-direction:column;gap:16px;">
+            <div style="display:flex;flex-direction:column;gap:6px;">
+              <label class="text-sm-medium" style="color:var(--text-body-secondary);">Full name</label>
+              <input value="{{ contactName }}" onChange="{{ onContactNameChange }}" placeholder="Your name" style="border:1px solid var(--border-primary);border-radius:8px;padding:12px 16px;font-family:Inter,sans-serif;font-size:13px;outline:none;background:var(--surface-primary);color:var(--text-body-primary);" />
+            </div>
+            <div style="display:flex;flex-direction:column;gap:6px;">
+              <label class="text-sm-medium" style="color:var(--text-body-secondary);">Phone number</label>
+              <div style="display:flex;">
+                <span style="display:flex;align-items:center;padding:0 12px;border:1px solid var(--border-primary);border-right:none;border-radius:8px 0 0 8px;background:var(--surface-secondary);color:var(--text-body-secondary);font-family:Inter,sans-serif;font-size:13px;">+91</span>
+                <input value="{{ contactPhone }}" onChange="{{ onContactPhoneChange }}" placeholder="98765 43210" style="flex-grow:1;border:1px solid var(--border-primary);border-radius:0 8px 8px 0;padding:12px 16px;font-family:Inter,sans-serif;font-size:13px;outline:none;background:var(--surface-primary);color:var(--text-body-primary);" />
+              </div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:6px;">
+              <label class="text-sm-medium" style="color:var(--text-body-secondary);">Preferred departure</label>
+              <select value="{{ contactDate }}" onChange="{{ onContactDateChange }}" style="border:1px solid var(--border-primary);border-radius:8px;padding:12px 16px;font-family:Inter,sans-serif;font-size:13px;outline:none;background:var(--surface-primary);color:var(--text-body-primary);">
+                <sc-for list="{{ dateSelectOptions }}" as="opt" hint-placeholder-count="4">
+                  <option value="{{ opt }}">{{ opt }}</option>
+                </sc-for>
+              </select>
+            </div>
+            <sc-if value="{{ contactFormError }}" hint-placeholder-val="{{ false }}">
+              <div class="text-xs-regular" style="color:var(--text-error);">Please enter your name and phone number.</div>
+            </sc-if>
+            <button onClick="{{ submitForm }}" style="all:unset;cursor:pointer;display:contents;">
+              <x-import component-from-global-scope="CoreUIDesignSystem_0ab9d5.Button" label="Send enquiry" size="lg" hierarchy="primary" hint-size="100%,48px"></x-import>
+            </button>
+          </div>
+        </sc-if>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer style="border-top:1px solid var(--border-secondary);padding:36px 24px;">
+    <div style="max-width:1200px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <img src="assets/al-hateem-logo.jpg" alt="Al Hateem Tours logo" style="width:28px;height:28px;border-radius:7px;object-fit:cover;">
+        <span class="text-sm-semibold" style="color:var(--text-body-primary);">Al Hateem Tours</span>
+      </div>
+      <span class="text-xs-regular" style="color:var(--text-neutral-tertiary);">&copy; 2026 Al Hateem Tours BLR. Terms and conditions apply.</span>
+    </div>
+  </footer>
+
+  <!-- AI ASSISTANT LAUNCHER -->
+  <button onClick="{{ openChat }}" style="display:{{ launcherDisplay }};position:fixed;right:20px;bottom:20px;z-index:80;align-items:center;gap:8px;padding:12px 18px;border-radius:999px;border:none;background:var(--indigo-600);color:#fff;box-shadow:0 8px 20px rgba(68,76,231,0.35);cursor:pointer;" style-hover="background:var(--indigo-700);">
+    <span style="display:flex;">{{ botIcon }}</span>
+    <span class="text-sm-semibold">AI booking assistant</span>
+  </button>
+
+  <!-- AI ASSISTANT FULL-SCREEN OVERLAY -->
+  <div onClick="{{ closeChat }}" style="display:{{ chatDisplay }};position:fixed;inset:0;z-index:85;background:rgba(12,16,28,0.72);backdrop-filter:blur(6px);animation:overlayFadeIn 0.25s ease both;"></div>
+  <div style="display:{{ chatDisplay }};position:fixed;inset:0;z-index:90;flex-direction:column;align-items:center;justify-content:center;padding:32px 20px;pointer-events:none;">
+    <div style="pointer-events:auto;width:min(760px,100%);height:min(860px,100%);background:var(--surface-primary);border-radius:20px;box-shadow:0 30px 80px rgba(16,24,40,0.4);display:flex;flex-direction:column;overflow:hidden;animation:panelPopIn 0.3s cubic-bezier(0.16,1,0.3,1) both;">
+    <div style="display:flex;align-items:center;gap:10px;padding:18px 22px;border-bottom:1px solid var(--border-secondary);flex-shrink:0;">
+      <img src="assets/al-hateem-logo.jpg" alt="" style="width:36px;height:36px;border-radius:999px;object-fit:cover;">
+      <div style="flex-grow:1;">
+        <div class="text-md-semibold" style="color:var(--text-body-primary);">AI Umrah booking agent</div>
+        <div class="text-xs-regular" style="color:var(--text-neutral-tertiary);">Usually replies instantly</div>
+      </div>
+      <button onClick="{{ closeChat }}" style="background:none;border:none;cursor:pointer;color:var(--text-neutral-tertiary);display:flex;padding:6px;border-radius:8px;" style-hover="background:var(--surface-secondary);">
+        <x-import component-from-global-scope="CoreUIDesignSystem_0ab9d5.Icon" name="IconClose" size="20" hint-size="20px,20px"></x-import>
+      </button>
+    </div>
+    <div data-chat-scroll style="flex-grow:1;overflow-y:auto;padding:24px clamp(16px,6vw,64px);background:var(--surface-secondary);display:flex;flex-direction:column;gap:12px;">
+      <sc-for list="{{ chatMessages }}" as="m" hint-placeholder-count="3">
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <div style="display:flex;align-items:flex-end;gap:8px;flex-direction:{{ m.rowDir }};">
+            <sc-if value="{{ m.isBot }}" hint-placeholder-val="{{ true }}">
+              <img src="assets/al-hateem-logo.jpg" alt="" style="width:24px;height:24px;border-radius:999px;object-fit:cover;flex-shrink:0;">
+            </sc-if>
+            <div style="max-width:82%;background:{{ m.bg }};color:{{ m.color }};padding:11px 15px;border-radius:{{ m.radius }};box-shadow:{{ m.shadow }};">
+              <span class="text-sm-regular" style="line-height:1.55;white-space:pre-line;">{{ m.text }}</span>
+            </div>
+          </div>
+          <sc-if value="{{ m.isPackages }}" hint-placeholder-val="{{ false }}">
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-left:32px;">
+              <sc-for list="{{ packagesInfo }}" as="p" hint-placeholder-count="4">
+                <button onClick="{{ p.select }}" style="all:unset;cursor:pointer;background:var(--surface-primary);border:1px solid {{ p.borderColor }};box-shadow:{{ p.selectShadow }};border-radius:10px;padding:10px 12px;transition:border-color 0.15s ease, box-shadow 0.15s ease;" style-hover="border-color:var(--indigo-400);box-shadow:0 2px 8px rgba(16,24,40,0.1);">
+                  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
+                    <div style="width:26px;height:26px;border-radius:7px;background:var(--indigo-50);color:var(--indigo-600);display:flex;align-items:center;justify-content:center;">{{ p.iconEl }}</div>
+                    <sc-if value="{{ p.isSelected }}" hint-placeholder-val="{{ false }}">
+                      <div style="width:16px;height:16px;border-radius:999px;background:var(--success-600);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                        <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>
+                      </div>
+                    </sc-if>
+                    <sc-if value="{{ p.isUnselected }}" hint-placeholder-val="{{ true }}">
+                      <div style="width:16px;height:16px;border-radius:999px;border:1.5px solid var(--border-primary);flex-shrink:0;"></div>
+                    </sc-if>
+                  </div>
+                  <div class="text-xs-semibold" style="color:var(--indigo-600);text-align:left;">{{ p.name }}</div>
+                  <div class="text-sm-semibold" style="color:var(--text-body-primary);margin:2px 0;text-align:left;">{{ p.price }}</div>
+                  <div class="text-xs-regular" style="color:var(--text-neutral-tertiary);text-align:left;">{{ p.desc }}</div>
+                </button>
+              </sc-for>
+            </div>
+          </sc-if>
+          <sc-if value="{{ m.isSuccess }}" hint-placeholder-val="{{ false }}">
+            <div style="margin-left:32px;position:relative;display:flex;justify-content:center;align-items:center;padding:14px 0 6px;">
+              <span style="position:absolute;width:60px;height:60px;border-radius:999px;border:2px solid var(--success-500);animation:successRing 1s ease-out 0.35s both;"></span>
+              <span style="position:absolute;width:60px;height:60px;border-radius:999px;border:2px solid var(--success-500);animation:successRing 1s ease-out 0.55s both;"></span>
+              <span style="position:absolute;width:9px;height:9px;border-radius:2px;background:var(--indigo-500);animation:confettiBurst 0.9s ease-out 0.3s both;--dx:-42px;--dy:-38px;--rot:-40deg;"></span>
+              <span style="position:absolute;width:7px;height:7px;border-radius:999px;background:var(--warning-500);animation:confettiBurst 0.9s ease-out 0.35s both;--dx:38px;--dy:-40px;--rot:30deg;"></span>
+              <span style="position:absolute;width:8px;height:8px;border-radius:2px;background:var(--success-500);animation:confettiBurst 0.9s ease-out 0.4s both;--dx:-46px;--dy:16px;--rot:60deg;"></span>
+              <span style="position:absolute;width:7px;height:7px;border-radius:999px;background:var(--indigo-400);animation:confettiBurst 0.9s ease-out 0.32s both;--dx:44px;--dy:20px;--rot:-25deg;"></span>
+              <span style="position:absolute;width:6px;height:6px;border-radius:999px;background:var(--warning-400);animation:confettiBurst 0.9s ease-out 0.45s both;--dx:-14px;--dy:-48px;--rot:15deg;"></span>
+              <span style="position:absolute;width:6px;height:6px;border-radius:999px;background:var(--success-400);animation:confettiBurst 0.9s ease-out 0.38s both;--dx:16px;--dy:46px;--rot:-15deg;"></span>
+              <svg width="56" height="56" viewBox="0 0 56 56" style="animation:successPop 0.55s cubic-bezier(0.34,1.56,0.64,1) both;position:relative;">
+                <circle cx="28" cy="28" r="25" fill="var(--success-600)" style="transform-origin:28px 28px;animation:successFill 0.4s ease 0.1s both;"></circle>
+                <path d="M17 29l7 7 15-15" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" style="stroke-dasharray:40;stroke-dashoffset:40;animation:successCheck 0.35s ease 0.45s forwards;"></path>
+              </svg>
+            </div>
+          </sc-if>
+          <sc-if value="{{ m.isSummary }}" hint-placeholder-val="{{ false }}">
+            <div style="margin-left:32px;background:var(--surface-primary);border:1px solid var(--border-secondary);border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:8px;">
+              <div style="display:flex;justify-content:space-between;gap:12px;"><span class="text-xs-regular" style="color:var(--text-neutral-tertiary);">Trip</span><span class="text-xs-semibold" style="color:var(--text-body-primary);">{{ m.data.tripType }}</span></div>
+              <div style="display:flex;justify-content:space-between;gap:12px;align-items:center;"><span class="text-xs-regular" style="color:var(--text-neutral-tertiary);">Package</span><span style="display:flex;gap:8px;align-items:center;"><span class="text-xs-semibold" style="color:var(--text-body-primary);">{{ m.data.package }}</span><button onClick="{{ editPackage }}" style="all:unset;cursor:pointer;color:var(--indigo-600);display:flex;align-items:center;"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.85 2.85 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5z"></path></svg></button></span></div>
+              <div style="display:flex;justify-content:space-between;gap:12px;align-items:center;"><span class="text-xs-regular" style="color:var(--text-neutral-tertiary);">Departure</span><span style="display:flex;gap:8px;align-items:center;"><span class="text-xs-semibold" style="color:var(--text-body-primary);">{{ m.data.date }}</span><button onClick="{{ editDate }}" style="all:unset;cursor:pointer;color:var(--indigo-600);display:flex;align-items:center;"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.85 2.85 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5z"></path></svg></button></span></div>
+              <div style="display:flex;justify-content:space-between;gap:12px;align-items:center;"><span class="text-xs-regular" style="color:var(--text-neutral-tertiary);">Travellers</span><span style="display:flex;gap:8px;align-items:center;"><span class="text-xs-semibold" style="color:var(--text-body-primary);">{{ m.data.travelers }}</span><button onClick="{{ editTravelers }}" style="all:unset;cursor:pointer;color:var(--indigo-600);display:flex;align-items:center;"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.85 2.85 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5z"></path></svg></button></span></div>
+              <div style="display:flex;justify-content:space-between;gap:12px;align-items:center;"><span class="text-xs-regular" style="color:var(--text-neutral-tertiary);">Name</span><span style="display:flex;gap:8px;align-items:center;"><span class="text-xs-semibold" style="color:var(--text-body-primary);">{{ m.data.name }}</span><button onClick="{{ editName }}" style="all:unset;cursor:pointer;color:var(--indigo-600);display:flex;align-items:center;"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.85 2.85 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5z"></path></svg></button></span></div>
+              <div style="display:flex;justify-content:space-between;gap:12px;align-items:center;"><span class="text-xs-regular" style="color:var(--text-neutral-tertiary);">Email</span><span style="display:flex;gap:8px;align-items:center;"><span class="text-xs-semibold" style="color:var(--text-body-primary);">{{ m.data.email }}</span><button onClick="{{ editEmail }}" style="all:unset;cursor:pointer;color:var(--indigo-600);display:flex;align-items:center;"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.85 2.85 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5z"></path></svg></button></span></div>
+              <div style="display:flex;justify-content:space-between;gap:12px;align-items:center;"><span class="text-xs-regular" style="color:var(--text-neutral-tertiary);">Phone</span><span style="display:flex;gap:8px;align-items:center;"><span class="text-xs-semibold" style="color:var(--text-body-primary);">{{ m.data.phone }}</span><button onClick="{{ editPhone }}" style="all:unset;cursor:pointer;color:var(--indigo-600);display:flex;align-items:center;"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.85 2.85 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5z"></path></svg></button></span></div>
+            </div>
+          </sc-if>
+        </div>
+      </sc-for>
+      <sc-if value="{{ isTyping }}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;align-items:flex-end;gap:8px;">
+          <img src="assets/al-hateem-logo.jpg" alt="" style="width:24px;height:24px;border-radius:999px;object-fit:cover;flex-shrink:0;">
+          <div style="background:var(--surface-primary);border-radius:4px 14px 14px 14px;box-shadow:0 1px 2px rgba(16,24,40,0.06);padding:12px 16px;display:flex;gap:4px;align-items:center;">
+            <span style="width:6px;height:6px;border-radius:999px;background:var(--text-neutral-tertiary);animation:typingDot 1.2s ease-in-out infinite;"></span>
+            <span style="width:6px;height:6px;border-radius:999px;background:var(--text-neutral-tertiary);animation:typingDot 1.2s ease-in-out 0.2s infinite;"></span>
+            <span style="width:6px;height:6px;border-radius:999px;background:var(--text-neutral-tertiary);animation:typingDot 1.2s ease-in-out 0.4s infinite;"></span>
+          </div>
+        </div>
+      </sc-if>
+    </div>
+    <div style="flex-shrink:0;border-top:1px solid var(--border-secondary);background:var(--surface-primary);padding:14px clamp(16px,6vw,64px) 16px;">
+      <sc-if value="{{ showQuickFaqs }}" hint-placeholder-val="{{ true }}">
+        <div style="display:flex;gap:6px;overflow-x:auto;padding-bottom:10px;">
+          <sc-for list="{{ quickFaqOptions }}" as="fq" hint-placeholder-count="5">
+            <button onClick="{{ fq.ask }}" style="all:unset;cursor:pointer;flex-shrink:0;padding:6px 12px;border-radius:999px;border:1px solid var(--border-secondary);background:var(--surface-secondary);color:var(--text-body-secondary);font-family:Inter,sans-serif;font-size:11px;white-space:nowrap;">{{ fq.chip }}</button>
+          </sc-for>
+        </div>
+      </sc-if>
+      <sc-if value="{{ isStepTripType }}" hint-placeholder-val="{{ true }}">
+        <div style="display:flex;gap:8px;">
+          <button onClick="{{ pickUmrah }}" style="all:unset;cursor:pointer;display:contents;">
+            <x-import component-from-global-scope="CoreUIDesignSystem_0ab9d5.Button" label="Umrah" size="md" hierarchy="secondary" hint-size="auto,40px"></x-import>
+          </button>
+          <button onClick="{{ pickHajj }}" style="all:unset;cursor:pointer;display:contents;">
+            <x-import component-from-global-scope="CoreUIDesignSystem_0ab9d5.Button" label="Hajj" size="md" hierarchy="secondary" hint-size="auto,40px"></x-import>
+          </button>
+        </div>
+      </sc-if>
+      <sc-if value="{{ isStepPackage }}" hint-placeholder-val="{{ false }}">
+        <div>
+          <sc-if value="{{ hasSelectedPackage }}" hint-placeholder-val="{{ false }}">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
+              <div>
+                <div class="text-xs-regular" style="color:var(--text-neutral-tertiary);">Selected package</div>
+                <div class="text-sm-semibold" style="color:var(--text-body-primary);">{{ selectedPackageLabel }}</div>
+              </div>
+              <button onClick="{{ confirmPackage }}" style="all:unset;cursor:pointer;display:contents;">
+                <x-import component-from-global-scope="CoreUIDesignSystem_0ab9d5.Button" label="Continue" size="md" hierarchy="primary" hint-size="auto,40px"></x-import>
+              </button>
+            </div>
+          </sc-if>
+          <sc-if value="{{ hasNoSelectedPackage }}" hint-placeholder-val="{{ true }}">
+            <div class="text-xs-regular" style="color:var(--text-neutral-tertiary);text-align:center;">Tap a package above to select it</div>
+          </sc-if>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ isStepDate }}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+          <sc-for list="{{ dateOptions }}" as="opt" hint-placeholder-count="4">
+            <button onClick="{{ opt.pick }}" style="all:unset;cursor:pointer;display:contents;">
+              <x-import component-from-global-scope="CoreUIDesignSystem_0ab9d5.Button" label="{{ opt.label }}" size="sm" hierarchy="secondary" hint-size="auto,36px"></x-import>
+            </button>
+          </sc-for>
+        </div>
+      </sc-if>
+      <sc-if value="{{ isStepTravelers }}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;align-items:center;gap:14px;">
+          <button onClick="{{ decTravelers }}" style="width:32px;height:32px;border-radius:8px;border:1px solid var(--border-primary);background:var(--surface-primary);cursor:pointer;font-size:16px;">&minus;</button>
+          <span class="text-md-semibold" style="min-width:20px;text-align:center;">{{ travelersDraft }}</span>
+          <button onClick="{{ incTravelers }}" style="width:32px;height:32px;border-radius:8px;border:1px solid var(--border-primary);background:var(--surface-primary);cursor:pointer;font-size:16px;">+</button>
+          <button onClick="{{ commitTravelers }}" style="all:unset;cursor:pointer;display:contents;">
+            <x-import component-from-global-scope="CoreUIDesignSystem_0ab9d5.Button" label="Continue" size="md" hierarchy="primary" hint-size="auto,40px"></x-import>
+          </button>
+        </div>
+      </sc-if>
+      <sc-if value="{{ isStepConfirm }}" hint-placeholder-val="{{ false }}">
+        <button onClick="{{ confirmBooking }}" style="all:unset;cursor:pointer;display:contents;width:100%;">
+          <x-import component-from-global-scope="CoreUIDesignSystem_0ab9d5.Button" label="Confirm booking" size="lg" hierarchy="primary" hint-size="100%,44px"></x-import>
+        </button>
+      </sc-if>
+      <sc-if value="{{ showComposer }}" hint-placeholder-val="{{ true }}">
+        <div style="display:flex;gap:8px;margin-top:10px;">
+          <sc-if value="{{ isPhoneStep }}" hint-placeholder-val="{{ false }}">
+            <span style="display:flex;align-items:center;padding:0 10px;border:1px solid var(--border-primary);border-right:none;border-radius:8px 0 0 8px;background:var(--surface-secondary);color:var(--text-body-secondary);font-family:Inter,sans-serif;font-size:13px;">&#127470;&#127475; +91</span>
+          </sc-if>
+          <input value="{{ draft }}" onChange="{{ onDraftChange }}" onKeyDown="{{ onDraftKeyDown }}" placeholder="{{ draftPlaceholder }}" style="flex-grow:1;border:1px solid var(--border-primary);border-radius:{{ draftInputRadius }};padding:12px 14px;font-family:Inter,sans-serif;font-size:14px;outline:none;background:var(--surface-secondary);color:var(--text-body-primary);" />
+          <button onClick="{{ commitDraft }}" style="all:unset;cursor:pointer;display:contents;">
+            <x-import component-from-global-scope="CoreUIDesignSystem_0ab9d5.Button" label="Send" size="md" hierarchy="primary" hint-size="auto,44px"></x-import>
+          </button>
+        </div>
+        <sc-if value="{{ hasDraftError }}" hint-placeholder-val="{{ false }}">
+          <div class="text-xs-regular" style="color:var(--text-error);margin-top:6px;">{{ draftError }}</div>
+        </sc-if>
+      </sc-if>
+      <sc-if value="{{ isStepDone }}" hint-placeholder-val="{{ false }}">
+        <div class="text-xs-regular" style="color:var(--text-neutral-tertiary);text-align:center;">Chat closed &mdash; we'll be in touch shortly.</div>
+      </sc-if>
+    </div>
+    </div>
+  </div>
+
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;darkMode&quot;: {&quot;editor&quot;: &quot;boolean&quot;, &quot;default&quot;: false, &quot;tsType&quot;: &quot;boolean&quot;, &quot;section&quot;: &quot;Theme&quot;}}">
+class Component extends DCLogic {
+  sendToInbox(fields) {
+    try {
+      fetch('https://formsubmit.co/ajax/zubair3ahmed@gmail.com', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({ ...fields, _template: 'table', _captcha: 'false' })
+      }).catch(() => {});
+    } catch (e) {}
+  }
+
+  constructor(props) {
+    super(props);
+    this.state = {
+      mobileOpen: false,
+      formSubmitted: false,
+      visible: { dates: true, itinerary: true, inclusions: true, partners: true, faq: true, contact: true },
+      isMobile: typeof window !== 'undefined' && window.innerWidth < 860,
+      faqOpen: [true, false, false, false, false],
+      chatOpen: false,
+      chatOpened: false,
+      chatForm: {},
+      messages: [],
+      typing: false,
+      draft: '',
+      familyDraft: 2,
+      contactName: '',
+      contactPhone: '',
+      contactDate: '16 Aug',
+      contactFormError: false,
+      selectedPackage: null,
+      darkMode: props.darkMode ?? false
+    };
+    this.handleResize = () => this.setState({ isMobile: window.innerWidth < 860 });
+  }
+
+  componentDidMount() {
+    window.addEventListener('resize', this.handleResize);
+    document.documentElement.setAttribute('data-theme', this.state.darkMode ? 'dark' : 'light');
+    const els = document.querySelectorAll('[data-reveal]');
+    if (!els.length) return;
+    this.observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          const key = e.target.getAttribute('data-reveal');
+          this.setState(s => ({ visible: { ...s.visible, [key]: true } }));
+          this.observer.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.1 });
+    els.forEach(el => this.observer.observe(el));
+  }
+
+  componentWillUnmount() {
+    if (this.observer) this.observer.disconnect();
+    window.removeEventListener('resize', this.handleResize);
+  }
+
+  componentDidUpdate() {
+    const el = document.querySelector('[data-chat-scroll]');
+    if (el) el.scrollTop = el.scrollHeight;
+    document.documentElement.setAttribute('data-theme', this.state.darkMode ? 'dark' : 'light');
+  }
+
+  revealStyle(key) {
+    const on = !!this.state.visible[key];
+    return { opacity: on ? 1 : 0, transform: on ? 'translateY(0)' : 'translateY(16px)' };
+  }
+
+  icon(paths, color) {
+    const els = paths.map((p, i) => React.createElement(p.tag || 'path', { key: i, ...p.attrs }));
+    return React.createElement('svg', {
+      width: 18, height: 18, viewBox: '0 0 24 24', fill: 'none',
+      stroke: color || 'currentColor', strokeWidth: 1.75, strokeLinecap: 'round', strokeLinejoin: 'round'
+    }, els);
+  }
+
+  whatsappBadge() {
+    const phone = React.createElement('path', { d: 'M6.5 3.5c1.4 2 3.7 4.2 5.9 5.5.5.3 1 .1 1.3-.3l.7-1c.3-.4.9-.5 1.3-.2l2.6 1.8c.4.3.5.9.2 1.4-1.6 2.6-5 3.2-7.6 1.6-2.9-1.7-5.3-4.1-7-7-1.6-2.6-1-6 1.6-7.6.5-.3 1.1-.2 1.4.2l1.8 2.6c.3.4.2 1-.2 1.3l-1 .7c-.4.3-.6.8-.3 1.3z', fill: '#fff' });
+    return React.createElement('span', { style: { display: 'flex', alignItems: 'center', justifyContent: 'center', width: 20, height: 20, borderRadius: '999px', background: '#25D366', flexShrink: 0 } },
+      React.createElement('svg', { width: 13, height: 13, viewBox: '0 0 20 20' }, phone));
+  }
+
+  ICONS = {
+    plane: [{ attrs: { d: 'M22 2 11 13' } }, { attrs: { d: 'M22 2 15 22 11 13 2 9 22 2' } }],
+    check: [{ tag: 'circle', attrs: { cx: 12, cy: 12, r: 9 } }, { attrs: { d: 'M8.5 12.5l2.5 2.5 5-5' } }],
+    building: [{ attrs: { d: 'M4 21V8l8-5 8 5v13' } }, { attrs: { d: 'M9 21v-6h6v6' } }, { attrs: { d: 'M9 12h.01M15 12h.01M9 8h.01M15 8h.01' } }],
+    meal: [{ attrs: { d: 'M6 2v7a2 2 0 0 0 4 0V2' } }, { attrs: { d: 'M8 9v13' } }, { attrs: { d: 'M17 2c-1.2 1.6-1.5 3.7-1.5 5.5S16 12 17 12v10' } }],
+    van: [{ tag: 'rect', attrs: { x: 2, y: 6, width: 14, height: 10, rx: 1 } }, { attrs: { d: 'M16 10h4l2 3v3h-6z' } }, { tag: 'circle', attrs: { cx: 6.5, cy: 18, r: 1.8 } }, { tag: 'circle', attrs: { cx: 17.5, cy: 18, r: 1.8 } }],
+    shirt: [{ attrs: { d: 'M8 4 4 7l2 3 2-1.2V21h8V8.8L18 10l2-3-4-3-2 1.5h-4z' } }],
+    droplet: [{ attrs: { d: 'M12 2s7 8.2 7 13a7 7 0 0 1-14 0c0-4.8 7-13 7-13z' } }],
+    wheelchair: [{ tag: 'circle', attrs: { cx: 16.5, cy: 17.5, r: 4 } }, { attrs: { d: 'M8 3v6l4.5 4.5H18' } }, { tag: 'circle', attrs: { cx: 8, cy: 3.6, r: 1.6 } }, { attrs: { d: 'M8.5 9.5 6 18h4.5' } }],
+    shield: [{ attrs: { d: 'M12 2 4 5.5v6c0 5 3.4 8.6 8 10.5 4.6-1.9 8-5.5 8-10.5v-6z' } }, { attrs: { d: 'M8.5 12l2.5 2.5 4.5-5' } }],
+    message: [{ attrs: { d: 'M21 11.5a8.5 8.5 0 0 1-8.5 8.5c-1.4 0-2.7-.3-3.9-.9L3 21l1.9-5.6a8.4 8.4 0 0 1-.9-3.9A8.5 8.5 0 0 1 12.5 3 8.5 8.5 0 0 1 21 11.5z' } }],
+    star: [{ attrs: { d: 'M12 2.5 14.8 9l7.2.6-5.5 4.7 1.7 7-6.2-3.9-6.2 3.9 1.7-7-5.5-4.7L9.2 9z' } }],
+    users: [{ tag: 'circle', attrs: { cx: 9, cy: 7.5, r: 3 } }, { attrs: { d: 'M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6' } }, { attrs: { d: 'M16 4.2c1.5.5 2.5 1.9 2.5 3.5s-1 3-2.5 3.5' } }, { attrs: { d: 'M18.5 14.3c2.3.7 4 2.7 4 5.7' } }],
+    bot: [{ tag: 'rect', attrs: { x: 4, y: 8, width: 16, height: 11, rx: 3 } }, { attrs: { d: 'M12 8V4M9 4h6' } }, { tag: 'circle', attrs: { cx: 9, cy: 13.5, r: 1.2, fill: 'currentColor', stroke: 'none' } }, { tag: 'circle', attrs: { cx: 15, cy: 13.5, r: 1.2, fill: 'currentColor', stroke: 'none' } }],
+    sun: [{ tag: 'circle', attrs: { cx: 12, cy: 12, r: 4.5 } }, { attrs: { d: 'M12 2v2.5M12 19.5V22M4.2 4.2l1.8 1.8M18 18l1.8 1.8M2 12h2.5M19.5 12H22M4.2 19.8l1.8-1.8M18 6l1.8-1.8' } }],
+    moon: [{ attrs: { d: 'M20 14.5A8.5 8.5 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z' } }]
+  };
+
+  PACKAGES = [
+    { name: 'Economy', price: '\u20b989,990', desc: 'visa, hotel, transport & ziyarat included', iconKey: 'van' },
+    { name: 'Standard', price: '\u20b91,09,999', desc: 'better hotels, closer to Haram, transfers included', iconKey: 'plane' },
+    { name: 'Premium', price: '\u20b91,24,999', desc: 'premium hotels, luxury transport, dedicated coordination', iconKey: 'star' },
+    { name: 'Family', price: '\u20b999,999', desc: 'direct flight, 10+1 offer', iconKey: 'users' }
+  ];
+
+  DATES = ['16 Aug', '19 Sep', '17 Oct', '07 Nov'];
+
+  QUICK_FAQS = [
+    { chip: "What's included?", q: 'What is included in the Umrah package price?', a: 'Return flights, Umrah visa, hotel accommodation in Makkah and Madinah, ground transport, meals and ziyarat with an experienced guide.' },
+    { chip: 'Trip length?', q: 'How many days does the trip cover?', a: 'Our standard itinerary runs 9 days in Makkah and 3 days in Madinah, with additional ziyarat stops at Taif and Hudaibiya.' },
+    { chip: 'Departure city?', q: 'Which cities do you depart from?', a: 'Departures are organised from Bangalore, with connections arranged via partner airlines including Saudia, IndiGo and Akasa Air.' },
+    { chip: 'Local transport?', q: 'Is airport pickup and local transport arranged?', a: 'Yes. Premium air-conditioned transport is included throughout the trip, from airport transfers to travel between Makkah and Madinah.' },
+    { chip: 'How to confirm seat?', q: 'How do I confirm my seat?', a: 'Send an enquiry with your preferred departure date, or call us directly. Seats are confirmed once advance payment is received.' }
+  ];
+
+  askFaq(i) {
+    const item = this.QUICK_FAQS[i];
+    this.playSendSound();
+    this.setState(s => ({ messages: [...s.messages, this.mkUser(item.q)], typing: true }));
+    clearTimeout(this._faqTimer);
+    this._faqTimer = setTimeout(() => {
+      this.setState(s => ({ messages: [...s.messages, this.mkBot(item.a)], typing: false }));
+    }, 600);
+  }
+
+  chatStepFor(f) {
+    if (!f.tripType) return 'tripType';
+    if (f.tripType === 'Umrah' && !f.package) return 'package';
+    if (!f.date) return 'date';
+    if (f.travelers == null) return 'travelers';
+    if (!f.name) return 'name';
+    if (!f.email) return 'email';
+    if (!f.phone) return 'phone';
+    if (!f.confirm) return 'confirm';
+    return 'done';
+  }
+
+  chatStep() { return this.chatStepFor(this.state.chatForm); }
+
+  mkBot(text, extra) { return Object.assign({ from: 'bot', kind: 'text', text }, extra || {}); }
+  mkUser(text) { return { from: 'user', kind: 'text', text }; }
+
+  nextBotMessage(f) {
+    const step = this.chatStepFor(f);
+    if (step === 'package') return this.mkBot('Lovely! Here are our current Umrah packages \u2014 pick the one that fits:', { kind: 'packages' });
+    if (step === 'date') {
+      const chosen = this.PACKAGES.find(p => p.name === f.package);
+      const ack = f.tripType === 'Hajj'
+        ? 'Noted \u2014 Hajj seats are allocated closer to the season, so pricing is confirmed nearer the time. '
+        : (chosen ? 'Great pick \u2014 the ' + chosen.name + ' package at ' + chosen.price + ' per person. ' : '');
+      return this.mkBot(ack + 'Our nearest departures from Bangalore are below \u2014 choose one:', { kind: 'dates' });
+    }
+    if (step === 'travelers') return this.mkBot('Got it, ' + f.date + '. How many people are travelling in total, including yourself?');
+    if (step === 'name') return this.mkBot("What's your full name, so I can start the booking?");
+    if (step === 'email') return this.mkBot('Thanks, ' + f.name.split(' ')[0] + '. What email should we send your itinerary and invoice to?');
+    if (step === 'phone') return this.mkBot('And a phone number we can reach you on \u2014 WhatsApp works too?');
+    if (step === 'confirm') return this.mkBot("Here's your booking summary \u2014 please confirm to proceed:", { kind: 'summary', data: f });
+    if (step === 'done') return this.mkBot('You\u2019re all set! A travel consultant will call you within one business day to finalise your booking. Jazak Allah khair for choosing Al Hateem Tours.', { kind: 'success' });
+    return this.mkBot('Could you tell me a bit more?');
+  }
+
+  playSendSound() {
+    try {
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return;
+      const ctx = this._audioCtx || (this._audioCtx = new Ctx());
+      const t = ctx.currentTime;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(720, t);
+      osc.frequency.exponentialRampToValueAtTime(980, t + 0.08);
+      gain.gain.setValueAtTime(0.0001, t);
+      gain.gain.exponentialRampToValueAtTime(0.12, t + 0.015);
+      gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.14);
+      osc.connect(gain).connect(ctx.destination);
+      osc.start(t);
+      osc.stop(t + 0.16);
+    } catch (e) {}
+  }
+
+  respond(userText, mergedForm) {
+    this.playSendSound();
+    this.setState(s => ({ messages: [...s.messages, this.mkUser(userText)], chatForm: mergedForm, typing: true }));
+    clearTimeout(this._typingTimer);
+    this._typingTimer = setTimeout(() => {
+      this.setState(s => ({ messages: [...s.messages, this.nextBotMessage(mergedForm)], typing: false }));
+      if (this.chatStepFor(mergedForm) === 'phone') this.setState({ draft: '' });
+    }, 700);
+  }
+
+  decorateMessages() {
+    return this.state.messages.map(m => {
+      const isBot = m.from === 'bot';
+      return {
+        ...m,
+        isBot,
+        rowDir: isBot ? 'row' : 'row-reverse',
+        bg: isBot ? 'var(--surface-primary)' : 'var(--indigo-600)',
+        color: isBot ? 'var(--text-body-primary)' : '#fff',
+        radius: isBot ? '4px 14px 14px 14px' : '14px 4px 14px 14px',
+        shadow: isBot ? '0 1px 2px rgba(16,24,40,0.06)' : 'none',
+        isPackages: m.kind === 'packages',
+        isSummary: m.kind === 'summary',
+        isSuccess: m.kind === 'success'
+      };
+    });
+  }
+
+      commitDraft() {
+    const step = this.chatStep();
+    const val = (this.state.draft || '').trim();
+    if (!val) return;
+    if (step === 'name' || step === 'email' || step === 'phone') {
+      if (step === 'email') {
+        const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val);
+        if (!emailOk) { this.setState({ draftError: 'Please enter a valid email address.' }); return; }
+      }
+      if (step === 'phone') {
+        const digits = val.replace(/\D/g, '');
+        if (digits.length !== 10) { this.setState({ draftError: 'Please enter a valid 10-digit phone number.' }); return; }
+      }
+      const finalVal = step === 'phone' ? '+91 ' + val.replace(/^\+?91[\s-]?/, '') : val;
+      this.setState({ draft: '', draftError: null });
+      this.respond(finalVal, { ...this.state.chatForm, [step]: finalVal });
+      return;
+    }
+    this.setState({ draft: '', draftError: null });
+    const lower = val.toLowerCase();
+    if (step === 'tripType') {
+      if (lower.includes('hajj')) { this.respond(val, { ...this.state.chatForm, tripType: 'Hajj' }); return; }
+      if (lower.includes('umrah')) { this.respond(val, { ...this.state.chatForm, tripType: 'Umrah' }); return; }
+    }
+    if (step === 'package') {
+      const match = this.PACKAGES.find(p => lower.includes(p.name.toLowerCase()));
+      if (match) { this.respond(val, { ...this.state.chatForm, package: match.name }); return; }
+    }
+    if (step === 'date') {
+      const match = this.DATES.find(d => lower.includes(d.toLowerCase()));
+      if (match) { this.respond(val, { ...this.state.chatForm, date: match }); return; }
+    }
+    if (step === 'travelers') {
+      const num = parseInt(lower.match(/\d+/), 10);
+      if (num > 0) { this.respond(num + ' traveller' + (num > 1 ? 's' : ''), { ...this.state.chatForm, travelers: num }); return; }
+    }
+    if (step === 'confirm' && (lower.includes('yes') || lower.includes('confirm'))) {
+      this.confirmBooking();
+      return;
+    }
+    const faqMatch = this.QUICK_FAQS.find(f => lower.split(/\s+/).some(w => w.length > 3 && f.q.toLowerCase().includes(w)));
+    this.setState(s => ({ messages: [...s.messages, this.mkUser(val)], typing: true }));
+    clearTimeout(this._faqTimer);
+    this._faqTimer = setTimeout(() => {
+      this.setState(s => ({
+        typing: false,
+        messages: [...s.messages, this.mkBot(faqMatch ? faqMatch.a : "I've noted that \u2014 please use the options above to continue with your booking, or ask me anything else.")]
+      }));
+    }, 600);
+  }
+
+  confirmBooking() {
+    const f = this.state.chatForm;
+    this.sendToInbox({
+      _subject: 'New Umrah booking \u2014 ' + (f.name || ''),
+      'Trip type': f.tripType || '',
+      Package: f.package || '',
+      Departure: f.date || '',
+      Travellers: f.travelers || '',
+      Name: f.name || '',
+      Email: f.email || '',
+      Phone: f.phone || ''
+    });
+    this.respond('Confirm booking', { ...f, confirm: true });
+  }
+
+  editField(field) {
+    this.setState(s => ({ chatForm: { ...s.chatForm, [field]: undefined } }));
+  }
+
+  renderVals() {
+    const step = this.chatStep();
+    const faqData = this.QUICK_FAQS;
+    return {
+      desktopNavDisplay: this.state.isMobile ? 'none' : 'flex',
+      mobileToggleDisplay: this.state.isMobile ? 'flex' : 'none',
+      heroGridCols: this.state.isMobile ? '1fr' : 'minmax(280px,1fr) minmax(280px,1fr)',
+      contactGridCols: this.state.isMobile ? '1fr' : 'minmax(280px,1fr) minmax(280px,1.1fr)',
+      mobileMenuDisplay: this.state.mobileOpen ? 'flex' : 'none',
+      mobileIconName: this.state.mobileOpen ? 'IconClose' : 'IconMoreHorizontal',
+      toggleMobile: () => this.setState(s => ({ mobileOpen: !s.mobileOpen })),
+      closeMobile: () => this.setState({ mobileOpen: false }),
+      datesRef: this.datesRef,
+      itineraryRef: this.itineraryRef,
+      inclusionsRef: this.inclusionsRef,
+      partnersRef: this.partnersRef,
+      faqRef: this.faqRef,
+      contactRef: this.contactRef,
+      datesStyle: this.revealStyle('dates'),
+      itineraryStyle: this.revealStyle('itinerary'),
+      inclusionsStyle: this.revealStyle('inclusions'),
+      partnersStyle: this.revealStyle('partners'),
+      faqStyle: this.revealStyle('faq'),
+      contactStyle: this.revealStyle('contact'),
+      departureDates: [
+        { day: '16', month: 'AUG', seatsLeft: 6 }, { day: '19', month: 'SEP', seatsLeft: 11 },
+        { day: '17', month: 'OCT', seatsLeft: 4 }, { day: '07', month: 'NOV', seatsLeft: 14 }
+      ].map((d, i) => ({ ...d, flipDelay: (i * 0.1) + 's' })),
+      timelineDirection: this.state.isMobile ? 'column' : 'row',
+      timelineGap: this.state.isMobile ? '24px' : '8px',
+      trackPosition: this.state.isMobile ? 'static' : 'absolute',
+      trackDisplay: this.state.isMobile ? 'none' : 'block',
+      trackFill: this.state.visible.itinerary ? '100%' : '0%',
+      routeSteps: [
+        { n: 1, place: 'Bangalore', mode: 'Outbound flight' },
+        { n: 2, place: 'Jurana', mode: 'By road' },
+        { n: 3, place: 'Taif', mode: 'Mountain ziyarat' },
+        { n: 4, place: 'Hudaibiya', mode: 'Suleh Hudaibiya visit' }
+      ].map((s, i) => ({
+        ...s,
+        stepOpacity: this.state.visible.itinerary ? 1 : 0,
+        stepTransform: this.state.visible.itinerary ? 'translateY(0)' : 'translateY(10px)',
+        stepDelay: (0.15 + i * 0.18) + 's',
+        color: ['var(--indigo-400)', 'var(--indigo-500)', 'var(--indigo-600)', 'var(--indigo-700)'][i]
+      })),
+      inclusions: [
+        { title: 'Flight options', desc: 'Direct and connecting routes available', iconEl: this.icon(this.ICONS.plane) },
+        { title: 'Umrah visa', desc: 'Full visa processing handled for you', iconEl: this.icon(this.ICONS.check) },
+        { title: 'Accommodation', desc: 'Hotels in Makkah and Madinah', iconEl: this.icon(this.ICONS.building) },
+        { title: 'South Indian meals', desc: 'Daily meals through the trip', iconEl: this.icon(this.ICONS.meal) },
+        { title: 'Premium A/C transport', desc: 'Airport transfers and inter-city travel', iconEl: this.icon(this.ICONS.van) },
+        { title: 'Laundry service', desc: 'Available at the hotel', iconEl: this.icon(this.ICONS.shirt) },
+        { title: 'Zamzam water', desc: '5 litres per pilgrim', iconEl: this.icon(this.ICONS.droplet) },
+        { title: 'Wheelchair assistance', desc: 'Available on request', iconEl: this.icon(this.ICONS.wheelchair) }
+      ],
+      partners: [
+        { label: 'IATA approved', slotId: 'logo-iata', logoSrc: 'https://commons.wikimedia.org/wiki/Special:FilePath/IATA_logo.svg' },
+        { label: 'Vision 2030 registered agent', slotId: 'logo-vision2030', logoSrc: 'https://commons.wikimedia.org/wiki/Special:FilePath/Saudi_Vision_2030_logo-2.png' },
+        { label: 'Ministry of Hajj & Umrah listed', slotId: 'logo-mohu', logoSrc: 'uploads/1d7644b54b3b1.jpg' },
+        { label: 'Saudia', slotId: 'logo-saudia', logoSrc: 'uploads/Logo_of_Saudia.svg' },
+        { label: 'IndiGo', slotId: 'logo-indigo', logoSrc: 'https://commons.wikimedia.org/wiki/Special:FilePath/IndiGo_Airlines_logo.svg' },
+        { label: 'Akasa Air', slotId: 'logo-akasa', logoSrc: 'https://commons.wikimedia.org/wiki/Special:FilePath/Akasa_Air_logo.svg' },
+        { label: 'SalamAir', slotId: 'logo-salamair', logoSrc: 'https://commons.wikimedia.org/wiki/Special:FilePath/SalamAir.png' }
+      ],
+      whatsappIcon: this.whatsappBadge(),
+      faqs: faqData.map((f, i) => ({
+        q: f.q, a: f.a,
+        open: this.state.faqOpen[i],
+        maxHeight: this.state.faqOpen[i] ? '200px' : '0px',
+        iconTransform: this.state.faqOpen[i] ? 'rotate(180deg)' : 'rotate(0deg)',
+        toggle: () => this.setState(s => {
+          const next = [...s.faqOpen];
+          next[i] = !next[i];
+          return { faqOpen: next };
+        })
+      })),
+      formSubmitted: this.state.formSubmitted,
+      formNotSubmitted: !this.state.formSubmitted,
+      contactName: this.state.contactName,
+      contactPhone: this.state.contactPhone,
+      contactDate: this.state.contactDate,
+      contactFormError: this.state.contactFormError,
+      dateSelectOptions: this.DATES,
+      onContactNameChange: (e) => this.setState({ contactName: e.target.value }),
+      onContactPhoneChange: (e) => this.setState({ contactPhone: e.target.value }),
+      onContactDateChange: (e) => this.setState({ contactDate: e.target.value }),
+      thanksName: this.state.contactName ? ', ' + this.state.contactName.split(' ')[0] : '',
+      submitForm: () => {
+        if (!this.state.contactName.trim() || !this.state.contactPhone.trim()) {
+          this.setState({ contactFormError: true });
+          return;
+        }
+        this.sendToInbox({
+          _subject: 'Umrah enquiry \u2014 ' + this.state.contactName,
+          Name: this.state.contactName,
+          Phone: '+91 ' + this.state.contactPhone,
+          'Preferred departure': this.state.contactDate
+        });
+        this.setState({ formSubmitted: true, contactFormError: false });
+      },
+      botIcon: this.icon(this.ICONS.bot, '#fff'),
+      openChat: () => {
+        this.setState({ chatOpen: true });
+        if (typeof document !== 'undefined') document.body.style.overflow = 'hidden';
+        if (!this.state.chatOpened) {
+          this.setState({ chatOpened: true, typing: true });
+          clearTimeout(this._typingTimer);
+          this._typingTimer = setTimeout(() => {
+            this.setState(s => ({
+              typing: false,
+              messages: [...s.messages, this.mkBot("Assalamu alaikum! I'm Sana from Al Hateem Tours. I can help you book Umrah or Hajj, or answer questions about our packages \u2014 are you looking to travel for Umrah or Hajj?")]
+            }));
+          }, 600);
+        }
+      },
+      closeChat: () => {
+        this.setState({ chatOpen: false });
+        if (typeof document !== 'undefined') document.body.style.overflow = '';
+      },
+      chatDisplay: this.state.chatOpen ? 'flex' : 'none',
+      launcherDisplay: this.state.chatOpen ? 'none' : 'flex',
+      chatMessages: this.decorateMessages(),
+      isTyping: this.state.typing,
+      packagesInfo: this.PACKAGES.map(p => ({
+        ...p,
+        iconEl: this.icon(this.ICONS[p.iconKey]),
+        isSelected: this.state.selectedPackage === p.name,
+        isUnselected: this.state.selectedPackage !== p.name,
+        borderColor: this.state.selectedPackage === p.name ? 'var(--success-600)' : 'var(--border-secondary)',
+        selectShadow: this.state.selectedPackage === p.name ? '0 0 0 1px var(--success-600)' : 'none',
+        select: () => this.setState({ selectedPackage: p.name })
+      })),
+      isStepTripType: step === 'tripType',
+      isStepPackage: step === 'package',
+      isStepDate: step === 'date',
+      isTextStep: step === 'name' || step === 'email' || step === 'phone',
+      showComposer: step !== 'done',
+      isPhoneStep: step === 'phone',
+      draftInputRadius: step === 'phone' ? '0 8px 8px 0' : '8px',
+      isStepTravelers: step === 'travelers',
+      isStepConfirm: step === 'confirm',
+      isStepDone: step === 'done',
+      showQuickFaqs: step !== 'done' && !this.state.messages.some(m => m.from === 'user'),
+      quickFaqOptions: this.QUICK_FAQS.map((f, i) => ({ chip: f.chip, ask: () => this.askFaq(i) })),
+      hasSelectedPackage: !!this.state.selectedPackage,
+      hasNoSelectedPackage: !this.state.selectedPackage,
+      selectedPackageLabel: this.state.selectedPackage ? this.state.selectedPackage + ' \u2014 ' + (this.PACKAGES.find(p => p.name === this.state.selectedPackage) || {}).price : '',
+      confirmPackage: () => {
+        const p = this.PACKAGES.find(p => p.name === this.state.selectedPackage);
+        if (!p) return;
+        this.setState({ selectedPackage: null });
+        this.respond(p.name + ' \u2014 ' + p.price, { ...this.state.chatForm, package: p.name });
+      },
+      pickUmrah: () => this.respond('Umrah', { ...this.state.chatForm, tripType: 'Umrah' }),
+      pickHajj: () => this.respond('Hajj', { ...this.state.chatForm, tripType: 'Hajj' }),
+      packageOptions: this.PACKAGES.map(p => ({
+        label: p.name + ' \u2014 ' + p.price,
+        name: p.name,
+        price: p.price,
+        icon: this.icon(this.ICONS[p.iconKey]),
+        pick: () => this.respond(p.name + ' \u2014 ' + p.price, { ...this.state.chatForm, package: p.name })
+      })),
+      dateOptions: this.DATES.map(d => ({
+        label: d,
+        pick: () => this.respond(d, { ...this.state.chatForm, date: d })
+      })),
+      draft: this.state.draft,
+      draftError: this.state.draftError,
+      hasDraftError: !!this.state.draftError,
+      draftPlaceholder: step === 'name' ? 'Full name' : step === 'email' ? 'you@email.com' : step === 'phone' ? '98765 43210' : 'Type a message\u2026',
+      onDraftChange: (e) => this.setState({ draft: e.target.value, draftError: null }),
+      onDraftKeyDown: (e) => { if (e.key === 'Enter') this.commitDraft(); },
+      commitDraft: () => this.commitDraft(),
+      travelersDraft: this.state.familyDraft,
+      incTravelers: () => this.setState(s => ({ familyDraft: Math.min(20, s.familyDraft + 1) })),
+      decTravelers: () => this.setState(s => ({ familyDraft: Math.max(1, s.familyDraft - 1) })),
+      commitTravelers: () => this.respond(this.state.familyDraft + ' traveller' + (this.state.familyDraft > 1 ? 's' : ''), { ...this.state.chatForm, travelers: this.state.familyDraft }),
+      confirmBooking: () => this.confirmBooking(),
+      themeAttr: this.state.darkMode ? 'dark' : 'light',
+      headerBg: this.state.darkMode ? 'color-mix(in srgb, var(--surface-primary) 85%, transparent)' : 'rgba(255,255,255,0.9)',
+      themeIcon: this.icon(this.state.darkMode ? this.ICONS.sun : this.ICONS.moon),
+      toggleTheme: () => this.setState(s => ({ darkMode: !s.darkMode })),
+      editPackage: () => this.editField('package'),
+      editDate: () => this.editField('date'),
+      editTravelers: () => this.editField('travelers'),
+      editName: () => this.editField('name'),
+      editEmail: () => this.editField('email'),
+      editPhone: () => this.editField('phone')
+    };
+  }
+}
+
+</script>
+</body>
+</html>

@@ -143,6 +143,8 @@ Tokens live in `tokens.css` (imported by `ds.css`) in three tiers: primitives, s
 Contrast: text-primary and text-secondary on surfaces at least 5.5:1; text on brand 10.9:1; secondary text on the tinted brand surface 11:1; input borders 3.3:1 (light).
 
 ### Components
+**Button sizes.** A SaaS scale that matches the fields: small 32px, medium 36px (default), large 40px, and 44px on touch screens. Icon buttons are square at the same sizes. Chips and link buttons are 32px, pager buttons 36px, underline tabs 40px. Heights come from `--comp-button-height-sm / -md / -lg / -touch`, with a fixed minimum height, zero vertical padding and a centred label, so every variant of one size is exactly the same height.
+
 | Component | Variants | States |
 |---|---|---|
 | **Section card** | Active · Summary (read-only) · Locked | Default, editing, error, loading (skeleton) |
@@ -246,8 +248,9 @@ Reviewed a recorded walkthrough of the live assistant and aligned the prototype 
 - **Kept as our decision:** help stays inside the flow ("Ask something else") rather than a separate Consulting tab, and submission keeps the declaration plus a 5-second cancel window.
 
 ## 10. Brand and component library
-- **Brand:** the client's purple `#541892`, plus Radix slate neutrals. Lato for Latin text and Noto Kufi Arabic for Arabic. 8px controls, 16px cards, 1px borders, tinted pill badges. The previous blue is kept as a switchable fallback.
+- **Brand:** the client's purple `#541892`, plus Radix slate neutrals. Lato for Latin text and Dubai for Arabic. 8px controls, 16px cards, 1px borders, tinted pill badges. The previous blue is kept as a switchable fallback.
 - **Where:** tokens in `tokens.css`, components in `ds.css`. Every page (assistant, landing page, case study) loads the same two files; the case study pins the blue fallback with `data-brand="blue"`.
+- **Icons:** the step rail uses Phosphor Icons in the duotone weight (MIT licence, https://phosphoricons.com), drawn in two tones of the brand colour. Steps not yet reachable are shown at 60% opacity.
 - **Component library:** `components.html` renders every token and component live from `ds.css`, with copy-ready React snippets. A React version of the library was handed to engineering in Git.
 
 ## 11. In-panel payment (agentic)

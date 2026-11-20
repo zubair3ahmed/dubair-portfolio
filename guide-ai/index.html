@@ -14,8 +14,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Guide.ai case study — AI-guided incorporation</title>
 <meta name="description" content="Case study: designing a trustworthy AI assistant that turns a long company-registration form into a short conversation.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;600&family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="ds.css?v=43">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="ds.css?v=52">
 <style>
 /* Layout only. Colours, radii, spacing, type and components all come from ds.css, the same file the product uses. */
 body{height:auto;overflow-x:hidden}
@@ -396,20 +396,20 @@ footer.theme-dark{background:var(--ref-color-slate-12);border-top:1px solid var(
   </div>
   <div class="stagewrap">
     <div class="zwrap" id="heroZ">
-      <div class="zoomable slidebox" id="slidebox" data-src="assets/gate.jpg?v=4" role="button" tabindex="0" aria-label="Enlarge screenshot">
-        <img class="on" src="assets/gate.jpg?v=4" alt="Guide.ai asking for the 6-digit email code before the application opens">
-        <img src="assets/moa.jpg?v=4" alt="Guide.ai reading an uploaded Memorandum of Association to fill in the company details">
-        <img src="assets/arabic.jpg?v=4" alt="AI-suggested Arabic company name in a right-to-left field, marked please check">
-        <img src="assets/activities.jpg?v=4" alt="AI-recommended activity with a green match percentage and a view restrictions link">
-        <img src="assets/compliance.jpg?v=4" alt="Compliance review panel listing restrictions with an acknowledge button">
-        <img src="assets/quick.jpg?v=4" alt="Suggested for you card with a Use this button">
-        <img src="assets/passport.jpg?v=4" alt="Passport read by the AI with the blurry number flagged and role choices">
-        <img src="assets/roles.jpg?v=4" alt="Picking several roles for a company member, such as shareholder and director">
-        <img src="assets/projection.jpg?v=4" alt="Final financial forecast read from the uploaded document, shown as a table to confirm before it is attached">
-        <img src="assets/ubo.jpg?v=4" alt="UBO step: the AI lists the beneficial owner from the share allocation and asks to confirm">
-        <img src="assets/checkout.jpg?v=4" alt="Secure checkout inside the assistant with an itemised total and a Pay button">
-        <img src="assets/consult.jpg?v=4" alt="Consulting tab answering what a UBO is and handing an unknown legal question to a person">
-        <img src="assets/outcome.jpg?v=4" alt="Application submitted card with reference number and what happens next">
+      <div class="zoomable slidebox" id="slidebox" data-src="assets/gate.jpg?v=10" role="button" tabindex="0" aria-label="Enlarge screenshot">
+        <img class="on" src="assets/gate.jpg?v=10" alt="Guide.ai asking for the 6-digit email code before the application opens">
+        <img src="assets/moa.jpg?v=10" alt="Guide.ai reading an uploaded Memorandum of Association to fill in the company details">
+        <img src="assets/arabic.jpg?v=10" alt="AI-suggested Arabic company name in a right-to-left field, marked please check">
+        <img src="assets/activities.jpg?v=10" alt="AI-recommended activity with a green match percentage and a view restrictions link">
+        <img src="assets/compliance.jpg?v=10" alt="Compliance review panel listing restrictions with an acknowledge button">
+        <img src="assets/quick.jpg?v=10" alt="Suggested for you card with a Use this button">
+        <img src="assets/passport.jpg?v=10" alt="Passport read by the AI with the blurry number flagged and role choices">
+        <img src="assets/roles.jpg?v=10" alt="Picking several roles for a company member, such as shareholder and director">
+        <img src="assets/projection.jpg?v=10" alt="Final financial forecast read from the uploaded document, shown as a table to confirm before it is attached">
+        <img src="assets/ubo.jpg?v=10" alt="UBO step: the AI lists the beneficial owner from the share allocation and asks to confirm">
+        <img src="assets/checkout.jpg?v=10" alt="Secure checkout inside the assistant with an itemised total and a Pay button">
+        <img src="assets/consult.jpg?v=10" alt="Consulting tab answering what a UBO is and handing an unknown legal question to a person">
+        <img src="assets/outcome.jpg?v=10" alt="Application submitted card with reference number and what happens next">
       </div>
       
     </div>
@@ -491,16 +491,16 @@ footer.theme-dark{background:var(--ref-color-slate-12);border-top:1px solid var(
 <section id="audit" class="bgB"><div class="wrap rv">
   <div class="eyebrow">Audit of the first build</div>
   <h2>The dev team had already shipped a version. I audited it, then redesigned the whole experience.</h2>
-  <p class="sub">The first build was a chat widget docked beside the existing portal. It worked end to end, but it carried the form's problems into a narrower space. These are five of the issues I found, each next to what replaced it.</p>
+  <p class="sub">The dev team had already built an AI chat experience to simplify the form, docked beside the existing portal. It worked end to end, but it carried the form's problems into a narrower space, and the experience was broken in both UI and UX. I found many issues; these are five of them, each next to what replaced it.</p>
   <div class="arows">
     <article class="arow">
       <h3><span class="an">1</span>A form dropped into a chat bubble</h3>
       <div class="apair">
         <figure class="aside old"><figcaption><span class="atag bad">First build</span></figcaption>
-          <div class="zwrap"><div class="zoomable apic" data-src="assets/old-form.jpg?v=4" role="button" tabindex="0" aria-label="Enlarge: first build, a form dropped into a chat bubble"><img src="assets/old-form.jpg?v=4" alt="First build: a form dropped into a chat bubble" loading="lazy"></div></div>
+          <div class="zwrap"><div class="zoomable apic" data-src="assets/old-form.jpg?v=10" role="button" tabindex="0" aria-label="Enlarge: first build, a form dropped into a chat bubble"><img src="assets/old-form.jpg?v=10" alt="First build: a form dropped into a chat bubble" loading="lazy"></div></div>
           <p><b>Why it failed.</b> A whole section arrived as a form inside one message: upload, name, description, then Cancel and Confirm in the card and Continue under it. Two purple primary buttons on one screen, and the "chat" was a form with a greeting on top.</p></figure>
         <figure class="aside new"><figcaption><span class="atag ok">Redesign</span></figcaption>
-          <div class="zwrap"><div class="zoomable apic" data-src="assets/new-form.jpg?v=4" role="button" tabindex="0" aria-label="Enlarge: redesign, a form dropped into a chat bubble"><img src="assets/new-form.jpg?v=4" alt="Redesign: a form dropped into a chat bubble" loading="lazy"></div></div>
+          <div class="zwrap"><div class="zoomable apic" data-src="assets/new-form.jpg?v=10" role="button" tabindex="0" aria-label="Enlarge: redesign, a form dropped into a chat bubble"><img src="assets/new-form.jpg?v=10" alt="Redesign: a form dropped into a chat bubble" loading="lazy"></div></div>
           <p><b>What I changed.</b> One question and one control per turn, with a single Continue. The name is checked as it is typed, so errors show up where they happen.</p></figure>
       </div>
     </article>
@@ -508,10 +508,10 @@ footer.theme-dark{background:var(--ref-color-slate-12);border-top:1px solid var(
       <h3><span class="an">2</span>The transcript kept growing</h3>
       <div class="apair">
         <figure class="aside old"><figcaption><span class="atag bad">First build</span></figcaption>
-          <div class="zwrap"><div class="zoomable apic" data-src="assets/old-stack.jpg?v=4" role="button" tabindex="0" aria-label="Enlarge: first build, the transcript kept growing"><img src="assets/old-stack.jpg?v=4" alt="First build: the transcript kept growing" loading="lazy"></div></div>
+          <div class="zwrap"><div class="zoomable apic" data-src="assets/old-stack.jpg?v=10" role="button" tabindex="0" aria-label="Enlarge: first build, the transcript kept growing"><img src="assets/old-stack.jpg?v=10" alt="First build: the transcript kept growing" loading="lazy"></div></div>
           <p><b>Why it failed.</b> Every finished section stayed in the chat as a card with refresh, edit and collapse icons, each under a repeated prompt. By step 7 the current question was off-screen, and the step labels in the rail were about 8px.</p></figure>
         <figure class="aside new"><figcaption><span class="atag ok">Redesign</span></figcaption>
-          <div class="zwrap"><div class="zoomable apic" data-src="assets/new-stack.jpg?v=4" role="button" tabindex="0" aria-label="Enlarge: redesign, the transcript kept growing"><img src="assets/new-stack.jpg?v=4" alt="Redesign: the transcript kept growing" loading="lazy"></div></div>
+          <div class="zwrap"><div class="zoomable apic" data-src="assets/new-stack.jpg?v=10" role="button" tabindex="0" aria-label="Enlarge: redesign, the transcript kept growing"><img src="assets/new-stack.jpg?v=10" alt="Redesign: the transcript kept growing" loading="lazy"></div></div>
           <p><b>What I changed.</b> Finished sections collapse into one summary. The rail is labelled and grouped into Business, People, Operations, Compliance and Submit, and the current question stays in view.</p></figure>
       </div>
     </article>
@@ -519,10 +519,10 @@ footer.theme-dark{background:var(--ref-color-slate-12);border-top:1px solid var(
       <h3><span class="an">3</span>Recommendations with no reasons</h3>
       <div class="apair">
         <figure class="aside old"><figcaption><span class="atag bad">First build</span></figcaption>
-          <div class="zwrap"><div class="zoomable apic" data-src="assets/old-recs.jpg?v=4" role="button" tabindex="0" aria-label="Enlarge: first build, recommendations with no reasons"><img src="assets/old-recs.jpg?v=4" alt="First build: recommendations with no reasons" loading="lazy"></div></div>
+          <div class="zwrap"><div class="zoomable apic" data-src="assets/old-recs.jpg?v=10" role="button" tabindex="0" aria-label="Enlarge: first build, recommendations with no reasons"><img src="assets/old-recs.jpg?v=10" alt="First build: recommendations with no reasons" loading="lazy"></div></div>
           <p><b>Why it failed.</b> Four activities at 59 to 61% match were shown as equals, each with its own Add button and restrictions hidden behind a link. With near-identical scores and no reason given, it read like search results, not advice.</p></figure>
         <figure class="aside new"><figcaption><span class="atag ok">Redesign</span></figcaption>
-          <div class="zwrap"><div class="zoomable apic" data-src="assets/new-recs.jpg?v=4" role="button" tabindex="0" aria-label="Enlarge: redesign, recommendations with no reasons"><img src="assets/new-recs.jpg?v=4" alt="Redesign: recommendations with no reasons" loading="lazy"></div></div>
+          <div class="zwrap"><div class="zoomable apic" data-src="assets/new-recs.jpg?v=10" role="button" tabindex="0" aria-label="Enlarge: redesign, recommendations with no reasons"><img src="assets/new-recs.jpg?v=10" alt="Redesign: recommendations with no reasons" loading="lazy"></div></div>
           <p><b>What I changed.</b> One suggestion at a time, based on the business description, with its code and restrictions open. Add it, add the top three, or mark it not relevant, and search stays available.</p></figure>
       </div>
     </article>
@@ -530,10 +530,10 @@ footer.theme-dark{background:var(--ref-color-slate-12);border-top:1px solid var(
       <h3><span class="an">4</span>A wall of legal text in a narrow panel</h3>
       <div class="apair">
         <figure class="aside old"><figcaption><span class="atag bad">First build</span></figcaption>
-          <div class="zwrap"><div class="zoomable apic" data-src="assets/old-legal.jpg?v=4" role="button" tabindex="0" aria-label="Enlarge: first build, a wall of legal text in a narrow panel"><img src="assets/old-legal.jpg?v=4" alt="First build: a wall of legal text in a narrow panel" loading="lazy"></div></div>
+          <div class="zwrap"><div class="zoomable apic" data-src="assets/old-legal.jpg?v=10" role="button" tabindex="0" aria-label="Enlarge: first build, a wall of legal text in a narrow panel"><img src="assets/old-legal.jpg?v=10" alt="First build: a wall of legal text in a narrow panel" loading="lazy"></div></div>
           <p><b>Why it failed.</b> Restrictions appeared as dense legal text in a 390px panel, with registry acronyms and article numbers, and the declaration at the bottom of the scroll. It was easy to tick without reading.</p></figure>
         <figure class="aside new"><figcaption><span class="atag ok">Redesign</span></figcaption>
-          <div class="zwrap"><div class="zoomable apic" data-src="assets/new-legal.jpg?v=4" role="button" tabindex="0" aria-label="Enlarge: redesign, a wall of legal text in a narrow panel"><img src="assets/new-legal.jpg?v=4" alt="Redesign: a wall of legal text in a narrow panel" loading="lazy"></div></div>
+          <div class="zwrap"><div class="zoomable apic" data-src="assets/new-legal.jpg?v=10" role="button" tabindex="0" aria-label="Enlarge: redesign, a wall of legal text in a narrow panel"><img src="assets/new-legal.jpg?v=10" alt="Redesign: a wall of legal text in a narrow panel" loading="lazy"></div></div>
           <p><b>What I changed.</b> A one-line summary first, the restrictions grouped per activity, and the declaration written out in plain words before Continue.</p></figure>
       </div>
     </article>
@@ -541,10 +541,10 @@ footer.theme-dark{background:var(--ref-color-slate-12);border-top:1px solid var(
       <h3><span class="an">5</span>Problems surfaced at the very end</h3>
       <div class="apair">
         <figure class="aside old"><figcaption><span class="atag bad">First build</span></figcaption>
-          <div class="zwrap"><div class="zoomable apic" data-src="assets/old-late.jpg?v=4" role="button" tabindex="0" aria-label="Enlarge: first build, problems surfaced at the very end"><img src="assets/old-late.jpg?v=4" alt="First build: problems surfaced at the very end" loading="lazy"></div></div>
+          <div class="zwrap"><div class="zoomable apic" data-src="assets/old-late.jpg?v=10" role="button" tabindex="0" aria-label="Enlarge: first build, problems surfaced at the very end"><img src="assets/old-late.jpg?v=10" alt="First build: problems surfaced at the very end" loading="lazy"></div></div>
           <p><b>Why it failed.</b> Skipped sections such as Nominees and the Constitution were only flagged on the final review, and the business-centre fee was paid later, outside the assistant. Elsewhere, allocation showed a wall of warnings before anything had been entered.</p></figure>
         <figure class="aside new"><figcaption><span class="atag ok">Redesign</span></figcaption>
-          <div class="zwrap"><div class="zoomable apic" data-src="assets/new-late.jpg?v=4" role="button" tabindex="0" aria-label="Enlarge: redesign, problems surfaced at the very end"><img src="assets/new-late.jpg?v=4" alt="Redesign: problems surfaced at the very end" loading="lazy"></div></div>
+          <div class="zwrap"><div class="zoomable apic" data-src="assets/new-late.jpg?v=10" role="button" tabindex="0" aria-label="Enlarge: redesign, problems surfaced at the very end"><img src="assets/new-late.jpg?v=10" alt="Redesign: problems surfaced at the very end" loading="lazy"></div></div>
           <p><b>What I changed.</b> Checks run as each answer is given, nothing is skipped silently, and payment happens in the panel with an itemised total and a 5-second cancel window.</p></figure>
       </div>
     </article>
@@ -552,7 +552,7 @@ footer.theme-dark{background:var(--ref-color-slate-12);border-top:1px solid var(
   <div class="afound">
     <h3>Also found in the audit</h3>
     <ul>
-      <li>The widget sat at about 390px wide over the full portal form, so two versions of the same form competed for attention.</li>
+      <li>The AI chat sat at about 390px wide beside the full portal form, so two versions of the same form competed for attention.</li>
       <li>"Start over" was the primary button in a popover that warned all progress would be cleared.</li>
       <li>Enabled Confirm buttons used a pale purple that read as disabled.</li>
       <li>The AI behaviour had no visible rules: nothing said what it could do alone, when it would ask, or when a person takes over.</li>
@@ -626,13 +626,13 @@ footer.theme-dark{background:var(--ref-color-slate-12);border-top:1px solid var(
       <div class="guard"><span class="gi">☺</span><b>Human handoff</b><small>One tap, with your progress attached</small></div>
     </div>
     <div class="shots3">
-      <figure><div class="zwrap"><div class="zoomable shot" data-src="assets/compliance.jpg?v=4" data-rx="300" data-ry="511" data-rw="1700" data-rh="638" style="--rx:300;--ry:511;--rw:1700;--rh:638;background-image:url(assets/compliance.jpg?v=4)" role="button" tabindex="0" aria-label="Enlarge: compliance gate"></div></div><figcaption><b>Compliance gate.</b> Restrictions first, then acknowledge.</figcaption></figure>
-      <figure><div class="zwrap"><div class="zoomable shot" data-src="assets/submit.jpg?v=4" data-rx="560" data-ry="660" data-rw="1440" data-rh="540" style="--rx:560;--ry:660;--rw:1440;--rh:540;background-image:url(assets/submit.jpg?v=4)" role="button" tabindex="0" aria-label="Enlarge: cancel window"></div></div><figcaption><b>Cancel window.</b> Nothing is sent for 5 seconds.</figcaption></figure>
-      <figure><div class="zwrap"><div class="zoomable shot" data-src="assets/outcome.jpg?v=4" data-rx="560" data-ry="629" data-rw="1440" data-rh="540" style="--rx:560;--ry:629;--rw:1440;--rh:540;background-image:url(assets/outcome.jpg?v=4)" role="button" tabindex="0" aria-label="Enlarge: outcome card"></div></div><figcaption><b>Outcome card.</b> A result, not a transcript.</figcaption></figure>
+      <figure><div class="zwrap"><div class="zoomable shot" data-src="assets/compliance.jpg?v=10" data-rx="300" data-ry="511" data-rw="1700" data-rh="638" style="--rx:300;--ry:511;--rw:1700;--rh:638;background-image:url(assets/compliance.jpg?v=10)" role="button" tabindex="0" aria-label="Enlarge: compliance gate"></div></div><figcaption><b>Compliance gate.</b> Restrictions first, then acknowledge.</figcaption></figure>
+      <figure><div class="zwrap"><div class="zoomable shot" data-src="assets/submit.jpg?v=10" data-rx="560" data-ry="660" data-rw="1440" data-rh="540" style="--rx:560;--ry:660;--rw:1440;--rh:540;background-image:url(assets/submit.jpg?v=10)" role="button" tabindex="0" aria-label="Enlarge: cancel window"></div></div><figcaption><b>Cancel window.</b> Nothing is sent for 5 seconds.</figcaption></figure>
+      <figure><div class="zwrap"><div class="zoomable shot" data-src="assets/outcome.jpg?v=10" data-rx="560" data-ry="629" data-rw="1440" data-rh="540" style="--rx:560;--ry:629;--rw:1440;--rh:540;background-image:url(assets/outcome.jpg?v=10)" role="button" tabindex="0" aria-label="Enlarge: outcome card"></div></div><figcaption><b>Outcome card.</b> A result, not a transcript.</figcaption></figure>
     </div>
   </div>
   <div class="fail">
-    <figure class="zwrap"><div class="zoomable shot" data-src="assets/expired.jpg?v=4" data-rx="620" data-ry="720" data-rw="1300" data-rh="660" style="--rx:620;--ry:720;--rw:1300;--rh:660;aspect-ratio:1300/660;background-image:url(assets/expired.jpg?v=4)" role="button" tabindex="0" aria-label="Enlarge: an expired passport, with the reason and three ways forward"></div></figure>
+    <figure class="zwrap"><div class="zoomable shot" data-src="assets/expired.jpg?v=10" data-rx="620" data-ry="720" data-rw="1300" data-rh="660" style="--rx:620;--ry:720;--rw:1300;--rh:660;aspect-ratio:1300/660;background-image:url(assets/expired.jpg?v=10)" role="button" tabindex="0" aria-label="Enlarge: an expired passport, with the reason and three ways forward"></div></figure>
     <div>
       <div class="eyebrow">Failure and recovery</div>
       <h3>When it cannot read a document, it says why and what is safe.</h3>
@@ -669,63 +669,63 @@ footer.theme-dark{background:var(--ref-color-slate-12);border-top:1px solid var(
     <header class="chap-h"><span class="cn" aria-hidden="true">01</span>
       <div class="ct"><span class="ctag">Principle 1 · Ask less, understand more</span><h3>Ask one thing at a time.</h3></div>
       <div class="cmetric ba"><div><span>Instead of</span><b>A dense card of fields</b></div><div><span>Now</span><b>One question, one control</b></div></div></header>
-    <figure class="cshot"><div class="zwrap"><div class="zoomable shot" data-src="assets/name.jpg?v=4" data-rx="620" data-ry="540" data-rw="1300" data-rh="830" style="--rx:620;--ry:540;--rw:1300;--rh:830;aspect-ratio:1300/830;background-image:url(assets/name.jpg?v=4)" role="button" tabindex="0" aria-label="Enlarge: Live name availability check while the applicant types"></div><span class="pin r" style="left:39.5%;top:47.3%" aria-hidden="true"><i></i><b>Live availability check</b></span></div><figcaption>Live name availability check while the applicant types</figcaption></figure>
+    <figure class="cshot"><div class="zwrap"><div class="zoomable shot" data-src="assets/name.jpg?v=10" data-rx="620" data-ry="540" data-rw="1300" data-rh="830" style="--rx:620;--ry:540;--rw:1300;--rh:830;aspect-ratio:1300/830;background-image:url(assets/name.jpg?v=10)" role="button" tabindex="0" aria-label="Enlarge: Live name availability check while the applicant types"></div><span class="pin r" style="left:39.5%;top:46.3%" aria-hidden="true"><i></i><b>Live availability check</b></span></div><figcaption>Live name availability check while the applicant types</figcaption></figure>
     <div class="cbody"><div><h4>The problem</h4><p>Dense forms dropped into a chat bubble felt overwhelming in the reference flow I reviewed.</p></div><div class="why"><h4>Why it works</h4><p>One question and one control per turn lowers the load. Each answer is a clear step, so the flow is calm, scannable and easy to resume.</p></div><div class="cost"><h4>What it cost</h4><p>More turns. Decision 2 wins them back.</p></div></div>
   </article>
   <article class="chap" id="d2">
     <header class="chap-h"><span class="cn" aria-hidden="true">02</span>
       <div class="ct"><span class="ctag">Principle 1 · Ask less, understand more</span><h3>Let the AI propose whole sections.</h3></div>
       <div class="cmetric ba"><div><span>Instead of</span><b>Every field typed by hand</b></div><div><span>Now</span><b>A pre-filled card, one click (59 → 30)</b></div></div></header>
-    <figure class="cshot"><div class="zwrap"><div class="zoomable shot" data-src="assets/quick.jpg?v=4" data-rx="620" data-ry="570" data-rw="1300" data-rh="800" style="--rx:620;--ry:570;--rw:1300;--rh:800;aspect-ratio:1300/800;background-image:url(assets/quick.jpg?v=4)" role="button" tabindex="0" aria-label="Enlarge: A suggested share setup, accepted with one click"></div><span class="pin l up" style="left:87.3%;top:86.2%" aria-hidden="true"><i></i><b>One click accepts it</b></span></div><figcaption>A suggested share setup, accepted with one click</figcaption></figure>
+    <figure class="cshot"><div class="zwrap"><div class="zoomable shot" data-src="assets/quick.jpg?v=10" data-rx="620" data-ry="570" data-rw="1300" data-rh="800" style="--rx:620;--ry:570;--rw:1300;--rh:800;aspect-ratio:1300/800;background-image:url(assets/quick.jpg?v=10)" role="button" tabindex="0" aria-label="Enlarge: A suggested share setup, accepted with one click"></div><span class="pin l up" style="left:94.8%;top:87.9%" aria-hidden="true"><i></i><b>One click accepts it</b></span></div><figcaption>A suggested share setup, accepted with one click</figcaption></figure>
     <div class="cbody"><div><h4>The problem</h4><p>Share capital, allocation, financials and the office each meant a screen of fields.</p></div><div class="why"><h4>Why it works</h4><p>Each opens with a pre-filled card. One click accepts it, and every value is revalidated, so speed never skips a check.</p></div><div class="cost"><h4>What it cost</h4><p>Risk of blind acceptance. “Suggested” tags and the final review offset it.</p></div></div>
   </article>
   <article class="chap" id="d3">
     <header class="chap-h"><span class="cn" aria-hidden="true">03</span>
       <div class="ct"><span class="ctag">Principle 2 · Friction only where the risk lives</span><h3>Put the friction where the risk lives.</h3></div>
       <div class="cmetric ba"><div><span>Instead of</span><b>The same effort on every step</b></div><div><span>Now</span><b>Heavy only where the risk is</b></div></div></header>
-    <figure class="cshot"><div class="zwrap"><div class="zoomable shot" data-src="assets/compliance.jpg?v=4" data-rx="620" data-ry="525" data-rw="1300" data-rh="800" style="--rx:620;--ry:525;--rw:1300;--rh:800;aspect-ratio:1300/800;background-image:url(assets/compliance.jpg?v=4)" role="button" tabindex="0" aria-label="Enlarge: Compliance review listing the restrictions before the applicant acknowledges"></div><span class="pin r" style="left:16.5%;top:66.2%" aria-hidden="true"><i></i><b>Declaration, after reading</b></span></div><figcaption>Compliance review listing the restrictions before the applicant acknowledges</figcaption></figure>
+    <figure class="cshot"><div class="zwrap"><div class="zoomable shot" data-src="assets/compliance.jpg?v=10" data-rx="620" data-ry="525" data-rw="1300" data-rh="800" style="--rx:620;--ry:525;--rw:1300;--rh:800;aspect-ratio:1300/800;background-image:url(assets/compliance.jpg?v=10)" role="button" tabindex="0" aria-label="Enlarge: Compliance review listing the restrictions before the applicant acknowledges"></div><span class="pin r" style="left:16.5%;top:69.7%" aria-hidden="true"><i></i><b>Declaration, after reading</b></span></div><figcaption>Compliance review listing the restrictions before the applicant acknowledges</figcaption></figure>
     <div class="cbody"><div><h4>The problem</h4><p>A legal filing has a few moments a regulator cares about, and most of the form is not one of them.</p></div><div class="why"><h4>Why it works</h4><p>Restricted activities need a declaration, ticked after reading the restrictions. Submitting adds a declaration and a 5-second cancel window. Everything else stays light, so the heavy steps read as heavy.</p></div><div class="cost"><h4>What it cost</h4><p>A few extra seconds on the riskiest steps.</p></div></div>
   </article>
   <article class="chap" id="d4">
     <header class="chap-h"><span class="cn" aria-hidden="true">04</span>
       <div class="ct"><span class="ctag">Principle 2 · Friction only where the risk lives</span><h3>Verify before the form opens.</h3></div>
       <div class="cmetric ba"><div><span>Instead of</span><b>Anyone could start, no way back</b></div><div><span>Now</span><b>Verified first, resume by email</b></div></div></header>
-    <figure class="cshot"><div class="zwrap"><div class="zoomable shot" data-src="assets/gate.jpg?v=4" data-rx="620" data-ry="790" data-rw="1300" data-rh="700" style="--rx:620;--ry:790;--rw:1300;--rh:700;aspect-ratio:1300/700;background-image:url(assets/gate.jpg?v=4)" role="button" tabindex="0" aria-label="Enlarge: The 6-digit email code step"></div><span class="pin l" style="left:90.8%;top:43.3%" aria-hidden="true"><i></i><b>Code fills in on its own</b></span></div><figcaption>The 6-digit email code step</figcaption></figure>
+    <figure class="cshot"><div class="zwrap"><div class="zoomable shot" data-src="assets/gate.jpg?v=10" data-rx="620" data-ry="790" data-rw="1300" data-rh="700" style="--rx:620;--ry:790;--rw:1300;--rh:700;aspect-ratio:1300/700;background-image:url(assets/gate.jpg?v=10)" role="button" tabindex="0" aria-label="Enlarge: The 6-digit email code step"></div><span class="pin l" style="left:90.8%;top:44.9%" aria-hidden="true"><i></i><b>Code fills in on its own</b></span></div><figcaption>The 6-digit email code step</figcaption></figure>
     <div class="cbody"><div><h4>The problem</h4><p>Anyone could start an application, so there was no way back in and no reason to save progress.</p></div><div class="why"><h4>Why it works</h4><p>A short, conversational gate confirms identity and powers autosave and resume by email. The code continues on its own when complete.</p></div><div class="cost"><h4>What it cost</h4><p>Some people leave before they see value. Auto-continue reduces this.</p></div></div>
   </article>
   <article class="chap" id="d5">
     <header class="chap-h"><span class="cn" aria-hidden="true">05</span>
       <div class="ct"><span class="ctag">Principle 3 · Say what you are unsure of</span><h3>Flag only what is uncertain.</h3></div>
       <div class="cmetric ba"><div><span>Instead of</span><b>Checking every field the AI read</b></div><div><span>Now</span><b>Checking only the uncertain one</b></div></div></header>
-    <figure class="cshot"><div class="zwrap"><div class="zoomable shot" data-src="assets/passport.jpg?v=4" data-rx="620" data-ry="400" data-rw="1300" data-rh="860" style="--rx:620;--ry:400;--rw:1300;--rh:860;aspect-ratio:1300/860;background-image:url(assets/passport.jpg?v=4)" role="button" tabindex="0" aria-label="Enlarge: Passport read by the AI with one blurry field flagged"></div><span class="pin r" style="left:51.5%;top:14.0%" aria-hidden="true"><i></i><b>Recommended, one tap</b></span></div><figcaption>Passport read by the AI with one blurry field flagged</figcaption></figure>
+    <figure class="cshot"><div class="zwrap"><div class="zoomable shot" data-src="assets/passport.jpg?v=10" data-rx="620" data-ry="400" data-rw="1300" data-rh="860" style="--rx:620;--ry:400;--rw:1300;--rh:860;aspect-ratio:1300/860;background-image:url(assets/passport.jpg?v=10)" role="button" tabindex="0" aria-label="Enlarge: Passport read by the AI with one blurry field flagged"></div><span class="pin r" style="left:59.4%;top:10.2%" aria-hidden="true"><i></i><b>Recommended, one tap</b></span></div><figcaption>Passport read by the AI with one blurry field flagged</figcaption></figure>
     <div class="cbody"><div><h4>The problem</h4><p>If the AI asks about everything it read, checking is as slow as typing.</p></div><div class="why"><h4>Why it works</h4><p>The AI reads the passport, shows its reading steps, and questions only the blurry number. Confirming that field and choosing a role is one tap, so trust goes where it is needed.</p></div><div class="cost"><h4>What it cost</h4><p>Occasional over-flagging until thresholds are tuned on real data.</p></div></div>
   </article>
   <article class="chap" id="d6">
     <header class="chap-h"><span class="cn" aria-hidden="true">06</span>
       <div class="ct"><span class="ctag">Principle 3 · Say what you are unsure of</span><h3>Bilingual by default.</h3></div>
       <div class="cmetric ba"><div><span>Instead of</span><b>Typing or translating the name</b></div><div><span>Now</span><b>Suggested, then checked</b></div></div></header>
-    <figure class="cshot"><div class="zwrap"><div class="zoomable shot" data-src="assets/arabic.jpg?v=4" data-rx="620" data-ry="640" data-rw="1300" data-rh="730" style="--rx:620;--ry:640;--rw:1300;--rh:730;aspect-ratio:1300/730;background-image:url(assets/arabic.jpg?v=4)" role="button" tabindex="0" aria-label="Enlarge: AI-suggested Arabic company name, marked please check"></div><span class="pin r" style="left:22.3%;top:30.5%" aria-hidden="true"><i></i><b>Labelled for review</b></span></div><figcaption>AI-suggested Arabic company name, marked please check</figcaption></figure>
+    <figure class="cshot"><div class="zwrap"><div class="zoomable shot" data-src="assets/arabic.jpg?v=10" data-rx="620" data-ry="640" data-rw="1300" data-rh="730" style="--rx:620;--ry:640;--rw:1300;--rh:730;aspect-ratio:1300/730;background-image:url(assets/arabic.jpg?v=10)" role="button" tabindex="0" aria-label="Enlarge: AI-suggested Arabic company name, marked please check"></div><span class="pin r" style="left:36.1%;top:30.5%" aria-hidden="true"><i></i><b>Labelled for review</b></span></div><figcaption>AI-suggested Arabic company name, marked please check</figcaption></figure>
     <div class="cbody"><div><h4>The problem</h4><p>The registry needs every company name in Arabic as well as English.</p></div><div class="why"><h4>Why it works</h4><p>The AI suggests the Arabic name from the English one, detects the entity type, and asks the applicant to check it. No hunting for a translator, one tap to confirm.</p></div><div class="cost"><h4>What it cost</h4><p>Transliteration can be wrong, so it is always labelled “please check”.</p></div></div>
   </article>
   <article class="chap" id="d7">
     <header class="chap-h"><span class="cn" aria-hidden="true">07</span>
       <div class="ct"><span class="ctag">Principle 5 · Keep people in the flow</span><h3>Pay inside the assistant, not in a portal.</h3></div>
       <div class="cmetric ba"><div><span>Instead of</span><b>A separate payment portal</b></div><div><span>Now</span><b>Pay in the assistant panel</b></div></div></header>
-    <figure class="cshot"><div class="zwrap"><div class="zoomable shot" data-src="assets/checkout.jpg?v=4" data-rx="620" data-ry="480" data-rw="1300" data-rh="890" style="--rx:620;--ry:480;--rw:1300;--rh:890;aspect-ratio:1300/890;background-image:url(assets/checkout.jpg?v=4)" role="button" tabindex="0" aria-label="Enlarge: Secure checkout inside the assistant panel"></div><span class="pin r" style="left:36.2%;top:76.7%" aria-hidden="true"><i></i><b>Charged after the cancel window</b></span></div><figcaption>Secure checkout inside the assistant panel</figcaption></figure>
+    <figure class="cshot"><div class="zwrap"><div class="zoomable shot" data-src="assets/checkout.jpg?v=10" data-rx="620" data-ry="480" data-rw="1300" data-rh="890" style="--rx:620;--ry:480;--rw:1300;--rh:890;aspect-ratio:1300/890;background-image:url(assets/checkout.jpg?v=10)" role="button" tabindex="0" aria-label="Enlarge: Secure checkout inside the assistant panel"></div><span class="pin r" style="left:53.9%;top:78.3%" aria-hidden="true"><i></i><b>Charged after the cancel window</b></span></div><figcaption>Secure checkout inside the assistant panel</figcaption></figure>
     <div class="cbody"><div><h4>The problem</h4><p>Applicants used to log into a separate portal to pay, the last place you want to lose someone.</p></div><div class="why"><h4>Why it works</h4><p>The agent prepares an itemised invoice, explains every line, and takes payment in the panel: card, bank transfer or pay later. The card is only held, then charged after the cancel window, and the receipt lands in the outcome card.</p></div><div class="cost"><h4>What it cost</h4><p>More trust needed. Card details stay with the payment partner, never the AI, and a decline gets a clear recovery path.</p></div></div>
   </article>
   <article class="chap" id="d8">
     <header class="chap-h"><span class="cn" aria-hidden="true">08</span>
       <div class="ct"><span class="ctag">Principle 5 · Keep people in the flow</span><h3>Two agents, one panel.</h3></div>
       <div class="cmetric ba"><div><span>Instead of</span><b>Leaving the form to ask</b></div><div><span>Now</span><b>Ask in a second tab</b></div></div></header>
-    <figure class="cshot"><div class="zwrap"><div class="zoomable shot" data-src="assets/consult.jpg?v=4" data-rx="600" data-ry="330" data-rw="1350" data-rh="860" style="--rx:600;--ry:330;--rw:1350;--rh:860;aspect-ratio:1350/860;background-image:url(assets/consult.jpg?v=4)" role="button" tabindex="0" aria-label="Enlarge: Consulting tab answering a question, with an honest fallback to a person"></div><span class="pin r" style="left:15.2%;top:88.4%" aria-hidden="true"><i></i><b>Hands off when unsure</b></span></div><figcaption>Consulting tab answering a question, with an honest fallback to a person</figcaption></figure>
+    <figure class="cshot"><div class="zwrap"><div class="zoomable shot" data-src="assets/consult.jpg?v=10" data-rx="600" data-ry="330" data-rw="1350" data-rh="860" style="--rx:600;--ry:330;--rw:1350;--rh:860;aspect-ratio:1350/860;background-image:url(assets/consult.jpg?v=10)" role="button" tabindex="0" aria-label="Enlarge: Consulting tab answering a question, with an honest fallback to a person"></div><span class="pin r" style="left:23.3%;top:88.4%" aria-hidden="true"><i></i><b>Hands off when unsure</b></span></div><figcaption>Consulting tab answering a question, with an honest fallback to a person</figcaption></figure>
     <div class="cbody"><div><h4>The problem</h4><p>The brief asked for a form agent and a consulting AI. Two products would mean leaving the form to ask.</p></div><div class="why"><h4>Why it works</h4><p>I kept them in one panel with two tabs. The consultant cites its source and offers a person when it is not sure, so you learn the rules without losing your place.</p></div><div class="cost"><h4>What it cost</h4><p>A narrower consultant: general guidance only, no legal advice, so some questions go to a person.</p></div></div>
   </article>
   <article class="chap" id="d9">
     <header class="chap-h"><span class="cn" aria-hidden="true">09</span>
       <div class="ct"><span class="ctag">Principle 3 · Say what you are unsure of</span><h3>Show the reasons, not just the answer.</h3></div>
       <div class="cmetric ba"><div><span>Instead of</span><b>Searching a long list</b></div><div><span>Now</span><b>Ranked, with reasons</b></div></div></header>
-    <figure class="cshot"><div class="zwrap"><div class="zoomable shot" data-src="assets/activities.jpg?v=4" data-rx="620" data-ry="420" data-rw="1300" data-rh="840" style="--rx:620;--ry:420;--rw:1300;--rh:840;aspect-ratio:1300/840;background-image:url(assets/activities.jpg?v=4)" role="button" tabindex="0" aria-label="Enlarge: an AI-recommended activity with its match score and restrictions"></div><span class="pin r" style="left:23.5%;top:28.6%" aria-hidden="true"><i></i><b>Match score, with reasons</b></span></div><figcaption>An AI-recommended activity with its match score and restrictions</figcaption></figure>
+    <figure class="cshot"><div class="zwrap"><div class="zoomable shot" data-src="assets/activities.jpg?v=10" data-rx="620" data-ry="420" data-rw="1300" data-rh="840" style="--rx:620;--ry:420;--rw:1300;--rh:840;aspect-ratio:1300/840;background-image:url(assets/activities.jpg?v=10)" role="button" tabindex="0" aria-label="Enlarge: an AI-recommended activity with its match score and restrictions"></div><span class="pin r" style="left:21.6%;top:28.6%" aria-hidden="true"><i></i><b>Match score, with reasons</b></span></div><figcaption>An AI-recommended activity with its match score and restrictions</figcaption></figure>
     <div class="cbody"><div><h4>The problem</h4><p>Applicants used to search long activity lists, and a recommendation with no reason is just a guess.</p></div><div class="why"><h4>Why it works</h4><p>Each suggestion shows a match percentage, its activity code and a View restrictions link. The applicant can add it, add the top three, or dismiss it, and still search everything.</p></div><div class="cost"><h4>What it cost</h4><p>A score can look more certain than it is, so the restrictions stay one tap away and must be acknowledged.</p></div></div>
   </article>
   </div>
@@ -820,9 +820,10 @@ footer.theme-dark{background:var(--ref-color-slate-12);border-top:1px solid var(
     </div>
   </div>
   <div class="skillgrp">
-    <h3><span class="badge ok">◆ System skill</span> Claude skill that kept the system consistent</h3>
+    <h3><span class="badge ok">◆ System skill</span> Claude skill and pattern library that kept the system consistent</h3>
     <div class="skills">
       <div class="skill"><code>design:design-system</code><p>Audit, document and extend a design system: tokens, components, states and usage notes.</p><small><b>Used for:</b> the token set, component docs and the product-to-portfolio consistency</small></div>
+      <div class="skill"><code>shadcn/ui</code><p>An open component pattern and theme-variable vocabulary (<code>--background</code>, <code>--primary</code>, <code>--ring</code>). Not a Claude skill, but a reference I held the components to.</p><small><b>Used for:</b> the input pattern (36px height, 3px focus ring, invalid state), the select and phone field, and the shadcn-compatible token names</small></div>
     </div>
   </div>
 </div></section>
@@ -844,19 +845,19 @@ const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 /* ---------- hero slideshow (real screenshots) ---------- */
 const slides=[
- ['Intent · Guardrail','Verify first, then open the form','assets/gate.jpg?v=4'],
- ['Create · Speed','Upload the MOA, the AI fills the company','assets/moa.jpg?v=4'],
- ['Create · Check','Arabic name suggested, you check it','assets/arabic.jpg?v=4'],
- ['Recommend · Transparency','AI recommends, with reasons, you decide','assets/activities.jpg?v=4'],
- ['Control · Guardrail','Compliance, on purpose','assets/compliance.jpg?v=4'],
- ['Recommend · Speed','Accept a whole section in one click','assets/quick.jpg?v=4'],
- ['Plan · Create','AI reads, you confirm what is unclear','assets/passport.jpg?v=4'],
- ['Intent · One question','Several roles, one question','assets/roles.jpg?v=4'],
- ['Create · Transparency','Upload the forecast, the AI reads it, you confirm','assets/projection.jpg?v=4'],
- ['Explain · One question','UBOs explained, then confirmed in one tap','assets/ubo.jpg?v=4'],
- ['Act · Confirm','Pay inside the panel, card held first','assets/checkout.jpg?v=4'],
- ['Consult · Honesty','A consultant that says when it does not know','assets/consult.jpg?v=4'],
- ['Outcome · Traceability','A result card, not a transcript','assets/outcome.jpg?v=4']
+ ['Intent · Guardrail','Verify first, then open the form','assets/gate.jpg?v=10'],
+ ['Create · Speed','Upload the MOA, the AI fills the company','assets/moa.jpg?v=10'],
+ ['Create · Check','Arabic name suggested, you check it','assets/arabic.jpg?v=10'],
+ ['Recommend · Transparency','AI recommends, with reasons, you decide','assets/activities.jpg?v=10'],
+ ['Control · Guardrail','Compliance, on purpose','assets/compliance.jpg?v=10'],
+ ['Recommend · Speed','Accept a whole section in one click','assets/quick.jpg?v=10'],
+ ['Plan · Create','AI reads, you confirm what is unclear','assets/passport.jpg?v=10'],
+ ['Intent · One question','Several roles, one question','assets/roles.jpg?v=10'],
+ ['Create · Transparency','Upload the forecast, the AI reads it, you confirm','assets/projection.jpg?v=10'],
+ ['Explain · One question','UBOs explained, then confirmed in one tap','assets/ubo.jpg?v=10'],
+ ['Act · Confirm','Pay inside the panel, card held first','assets/checkout.jpg?v=10'],
+ ['Consult · Honesty','A consultant that says when it does not know','assets/consult.jpg?v=10'],
+ ['Outcome · Traceability','A result card, not a transcript','assets/outcome.jpg?v=10']
 ];
 const imgs=$$('#slidebox img'),box=$('#slidebox'),dots=$('#dots'),play=$('#playBtn');
 let i=0,timer=null,playing=!reduce;

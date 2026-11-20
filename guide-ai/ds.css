@@ -18,6 +18,25 @@
   --comp-toast-bg:var(--sys-color-bg-inverse);
   --comp-toast-text:var(--sys-color-text-on-inverse);
   --comp-toast-action:var(--sys-color-brand-on-inverse);
+  /* Button sizes: a SaaS scale (32 / 36 / 40) that matches the fields, 44 on touch screens */
+  --comp-button-height-sm:32px;
+  --comp-button-height-md:36px;
+  --comp-button-height-lg:40px;
+  --comp-button-height-touch:44px;
+  --comp-button-padding-x-sm:var(--sys-space-3);
+  --comp-button-padding-x-md:var(--sys-space-4);
+  --comp-button-padding-x-lg:var(--sys-space-5);
+  --comp-field-height:36px;
+  --comp-field-height-touch:44px;
+  --comp-field-textarea-min:64px;
+  --comp-field-padding-x:var(--sys-space-3);
+  --comp-field-padding-y:var(--sys-space-1);
+  --comp-field-radius:var(--sys-radius-control);
+  --comp-field-border:var(--sys-color-border-input);
+  --comp-field-bg:var(--sys-color-bg-surface);
+  --comp-field-shadow:var(--sys-elevation-1);
+  --comp-field-placeholder:var(--sys-color-text-tertiary);
+  --comp-field-font-size:var(--sys-font-size-md);
 }
 
 *{box-sizing:border-box;margin:0}
@@ -104,10 +123,7 @@ button{cursor:pointer}
 /* form */
 .f{display:flex;flex-direction:column;gap:var(--sys-space-2)}
 .fl{font-size:var(--sys-font-size-sm);font-weight:700;color:var(--sys-color-text-secondary)}
-input[type=text],input[type=number],input[type=email],input[type=tel],input[type=search],select,textarea{width:100%;padding:var(--sys-space-3) var(--sys-space-3);border:1px solid var(--sys-color-border-input);border-radius:var(--sys-radius-control);background:var(--sys-color-bg-surface);min-height:40px}
-textarea{resize:vertical;min-height:84px}
-input:focus-visible,select:focus-visible,textarea:focus-visible{border-color:var(--sys-color-brand-default);box-shadow:var(--sys-focus-ring);outline:2px solid var(--sys-color-brand-default);outline-offset:1px}
-.f.invalid input,.f.invalid textarea{border-color:var(--sys-color-danger-fg)}
+/* Inputs: see the shadcn input pattern block under "forms" */
 .hint{font-size:var(--sys-font-size-xs);color:var(--sys-color-text-tertiary)}
 .err{font-size:var(--sys-font-size-xs);color:var(--sys-color-danger-fg);display:flex;gap:var(--sys-space-1);align-items:flex-start}
 .err:empty{display:none}
@@ -249,9 +265,12 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{border-color:var
 .outcome .fb{border-top-color:var(--sys-color-success-border)}
 
 /* phone field with country */
-.phone{display:flex;gap:var(--sys-space-2)}
-.phone select{width:auto;flex:none;max-width:132px;padding-right:var(--sys-space-2)}
-.phone input{flex:1;min-width:0}
+/* Phone field: shadcn-style joined group. A country select and an input share one border, the chevron is drawn from a mask so it follows the text-tertiary token. */
+.phone{position:relative;display:flex;gap:0}
+.phone select{-webkit-appearance:none;appearance:none;flex:none;width:132px;padding-left:var(--sys-space-3);padding-right:calc(var(--sys-space-5) + var(--sys-space-4));border-radius:var(--sys-radius-control) 0 0 var(--sys-radius-control);font-variant-numeric:tabular-nums;text-overflow:ellipsis}
+.phone input{flex:1;min-width:0;margin-left:-1px;border-radius:0 var(--sys-radius-control) var(--sys-radius-control) 0}
+.phone select:focus-visible,.phone input:focus-visible{position:relative;z-index:1}
+.phone::after{content:"";position:absolute;left:calc(132px - var(--sys-space-3) - var(--sys-space-4));top:50%;width:var(--sys-space-4);height:var(--sys-space-4);transform:translateY(-50%);background:var(--sys-color-text-tertiary);pointer-events:none;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") center/contain no-repeat}
 
 /* ---------- Light scope: the assistant is light while the page stays dark ---------- */
 .theme-light{color:var(--sys-color-text-primary)}
@@ -382,10 +401,23 @@ h1,h2,h3,h4,b,strong{font-weight:700}
 
 /* forms */
 .fl{font-size:var(--sys-font-size-md);font-weight:700;color:var(--sys-color-text-label)}
-input[type=text],input[type=number],input[type=email],input[type=tel],input[type=search],select,textarea{padding:var(--sys-space-3) var(--sys-space-4);min-height:44px;box-shadow:var(--sys-elevation-1)}
-input:focus-visible,select:focus-visible,textarea:focus-visible{outline:0;border-color:var(--sys-color-brand-default);box-shadow:var(--sys-focus-ring-field)}
-.f.invalid input,.f.invalid textarea{border-color:var(--sys-color-danger-border)}
-.f.invalid input:focus-visible,.f.invalid textarea:focus-visible{box-shadow:var(--sys-focus-ring-field-invalid)}
+/* Input: the shadcn pattern (h-9, px-3 py-1, border-input, shadow-xs, 3px ring on focus, aria-invalid state).
+   Text, number, email, tel, search, select and textarea all share it. 44px tall on touch screens, 16px text to stop iOS zoom. */
+input[type=text],input[type=number],input[type=email],input[type=tel],input[type=search],input[type=url],input[type=password],select,textarea{
+  display:block;width:100%;min-width:0;height:var(--comp-field-height);padding:var(--comp-field-padding-y) var(--comp-field-padding-x);
+  border:1px solid var(--comp-field-border);border-radius:var(--comp-field-radius);background:var(--comp-field-bg);color:var(--sys-color-text-primary);
+  font-size:var(--comp-field-font-size);line-height:1.25;box-shadow:var(--comp-field-shadow);outline:2px solid transparent;
+  transition:color var(--sys-motion-duration-fast),box-shadow var(--sys-motion-duration-fast),border-color var(--sys-motion-duration-fast)}
+textarea{height:auto;min-height:var(--comp-field-textarea-min);padding-top:var(--sys-space-2);padding-bottom:var(--sys-space-2);resize:vertical}
+input::placeholder,textarea::placeholder{color:var(--comp-field-placeholder);opacity:1}
+input:focus-visible,select:focus-visible,textarea:focus-visible{border-color:var(--sys-color-brand-default);box-shadow:var(--comp-field-shadow),var(--sys-focus-ring-field);outline:2px solid transparent}
+input:disabled,select:disabled,textarea:disabled{opacity:.5;cursor:not-allowed;pointer-events:none}
+.f.invalid input,.f.invalid textarea,.f.invalid select,input[aria-invalid=true],select[aria-invalid=true],textarea[aria-invalid=true]{border-color:var(--sys-color-danger-border)}
+.f.invalid input:focus-visible,.f.invalid textarea:focus-visible,.f.invalid select:focus-visible,input[aria-invalid=true]:focus-visible,textarea[aria-invalid=true]:focus-visible{box-shadow:var(--comp-field-shadow),var(--sys-focus-ring-field-invalid)}
+@media (pointer:coarse){
+  input[type=text],input[type=number],input[type=email],input[type=tel],input[type=search],input[type=url],input[type=password],select{height:var(--comp-field-height-touch);font-size:var(--sys-font-size-lg)}
+  textarea{font-size:var(--sys-font-size-lg)}
+}
 .choice{padding:var(--sys-space-3) var(--sys-space-4);border-radius:var(--sys-radius-control);box-shadow:var(--sys-elevation-1)}
 .choice b{font-weight:700}
 .choice:hover{border-color:var(--sys-color-brand-default);background:var(--sys-color-brand-wash)}
@@ -468,21 +500,13 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:0;border
 /* step rail: bi-colour 3D section icons. Three tones of one hue give the depth:
    a = front face, b = light face, c = shaded side. No gradients, only fills. */
 /* each step has its own hue; the three tones keep the 3D look */
-.dot.ic.s-comp{--ic-a:var(--ref-color-indigo-9);--ic-b:var(--ref-color-indigo-7);--ic-c:var(--ref-color-indigo-11)}
-.dot.ic.s-acts{--ic-a:var(--ref-color-amber-500);--ic-b:var(--ref-color-amber-300);--ic-c:var(--ref-color-amber-700)}
-.dot.ic.s-cap{--ic-a:var(--ref-color-cyan-500);--ic-b:var(--ref-color-cyan-300);--ic-c:var(--ref-color-cyan-700)}
-.dot.ic.s-mem{--ic-a:var(--ref-color-green-500);--ic-b:var(--ref-color-green-300);--ic-c:var(--ref-color-green-800)}
-.dot.ic.s-alloc{--ic-a:var(--ref-color-lime-500);--ic-b:var(--ref-color-lime-300);--ic-c:var(--ref-color-lime-700)}
-.dot.ic.s-fin{--ic-a:var(--ref-color-violet-500);--ic-b:var(--ref-color-violet-300);--ic-c:var(--ref-color-violet-700)}
-.dot.ic.s-off{--ic-a:var(--ref-color-orange-500);--ic-b:var(--ref-color-amber-400);--ic-c:var(--ref-color-orange-700)}
-.dot.ic.s-nom{--ic-a:var(--ref-color-sky-500);--ic-b:var(--ref-color-sky-300);--ic-c:var(--ref-color-sky-700)}
-.dot.ic.s-con{--ic-a:var(--ref-color-steel-500);--ic-b:var(--ref-color-steel-300);--ic-c:var(--ref-color-steel-700)}
-.dot.ic.s-rev{--ic-a:var(--ref-color-pink-500);--ic-b:var(--ref-color-pink-300);--ic-c:var(--ref-color-pink-700)}
 .dot.ic{width:28px;height:28px;border:0;background:transparent;box-shadow:none}
 .rail ol button[aria-current=step] .dot.ic{background:var(--sys-color-bg-surface)}
-.duo{display:block;filter:var(--sys-filter-icon-shadow)}
-.duo .a{fill:var(--ic-a)}.duo .b{fill:var(--ic-b)}.duo .c{fill:var(--ic-c)}
-.dot.done{width:28px;height:28px}
+.duo{display:block;color:var(--sys-color-brand-default)}
+.rail ol button:disabled .duo{opacity:.6}
+/* the done tick is a 20px disc inside the same 28px box as the step icons, so both read at one size */
+.dot.done{width:28px;height:28px;padding:var(--sys-space-1);border:0;background-clip:content-box}
+.dot.done svg{width:12px;height:12px}
 
 /* =====================================================================
    SAAS COMPONENT SET. Surfaces: white (default), secondary (light grey, for
@@ -574,3 +598,24 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:0;border
 .btn:disabled:active{transform:none}
 .chip,.iconbtn,.linkbtn,.pager button{transition:background var(--sys-motion-duration-fast),border-color var(--sys-motion-duration-fast),color var(--sys-motion-duration-fast),transform var(--sys-motion-duration-fast) var(--sys-motion-ease-standard)}
 @media (prefers-reduced-motion:reduce){.btn:active,.chip:active,.linkbtn:active,.iconbtn:active,.choice:active{transform:none}}
+
+/* ---------- Button sizes (single source of truth) ----------
+   Fixed height from the scale, label centred, no vertical padding, so height never depends on line-height or font size.
+   Sizes: sm 32, md 36 (default), lg 40, and 44 on touch screens. Icon buttons are square at the same sizes. */
+.btn{box-sizing:border-box;min-height:var(--comp-button-height-md);padding:0 var(--comp-button-padding-x-md);display:inline-flex;align-items:center;justify-content:center;gap:var(--sys-space-2);line-height:1.25;font-size:var(--sys-font-size-md)}
+.btn.sm{min-height:var(--comp-button-height-sm);padding:0 var(--comp-button-padding-x-sm);font-size:var(--sys-font-size-sm)}
+.btn.lg{min-height:var(--comp-button-height-lg);padding:0 var(--comp-button-padding-x-lg);font-size:var(--sys-font-size-lg)}
+.btn.icon{width:var(--comp-button-height-md);padding:0}
+.btn.icon.sm{width:var(--comp-button-height-sm)}
+.btn.icon.lg{width:var(--comp-button-height-lg)}
+.iconbtn{box-sizing:border-box;width:var(--comp-button-height-md);height:var(--comp-button-height-md)}
+.iconbtn.sm{width:var(--comp-button-height-sm);height:var(--comp-button-height-sm)}
+.chip{box-sizing:border-box;min-height:var(--comp-button-height-sm);padding:0 var(--sys-space-3);display:inline-flex;align-items:center;line-height:1.25}
+.linkbtn{box-sizing:border-box;min-height:var(--comp-button-height-sm);padding:0 var(--sys-space-2)}
+.pager button{box-sizing:border-box;min-width:var(--comp-button-height-md);height:var(--comp-button-height-md)}
+.utabs button{box-sizing:border-box;min-height:var(--comp-button-height-lg);padding-top:0;padding-bottom:0;display:inline-flex;align-items:center}
+@media (pointer:coarse){
+  .btn,.btn.sm,.btn.lg,.chip,.linkbtn,.utabs button{min-height:var(--comp-button-height-touch)}
+  .btn.icon,.btn.icon.sm,.btn.icon.lg,.iconbtn,.iconbtn.sm{width:var(--comp-button-height-touch);height:var(--comp-button-height-touch);min-height:var(--comp-button-height-touch)}
+  .pager button{min-width:var(--comp-button-height-touch);height:var(--comp-button-height-touch)}
+}
