@@ -258,29 +258,73 @@ footer a{color:#fff}
 .uf-swipe{display:none;font-size:13px;color:var(--mute);margin-top:12px}
 @media(max-width:960px){.uf-grid{grid-template-columns:1fr}.uf-why{position:static}.uf-swipe{display:block}}
 </style>
+<!-- ============ Short version + inline password ============ -->
+<script>
+/* Short view by default; the full case study shows after the password. Without JavaScript nothing is hidden. */
+document.documentElement.classList.add('sf-short');
+</script>
+<style>
+.short-only{display:none}
+html.sf-short .short-only{display:block}
+html.sf-short #brief,html.sf-short #process,html.sf-short #flows,html.sf-short #decisions,html.sf-short #ai,html.sf-short #outcome{display:none}
+html.sf-short #workspace .no{font-size:0}
+html.sf-short #workspace .no::after{content:"03";font-size:14px}
+html.sf-short .bar nav a.full-only{display:none}
+html.sf-short .full-proto{display:none!important}
+.sol{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:start}
+.sol h3{font-size:19px;margin:0 0 10px}.sol p{color:var(--ink2);margin:0}
+/* Paywall-style gate: the study continues, fades out, then asks for the password */
+.peek{position:relative;max-height:430px;overflow:hidden;padding-top:96px;user-select:none;pointer-events:none;-webkit-mask-image:linear-gradient(to bottom,#000 38%,transparent 97%);mask-image:linear-gradient(to bottom,#000 38%,transparent 97%)}
+.peek .ph{display:grid;grid-template-columns:96px 1fr;gap:0 24px;align-items:baseline;border-top:2px solid var(--ink);padding-top:20px}
+.peek .ph span{font:600 14px var(--mono);color:var(--mute)}
+.peek .ph b{font-size:clamp(30px,4vw,48px);line-height:1.1;letter-spacing:-.02em}
+.peek .ph p{grid-column:2;margin:10px 0 0;color:var(--mute);font-size:17px;max-width:620px}
+.peek img{display:block;width:100%;margin-top:32px;border-radius:10px;border:1px solid var(--line);filter:blur(3px)}
+.unlock{position:relative;margin:-36px auto 88px;max-width:640px;background:var(--card);border:1px solid var(--line2);border-radius:12px;box-shadow:0 18px 48px rgba(14,16,20,.12);padding:40px 44px 32px;text-align:center;scroll-margin-top:84px}
+.unlock .lock{width:52px;height:52px;margin:0 auto 18px;border-radius:50%;background:var(--signal-t);color:var(--signal-d);display:grid;place-items:center}
+.unlock .gate-tag{display:block;font:600 11px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--signal-d);margin-bottom:12px}
+.unlock h2{font-size:clamp(26px,3.2vw,34px);line-height:1.15;color:var(--ink);margin:0 0 10px}
+.unlock .sub{margin:0 auto 24px;color:var(--mute);font-size:16px;line-height:1.55;max-width:460px}
+.unlock label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.unlock .row{display:flex;gap:10px;flex-wrap:wrap;max-width:460px;margin:0 auto}
+.unlock input{flex:1 1 200px;min-width:0;height:48px;border-radius:8px;border:1px solid #AEB4C0;background:#fff;color:var(--ink);padding:0 14px;font:500 16px var(--sans)}
+.unlock input::placeholder{color:#6B7280}
+.unlock input:focus-visible,.unlock button:focus-visible,.unlock a:focus-visible{outline:2px solid var(--signal-d);outline-offset:2px}
+.unlock button{height:48px;padding:0 22px;border:0;border-radius:8px;background:var(--signal-d);color:#fff;font:600 14.5px var(--sans);cursor:pointer}
+.unlock button:disabled{opacity:.6;cursor:wait}
+.unlock .err{margin:12px 0 0;font-size:13.5px;color:#B42318}
+.unlock .hint{font-size:14px;line-height:1.6;color:var(--mute);margin:16px 0 0}
+.unlock .hint a{color:var(--ink);font-weight:600;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+.unlock .inside{border-top:1px solid var(--line);margin-top:28px;padding-top:22px;text-align:left}
+.unlock .inside>p{margin:0 0 12px;font-size:13px;font-weight:700;color:var(--ink);text-align:center}
+.unlock .what{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:10px 22px}
+.unlock .what li{display:grid;grid-template-columns:18px 1fr;gap:8px;font-size:14px;line-height:1.45;color:var(--ink2)}
+.unlock .what li::before{content:"";width:5px;height:10px;margin:3px 0 0 6px;border:solid var(--signal-d);border-width:0 2px 2px 0;transform:rotate(45deg)}
+@media (max-width:860px){.sol{grid-template-columns:1fr;gap:28px}.peek{padding-top:64px;max-height:340px}.peek .ph{grid-template-columns:1fr;gap:6px}.peek .ph p{grid-column:1}.unlock{padding:32px 20px 26px;margin-bottom:56px}.unlock .what{grid-template-columns:1fr}.unlock .row button{flex:1 1 100%}}
+</style>
 </head>
 <body>
 
 <div class="bar"><div class="wrap">
   <b>StructFlow</b><span class="eyebrow" style="color:#8A92A3">Case study</span>
   <nav>
-    <a href="prototype.html" target="_blank" rel="noopener" style="color:#FF8A4C;font-weight:600">Open prototype ↗</a><a href="#walkthrough">Walkthrough</a><a href="#brief">Brief</a><a href="#process">Process</a><a href="#flows">User flows</a><a href="#decisions">Decisions</a><a href="#ai">AI creation</a><a href="#workspace">AI workspace</a><a href="#outcome">Outcome</a>
+    <a class="full-proto" href="prototype.html" target="_blank" rel="noopener" style="color:#FF8A4C;font-weight:600">Open prototype ↗</a><a href="#walkthrough">Walkthrough</a><a class="full-only" href="#brief">Brief</a><a class="full-only" href="#process">Process</a><a class="full-only" href="#flows">User flows</a><a class="full-only" href="#decisions">Decisions</a><a class="full-only" href="#ai">AI creation</a><a href="#workspace">AI workspace</a><a class="full-only" href="#outcome">Outcome</a>
   </nav>
 </div></div>
 
 <header class="hero">
   <div class="wrap">
     <p class="eyebrow">StructFlow · Product design case study · 2026</p>
-    <h1>Know which projects <i>make money</i>, who delivered, and what is about to slip.</h1>
+    <h1>Structural engineering teams create projects and jobs from one typed line, with <i>AI filling in the details</i>.</h1>
     <p class="lede">A structural design firm had three questions it could not answer quickly: project margin, each engineer's contribution, and delivery schedules. StructFlow puts projects, jobs, hours and payments in one workspace, and keeps the data fresh by making a job <em>one typed line</em> instead of an 11-field form.</p>
     <ul class="pains"><li><b>Margin</b><span>Revenue, staff cost and profit per project</span></li><li><b>Contribution</b><span>Logged hours and on-time rate behind every bonus</span></li><li><b>Schedule</b><span>Overdue and due-soon work surfaced first</span></li></ul>
-    <p class="cta"><a class="btn-main" href="prototype.html" target="_blank" rel="noopener">Open the clickable prototype ↗</a><a class="btn-ghost" href="#walkthrough">Watch the one-minute walkthrough</a><span>Opens in a new window. Sign in with the Fill button, no account needed.</span></p>
+    <p class="cta"><a class="btn-main full-proto" href="prototype.html" target="_blank" rel="noopener">Open the clickable prototype ↗</a><a class="btn-ghost" href="#walkthrough">Watch the one-minute walkthrough</a><span class="full-proto">Opens in a new window. Sign in with the Fill button, no account needed.</span></p>
     <dl class="meta">
       <div><dt>Role</dt><dd>Product designer<span>Research to prototype</span></dd></div>
-      <div><dt>Client</dt><dd>Structural design consultancy<span>India</span></dd></div>
+      <div><dt>Client</dt><dd>Structural design consultancy<span>UK</span></dd></div>
       <div><dt>Scope</dt><dd>Web app, 2 roles, 12 screens<span>Design system + backend handoff</span></dd></div>
       <div><dt>Built with</dt><dd>Claude, AI-native<span>Opus 4.6 · Sonnet 5.5</span></dd></div>
-      <div><dt>Turnaround</dt><dd>2 days<span>Nov 23–24, then a feedback round Nov 28</span></dd></div>
+      <div><dt>Timeline</dt><dd>3 days, initial draft<span>Nov 23–24, plus a feedback round Nov 28</span></dd></div>
     </dl>
     <div class="hero-shot"><img src="img/dashboard.jpg" alt="StructFlow admin dashboard with four KPI tiles, a task status donut, an hours chart, a needs-attention list and upcoming milestones"></div>
   </div>
@@ -291,12 +335,12 @@ footer a{color:#fff}
 <!-- 01 WALKTHROUGH -->
 <section class="sec" id="walkthrough">
 <div class="wrap">
-  <header><span class="no">01</span><h2>Watch it, then click it</h2><p>A one-minute guided walkthrough of the product. Or skip the video and use the real prototype.</p></header>
+  <header><span class="no">01</span><h2>Watch it, then click it</h2><p>A one-minute guided walkthrough of the product.<span class="full-proto"> Or skip the video and use the real prototype.</span></p></header>
 
   <div class="player" id="player">
     <div class="tabs" role="tablist">
       <button role="tab" id="tab-watch" aria-selected="true" aria-controls="pane-watch">Walkthrough</button>
-      <button role="tab" id="tab-live" aria-selected="false" aria-controls="pane-live"><span class="live-dot"></span>Try the live prototype</button>
+      <button class="full-proto" role="tab" id="tab-live" aria-selected="false" aria-controls="pane-live"><span class="live-dot"></span>Try the live prototype</button>
     </div>
 
     <div class="pane" id="pane-watch" role="tabpanel" aria-labelledby="tab-watch">
@@ -331,7 +375,28 @@ footer a{color:#fff}
       </div>
     </div>
   </div>
-  <p class="honest">The walkthrough is a scripted tour built from real screenshots of the running app. The live tab is the actual prototype, with data stored in your browser.</p>
+  <p class="honest">The walkthrough is a scripted tour built from real screenshots of the running app.<span class="full-proto"> The live tab is the actual prototype, with data stored in your browser.</span></p>
+</div>
+</section>
+
+<!-- SHORT VERSION: problem, solution, workflow, then the password -->
+<section class="sec short-only" id="problem">
+<div class="wrap">
+  <header><span class="no">02</span><h2>Problem and solution</h2><p>Three questions the firm could not answer quickly, and what I designed for each.</p></header>
+  <div class="body-gap">
+    <div class="sol">
+      <div><h3>Problem statement</h3><p>A structural design firm could not quickly answer which projects made money, what each engineer contributed, or where the schedule was slipping.</p></div>
+      <div><h3>Solution</h3><p>One workspace for projects, jobs, hours and payments, with two roles. To keep the data current, one typed line creates a job, and money values are confirmed before a project is created.</p></div>
+    </div>
+    <div class="tbl-scroll"><table>
+      <thead><tr><th>Problem</th><th>What I designed</th></tr></thead>
+      <tbody>
+        <tr><td>Profit margin</td><td>Reports: revenue, staff cost and margin per project.</td></tr>
+        <tr><td>Each engineer&#39;s contribution</td><td>The time log feeds on-time rate, utilisation and a performance score.</td></tr>
+        <tr><td>Scheduling</td><td>Milestone boards, due dates and a Needs attention list.</td></tr>
+      </tbody>
+    </table></div>
+  </div>
 </div>
 </section>
 
@@ -631,28 +696,18 @@ footer a{color:#fff}
       <div><h3>Tools around it</h3><ul>
         <li><b>shadcn/ui CLI</b> for form primitives, themed to Core UI</li>
         <li><b>In-app browser</b>: 380 actions to click through, read the DOM and screenshot</li>
-        <li><b>Figma file decoder</b> to read 287 variables out of the <span class="mono" style="font-size:13px">.fig</span></li>
-        <li><b>Puppeteer</b> for the screenshots on this page</li>
         <li><b>1 parallel fork</b> built sign-in error states while I built the design system</li></ul></div>
       <div><h3>Who did what</h3><ul>
         <li><b>I decided:</b> scope from research, two roles, no-friction forms, what needs confirmation, the visual direction</li>
         <li><b>Claude did:</b> parsed the Figma file, wrote the code, generated the OpenAPI and SQL, and caught its own bugs, such as a global CSS reset silently zeroing all padding and Esc closing every open dialog at once</li></ul></div>
     </div>
     <div class="stats four" style="border-top:0;margin:0">
-      <div><strong>2 days</strong><span>Nov 23 19:04 to Nov 24 17:52</span></div>
+      <div><strong>3 days</strong><span>initial draft: Nov 23, 24 and 28</span></div>
       <div><strong>3h 48m</strong><span>hands-on time*</span></div>
       <div><strong>~4 min</strong><span>per prompt, hands-on</span></div>
       <div><strong>14 min</strong><span>kickoff to first commit</span></div>
     </div>
     <p class="cap" style="margin-top:-20px">* Session activity with gaps under 20 minutes, from the Claude Code transcript.</p>
-    <div>
-      <h3 style="margin-bottom:14px">Prompts that moved it, lightly cleaned for typos</h3>
-      <div class="quote">"Make creating a task smart fill. The goal is to make it simple and easy without friction."</div>
-      <div class="quote">"Add visualisation animations to the dashboard. It looks overwhelming, make it easy for the user to view."</div>
-      <div class="quote">"Please use the Core UI design system components for this project."</div>
-      <div class="quote">"Ask for confirmation for activating, deactivating and critical functionality."</div>
-      <div class="quote">"Make the design system a separate page, not inside the app."</div>
-    </div>
     <div class="stats" style="margin-top:8px">
       <div><strong>12</strong><span>screens</span></div>
       <div><strong>22</strong><span>shared components</span></div>
@@ -664,6 +719,39 @@ footer a{color:#fff}
   </div>
 </div>
 </section>
+
+<div class="wrap short-only" id="unlockWrap">
+  <div class="peek" aria-hidden="true">
+    <div class="ph"><span>04</span><b>Design decisions</b><p>Nine calls that shaped how it looks and behaves, the last four from the feedback round.</p></div>
+    <img src="img/projects-table.jpg" alt="" loading="lazy">
+  </div>
+  <section class="unlock" id="unlock" aria-labelledby="unlockTitle">
+    <div class="lock" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div>
+    <span class="gate-tag">Password protected</span>
+    <h2 id="unlockTitle">Enter the password to view the full case study</h2>
+    <p class="sub">You&rsquo;ve reached the end of the preview. The rest of this case study is locked.</p>
+    <form id="unlockForm" novalidate>
+      <label for="unlockInput">Password</label>
+      <div class="row">
+        <input id="unlockInput" type="password" placeholder="Enter password" autocomplete="off" spellcheck="false" aria-describedby="unlockErr">
+        <button type="submit">View full case study</button>
+      </div>
+      <p class="err" id="unlockErr" role="alert" hidden></p>
+    </form>
+    <p class="hint">Don&rsquo;t have the password? Request it via <a href="mailto:zubair3ahmed@gmail.com?subject=Case%20study%20password%20request&amp;body=Hi%20Zubair%2C%20can%20you%20share%20the%20password%20for%20your%20case%20study%3F">zubair3ahmed@gmail.com</a> or <a href="https://wa.me/919538328910?text=Hi%2C%20can%20you%20share%20the%20password%20for%20your%20case%20study%3F" target="_blank" rel="noopener">WhatsApp: +91-95383 28910</a>.</p>
+    <div class="inside">
+      <p>What you&rsquo;ll unlock</p>
+      <ul class="what">
+        <li>Brief and research artifacts</li>
+        <li>Process and user flows</li>
+        <li>Design decisions on annotated screens</li>
+        <li>AI-assisted creation and its audit</li>
+        <li>Outcome and next steps</li>
+        <li>The clickable live prototype</li>
+      </ul>
+    </div>
+  </section>
+</div>
 
 <!-- 08 OUTCOME -->
 <section class="sec" id="outcome">
@@ -696,7 +784,7 @@ footer a{color:#fff}
 
 <footer><div class="wrap">
   <span>Designed and directed by Zubair Ahmed, built with Claude. November 2026.</span>
-  <span><a href="prototype.html">Open the app</a> &nbsp;·&nbsp; <a href="design-system.html">Design system</a></span>
+  <span><span class="full-proto"><a href="prototype.html">Open the app</a> &nbsp;·&nbsp; </span><a href="design-system.html">Design system</a></span>
 </div></footer>
 
 <script>
@@ -982,6 +1070,52 @@ tabs.forEach((b, i) => {
   });
 });
 show('handoff');
+})();
+</script>
+<script>
+(function(){
+  /* Set with: python3 tools/set-structflow-password.py  (stores a salted hash, never the password) */
+  var SF_GATE = { salt: "ba7a5ec8530651ab1a8e386c54e7ecfd", hash: "9be1764ead00971bbcce559f5727bdd25190a1671ca1eab1876e0e6b971d82e2" };
+  var KEY = 'sf-gate', root = document.documentElement,
+      form = document.getElementById('unlockForm'), input = document.getElementById('unlockInput'), err = document.getElementById('unlockErr');
+  var FULL = ['brief','process','flows','decisions','ai','outcome'];
+  function reveal(){
+    root.classList.remove('sf-short');
+    window.dispatchEvent(new Event('resize'));
+  }
+  function toHash(){
+    var id = location.hash.slice(1);
+    if (FULL.indexOf(id) < 0) return;
+    var el = document.getElementById(root.classList.contains('sf-short') ? 'unlock' : id);
+    if (el) el.scrollIntoView();
+  }
+  try { if (SF_GATE.hash && sessionStorage.getItem(KEY) === SF_GATE.hash) reveal(); } catch (e) {}
+  window.addEventListener('hashchange', toHash);
+  window.addEventListener('load', toHash);
+
+  function hex(buf){ return Array.prototype.map.call(new Uint8Array(buf), function(b){ return ('0' + b.toString(16)).slice(-2); }).join(''); }
+  async function derive(pw){
+    var salt = new Uint8Array(SF_GATE.salt.match(/../g).map(function(h){ return parseInt(h, 16); }));
+    var base = await crypto.subtle.importKey('raw', new TextEncoder().encode(pw), 'PBKDF2', false, ['deriveBits']);
+    return hex(await crypto.subtle.deriveBits({ name: 'PBKDF2', salt: salt, iterations: 200000, hash: 'SHA-256' }, base, 256));
+  }
+  function fail(msg){ err.textContent = msg; err.hidden = false; input.select(); }
+  form.addEventListener('submit', async function(e){
+    e.preventDefault(); err.hidden = true;
+    var pw = input.value.trim(); if (!pw) return fail('Enter the password.');
+    if (!SF_GATE.hash) return fail('The password has not been set up yet. Please request access using the links here.');
+    if (!window.crypto || !crypto.subtle) return fail('Open this page over https to unlock it.');
+    var btn = form.querySelector('button'); btn.disabled = true;
+    try {
+      if (await derive(pw) !== SF_GATE.hash) return fail('Incorrect password. Try again.');
+      try { sessionStorage.setItem(KEY, SF_GATE.hash); } catch (x) {}
+      input.value = '';
+      reveal();
+      var first = document.getElementById('brief');
+      first.setAttribute('tabindex', '-1');
+      first.scrollIntoView(); first.focus({ preventScroll: true });
+    } finally { btn.disabled = false; }
+  });
 })();
 </script>
 </body>

@@ -1,0 +1,5 @@
+# syed-zubair.com
+User-agent: *
+Allow: /
+
+Sitemap: https://syed-zubair.com/sitemap.xml

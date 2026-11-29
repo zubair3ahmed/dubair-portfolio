@@ -1,0 +1,851 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
+/* ===== portfolio embed modes (?view=full | ?view=panel) ===== */
+body.v-full,body.v-panel,body.v-shot{background:transparent}
+body.v-shot .intro,body.v-shot .foot,body.v-shot .controls,body.v-shot .map-wrap{display:none}
+body.v-shot .shell{padding:0;gap:0;max-width:none}
+body.v-shot .stage{border:0;border-radius:0}
+body.v-full .intro,body.v-full .foot,body.v-panel .intro,body.v-panel .foot{display:none}
+body.v-full .shell{padding-block:0;max-width:none;padding-inline:0}
+body.v-panel .shell{padding:0;gap:0;max-width:none}
+body.v-panel .controls,body.v-panel .map-wrap{display:none}
+body.v-panel .stage{border:0;border-radius:0;overflow:hidden;background:transparent}
+body.v-panel .screen{background:transparent}
+body.v-panel .stage-inner{overflow:hidden}
+</style></head><body>
+<title>NextIQ Banking Journeys</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;0,900;1,400;1,700&display=swap">
+<style>
+
+:root{
+  --bg:#F3F5F9; --surface:#FFFFFF; --line:#E3E7EE; --ink:#1A2130; --muted:#667085; --soft:#EEF2F8;
+  --blue:#1F5EFF; --blue-soft:#EAF0FF; --blue-ink:#1847C2;
+  font-family:"Lato",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --bg:#0F131B; --surface:#171C26; --line:#262D3B; --ink:#E7EBF3; --muted:#98A2B6; --soft:#1D2330;
+    --blue:#5B8BFF; --blue-soft:#1A2542; --blue-ink:#A9C1FF;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#0F131B; --surface:#171C26; --line:#262D3B; --ink:#E7EBF3; --muted:#98A2B6; --soft:#1D2330;
+  --blue:#5B8BFF; --blue-soft:#1A2542; --blue-ink:#A9C1FF;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:"Lato",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:14px;line-height:1.5}
+.shell{max-width:1480px;margin:0 auto;padding-inline:20px;padding-block:28px 56px;display:flex;flex-direction:column;gap:20px}
+.intro{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:flex-end;justify-content:space-between}
+.eyebrow{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--blue)}
+h1{font-size:26px;line-height:1.2;margin:4px 0 6px;font-weight:700;letter-spacing:-.01em;text-wrap:balance}
+.lede{margin:0;color:var(--muted);max-width:68ch}
+.controls{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:12px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{font:inherit;font-weight:500;font-size:13px;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:8px 14px;border-radius:999px;cursor:pointer;display:flex;gap:8px;align-items:center}
+.seg button .n{font-size:11px;color:var(--muted);font-weight:600}
+.seg button[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:#fff}
+.seg button[aria-pressed="true"] .n{color:#DCE6FF}
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;align-items:stretch}
+.steps button{font:inherit;text-align:left;border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:10px;padding:8px 10px;cursor:pointer;display:flex;flex-direction:column;gap:2px;min-width:0}
+.steps button b{font-size:13px;font-weight:600}
+.steps button span{font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.steps button.done{background:var(--blue-soft);border-color:transparent}
+.steps button[aria-current="step"]{background:var(--surface);border-color:var(--blue);box-shadow:0 0 0 2px var(--blue-soft)}
+.steps button[aria-current="step"] b{color:var(--blue)}
+.navrow{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.navrow .hint{color:var(--muted);font-size:12.5px}
+.navbtns{display:flex;gap:8px}
+.btn{font:inherit;font-weight:600;font-size:13px;border-radius:9px;padding:8px 14px;cursor:pointer;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+.btn.primary{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn:disabled{opacity:.45;cursor:default}
+button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+@media (max-width:720px){.steps{grid-template-columns:repeat(5,minmax(120px,1fr));overflow-x:auto}}
+
+
+/* ===== agent desktop mock (fixed light palette) ===== */
+.stage{overflow-x:auto;border-radius:14px;border:1px solid var(--line);background:#fff}
+.stage-inner{position:relative}
+.screen{width:1600px;height:960px;transform-origin:0 0;position:absolute;top:0;left:0;background:#fff;color:#1F2430;font-family:"Lato",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:13.5px;line-height:1.45;overflow:hidden}
+.screen *{box-sizing:border-box}
+.screen svg{flex:none}
+.screen button{font-family:inherit}
+.m-top{height:64px;border-bottom:1px solid #E7E9EE;display:flex;align-items:center;gap:14px;padding:0 16px}
+.m-search{width:520px;height:40px;border:1px solid #C9CED8;border-radius:20px;display:flex;align-items:center;gap:10px;padding:0 16px;color:#80879A;font-size:14px}
+.m-call{margin-left:auto;height:48px;border:1.5px solid #1A56DB;border-radius:6px;display:flex;align-items:center;gap:18px;padding:0 8px 0 8px;color:#5B6275;min-width:510px}
+.m-call .who{display:flex;align-items:center;gap:8px;font-weight:700;color:#1F2430;font-size:14.5px;margin-right:auto}
+.m-call .timer{color:#1A56DB;font-variant-numeric:tabular-nums;font-size:13.5px}
+.m-call .end{width:32px;height:32px;border-radius:50%;background:#E02D3C;display:grid;place-items:center;color:#fff}
+.m-call.ring{border-color:#16A34A;animation:ring 1.4s ease-in-out infinite}
+.m-call.wrap{border-color:#E8793A}
+.m-call .accept{height:32px;border-radius:16px;background:#16A34A;color:#fff;border:0;display:flex;gap:6px;align-items:center;padding:0 14px;font-weight:700;cursor:pointer}
+@keyframes ring{50%{box-shadow:0 0 0 5px rgba(22,163,74,.18)}}
+@media (prefers-reduced-motion:reduce){.m-call.ring{animation:none}.skel{animation:none!important}}
+.m-ic{color:#5B6275;display:grid;place-items:center}
+.m-status{height:42px;border:1px solid #16A34A;background:#E9F7EF;border-radius:21px;display:flex;align-items:center;gap:8px;padding:0 14px;font-size:12.5px;min-width:136px}
+.m-status.wrap{border-color:#E8793A;background:#FFF3EA}
+.m-status b{display:block;font-weight:700;line-height:1.1}
+.m-status small{color:#5B6275;font-size:10.5px}
+.av{border-radius:50%;display:grid;place-items:center;font-weight:700;flex:none;position:relative;color:#1F2430}
+.m-body{display:flex;height:896px}
+.rail{width:64px;border-right:1px solid #E7E9EE;display:flex;flex-direction:column;align-items:center;gap:14px;padding:22px 0;color:#5B6275}
+.rail .ri{width:36px;height:36px;border-radius:8px;display:grid;place-items:center}
+.rail .ri.on{background:#E6EEFB;color:#1A56DB}
+.rail hr{width:32px;border:0;border-top:1px solid #E7E9EE;margin:4px 0}
+.rail .sp{flex:1}
+.work{flex:1;display:flex;flex-direction:column;min-width:0}
+.tabs{height:72px;border-bottom:1px solid #E7E9EE;display:flex;align-items:center;gap:0;padding:0 16px}
+.tab{height:56px;width:230px;display:flex;align-items:center;gap:10px;padding:0 12px;border-radius:6px}
+.tab.on{background:#DDF3E5}
+.tab .ti{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;color:#fff}
+.tab b{display:block;font-size:14px}
+.tab small{font-size:12px;color:#5B6275;display:flex;gap:6px;align-items:center}
+.tab .x{margin-left:auto;color:#5B6275}
+.tab + .tab{border-left:1px solid #E7E9EE;border-radius:0}
+.cols{flex:1;display:flex;min-height:0;background:#F7F8FA}
+.tickets{overflow:hidden;width:266px;background:#fff;border-right:1px solid #E7E9EE;display:flex;flex-direction:column}
+.tk-bar{display:flex;gap:8px;align-items:center;padding:16px;border-bottom:1px solid #E7E9EE}
+.ibtn{width:32px;height:32px;border:1px solid #C9CED8;border-radius:4px;display:grid;place-items:center;color:#3B4252;background:#fff}
+.ibtn.on{border-color:#1A56DB;color:#1A56DB;background:#F2F6FE}
+.dd{white-space:nowrap;height:32px;border:1px solid #C9CED8;border-radius:4px;display:flex;align-items:center;gap:6px;padding:0 10px;font-size:13px}
+.tk{padding:14px 16px;border-bottom:1px solid #E7E9EE;display:grid;grid-template-columns:34px 1fr;gap:0 8px}
+.tk.on{background:#E3EEFB}
+.tk .av{width:30px;height:30px;font-size:11px}
+.tk .av i{position:absolute;right:-3px;bottom:-3px;width:14px;height:14px;border-radius:50%;background:#fff;display:grid;place-items:center;color:#5B3FD1;border:1.5px solid #5B3FD1}
+.tk .nm{display:flex;justify-content:space-between;font-size:14.5px}
+.tk .nm small{color:#5B6275;font-size:12.5px}
+.tk .em{color:#5B6275;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tk .pv{color:#5B6275;font-size:12.5px;display:flex;gap:5px;align-items:center;line-height:1.35}
+.tk .tags{display:flex;gap:6px;align-items:center;margin-top:8px}
+.tg{white-space:nowrap;font-size:12px;padding:1px 6px;border-radius:3px}
+.tg.blue{color:#1A56DB;background:#fff}
+.tk.on .tg.blue{background:transparent}
+.tg.grey{background:#EDEFF3;color:#3B4252}
+.tk .tags .end{margin-left:auto;display:flex;gap:8px;color:#9AA1B0}
+.grp{padding:6px 16px;font-size:12px;color:#5B6275;border-bottom:1px solid #E7E9EE;background:#FAFBFC}
+.pnl{background:#fff;border:1px solid #E7E9EE;border-radius:6px;display:flex;flex-direction:column;overflow:hidden;min-height:0}
+.conv{flex:1;margin:16px 0 16px 16px;min-width:0}
+.nqp{width:400px;margin:16px 0 16px 16px}
+.acc{width:362px;margin:16px 16px 16px 16px;display:flex;flex-direction:column;gap:16px;min-height:0}
+.c-head{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid #E7E9EE}
+.c-head .av{width:32px;height:32px;font-size:11px;background:#BFE0FA}
+.c-head b{font-size:15px;display:flex;gap:6px;align-items:center}
+.c-head small{color:#5B6275;font-size:12.5px}
+.c-head .acts{margin-left:auto;display:flex;gap:8px}
+.tl{flex:1;overflow-y:auto;padding:16px 16px 8px;display:flex;flex-direction:column;gap:12px}
+.divider{display:flex;align-items:center;gap:10px;color:#3B4252;font-size:12px}
+.divider::before,.divider::after{content:"";flex:1;border-top:1px solid #D5D9E0}
+.divider span{border:1px solid #D5D9E0;border-radius:12px;padding:2px 10px;font-weight:700}
+.evt{text-align:center;font-style:italic;font-weight:700;font-size:12px;color:#3B4252;display:flex;gap:6px;justify-content:center;align-items:center}
+.callrow{white-space:nowrap;display:flex;align-items:center;gap:8px;font-size:12.5px;color:#3B4252}
+.callrow b{font-size:15px;color:#1F2430}
+.pill-g{background:#EDEFF3;border-radius:3px;padding:1px 6px;font-size:12px}
+.callwrap{display:grid;grid-template-columns:34px 1fr;gap:8px}
+.callwrap>.av{width:32px;height:32px;font-size:11px;background:#BFE0FA}
+.ccard{border:1.5px solid #16A34A;border-radius:6px;padding:14px 16px;display:flex;flex-direction:column;gap:10px;min-height:0}
+.ccard.ended{border-color:#C9CED8}
+.ccard.ring{border-color:#1A56DB}
+.cc-h{display:flex;align-items:center;gap:10px}
+.cc-h .ph{width:32px;height:32px;border-radius:50%;background:#E9F7EF;color:#16A34A;display:grid;place-items:center}
+.cc-h b{color:#16A34A;font-size:15px}
+.ccard.ended .cc-h b{color:#3B4252}.ccard.ended .cc-h .ph{background:#EDEFF3;color:#5B6275}
+.ccard.ring .cc-h b{color:#1A56DB}.ccard.ring .cc-h .ph{background:#E6EEFB;color:#1A56DB}
+.cc-h .duo{margin-left:auto;display:flex}
+.cc-h .duo .av{width:22px;height:22px;font-size:8.5px;border:1.5px solid #fff}
+.cc-h .duo .av+.av{margin-left:-7px}
+.lbl{font-size:11px;font-weight:700;letter-spacing:.03em;color:#1F2430;text-transform:uppercase}
+.trs{display:flex;flex-direction:column;gap:12px;max-height:470px;overflow-y:auto;padding-right:8px}
+.ln{display:grid;grid-template-columns:28px 1fr;gap:2px 8px}
+.ln .t{font-size:11px;color:#5B6275;padding-top:2px;font-variant-numeric:tabular-nums}
+.ln .w{font-weight:700;font-size:12.5px}
+.ln .x{grid-column:2;font-size:14.5px;color:#3B4252;line-height:1.5}
+.ln.new{animation:fade .35s ease-out}
+.ent{color:#3B1FB0;font-weight:700}
+.msk{background:#EDEFF3;border-radius:3px;padding:0 4px;letter-spacing:.12em;color:#5B6275}
+.hide{color:#1A56DB;font-weight:700;font-size:12.5px;display:flex;gap:6px;align-items:center}
+.reply{margin:10px 16px 16px;height:42px;border:1px solid #C9CED8;border-radius:6px;background:#F7F8FA;display:flex;align-items:center;gap:10px;padding:0 14px;font-size:14.5px;color:#1F2430}
+.nq-tabs{display:flex;align-items:center;gap:20px;padding:0 16px;border-bottom:1px solid #E7E9EE;height:60px}
+.nq-tabs>span{display:flex;gap:7px;align-items:center;height:100%;font-size:15px}
+.nq-tabs>span.on{box-shadow:inset 0 -3px 0 #1A56DB;font-weight:700}
+.nq-tabs .r{margin-left:auto;display:flex;gap:16px;color:#5B6275}
+.bdg{background:#E02D3C;color:#fff;font-size:9.5px;font-weight:900;border-radius:9px;padding:1px 4px;line-height:1.3}
+.feed{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:14px}
+.greet{font-size:15px}
+.greet b{font-weight:700}
+.sug{align-self:flex-start;border:1px solid #D5D9E0;border-radius:6px;padding:9px 12px 9px 10px;display:flex;gap:10px;align-items:center;background:#fff;cursor:default}
+.sug .q{width:22px;height:22px;border-radius:50%;background:#E3F5E9;display:grid;place-items:center;color:#16A34A;font-weight:900;font-size:12px}
+.sug b{display:block;font-size:13px}
+.sug small{font-size:12.5px;color:#3B4252}
+.sug.hot{border-color:#1A56DB;box-shadow:0 0 0 2px #E6EEFB}
+.sug .from{font-size:10.5px;font-weight:700;color:#1A56DB;margin-left:6px}
+.sugs{display:flex;flex-direction:column;gap:10px}
+.nq{display:flex;flex-direction:column;gap:6px}
+.nq.new{animation:fade .4s ease-out}
+@keyframes fade{from{opacity:.2;transform:translateY(4px)}}
+@media (prefers-reduced-motion:reduce){.nq.new,.ln.new{animation:none}}
+.nq-h{font-size:13px;color:#1F2430}
+.nq-h time{color:#5B6275;margin-left:4px}
+.cm{background:#F4F5F7;border-radius:4px;padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+.cm-t{display:flex;align-items:center;gap:10px}
+.cm-t i{font-weight:700;font-size:14.5px;color:#1F2430}
+.bd{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;letter-spacing:.04em;border-radius:3px;padding:2px 7px;text-transform:uppercase;font-style:normal}
+.bd.g{background:#E3F5E9;color:#15803D}
+.bd.b{background:#E6EEFB;color:#1A56DB}
+.bd.o{background:#FFF1E6;color:#C2410C}
+.bd.p{background:#EFEAFD;color:#5B3FD1}
+.bd.r{background:#FDECEC;color:#C8232F}
+.cm ul{margin:0;padding-left:18px;color:#80879A;font-size:14px;display:flex;flex-direction:column;gap:4px}
+.cm ul b{color:#3B4252}
+.cm a{color:#1A56DB;text-decoration:underline}
+.chk{display:flex;align-items:center;gap:8px;font-size:13.5px;color:#3B4252}
+.chk .d{width:18px;height:18px;border-radius:50%;display:grid;place-items:center;flex:none}
+.chk .d.ok{background:#E3F5E9;color:#15803D}.chk .d.na{background:#FFF1E6;color:#C2410C}
+.chk .v{margin-left:auto;color:#5B6275;font-size:12.5px}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:13px;margin:0}
+.kv dt{color:#5B6275}.kv dd{margin:0;text-align:right;font-weight:700;color:#1F2430;font-variant-numeric:tabular-nums}
+.row{display:flex;align-items:center;gap:8px}
+.btns{display:flex;gap:8px;margin-top:2px}
+.mb{height:34px;border-radius:4px;border:1px solid #C9CED8;background:#fff;color:#1F2430;font-weight:700;font-size:13px;padding:0 12px;display:flex;align-items:center;justify-content:center;gap:6px;cursor:pointer}
+.mb.pri{background:#1A56DB;border-color:#1A56DB;color:#fff;flex:1}
+.mb.done{background:#E3F5E9;border-color:#E3F5E9;color:#15803D;flex:1;cursor:default}
+.tones{display:flex;border:1px solid #D5D9E0;border-radius:4px;overflow:hidden;background:#fff}
+.tones button{flex:1;border:0;background:#fff;font-size:12.5px;padding:6px;color:#5B6275;cursor:pointer}
+.tones button+button{border-left:1px solid #D5D9E0}
+.tones button.on{background:#E6EEFB;color:#1A56DB;font-weight:700}
+.say{font-size:14px;color:#3B4252;background:#fff;border:1px solid #E7E9EE;border-radius:4px;padding:10px 12px}
+.say [data-tone]{display:none}.say [data-tone].on{display:block}
+.srcl{font-size:11px;font-weight:700;letter-spacing:.03em;color:#1F2430}
+.src{align-self:flex-start;border:1px solid #D5D9E0;border-radius:4px;padding:8px 12px;display:flex;gap:10px;align-items:center}
+.src .lg{font-weight:900;font-size:16px;letter-spacing:-.05em;color:#1F2430}
+.src b{font-size:12.5px;display:block}
+.src small{font-size:11px;color:#5B6275}
+.skel{display:flex;flex-direction:column;gap:8px;animation:pulse 1.6s ease-in-out infinite}
+.skel i{display:block;background:#F0F1F4;border-radius:4px}
+@keyframes pulse{50%{opacity:.5}}
+.ask{margin:0 16px;height:42px;border:1px solid #C9CED8;border-radius:4px;display:flex;align-items:center;padding:0 12px;color:#80879A;font-size:14.5px}
+.ask span{margin-left:auto;color:#9AA1B0}
+.disc{text-align:center;font-style:italic;color:#3B4252;font-size:11px;padding:12px 0 14px}
+.prof{padding:18px 16px;display:flex;flex-direction:row;gap:14px;align-items:flex-start}
+.prof .av{width:48px;height:48px;font-size:16px;background:#FCD9A8}
+.prof b{font-size:18px;display:flex;gap:6px;align-items:center}
+.prof .role{color:#3B4252;font-size:14.5px}
+.prof .tags{display:flex;gap:6px;margin-top:8px}
+.tg.y{background:#FCE7A6;color:#5C4400}.tg.gr{background:#DDF3E5;color:#15803D}.tg.pu{background:#EFEAFD;color:#5B3FD1}
+.prof .go{margin-left:auto;align-self:center;color:#3B4252}
+.ao{flex:1;padding:18px 16px;display:flex;flex-direction:column;gap:14px;overflow:hidden;position:relative}
+.ao-h{display:flex;align-items:center;gap:12px;font-weight:700;font-size:15px}
+.ao-h .t{width:34px;height:34px;border-radius:4px;background:#E6EEFB;color:#1A56DB;display:grid;place-items:center}
+.ao-h .c{margin-left:auto;color:#3B4252}
+.sec{display:flex;justify-content:space-between;align-items:center}
+.sec .lbl{font-size:11px}
+.sec a{color:#1A56DB;font-weight:700;font-size:12px}
+.accsel{border:1px solid #D5D9E0;border-radius:4px;padding:10px 14px;display:flex;align-items:center;gap:14px}
+.accsel.on{border:1.5px solid #1A56DB}
+.accsel b{white-space:nowrap;font-size:13px;display:flex;gap:6px;align-items:center}
+.accsel small{font-size:11.5px;color:#3B4252}
+.accsel .c{margin-left:auto;color:#3B4252}
+.toolbar{display:flex;gap:8px;position:relative}
+.toolbar .sb{flex:1;height:34px;border:1px solid #C9CED8;border-radius:3px;display:flex;align-items:center;gap:10px;padding:0 12px;color:#80879A;font-size:15px}
+.bal small{font-size:11.5px;color:#3B4252;display:block}
+.bal b{font-size:16px;font-weight:400}
+.txl{display:flex;flex-direction:column}
+.tx{display:grid;grid-template-columns:1fr auto;gap:0 10px;padding:10px 0;border-bottom:1px solid #E7E9EE}
+.tx:last-child{border-bottom:0}
+.tx .dt{display:flex;gap:6px;align-items:center;font-size:11.5px;color:#3B4252}
+.tx .nm{font-size:14.5px;display:flex;gap:8px;align-items:center;margin-top:2px}
+.tx .ds{font-size:14.5px;color:#1F2430}
+.tx .am{text-align:right;font-size:15px;align-self:start;padding-top:14px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tx .am small{display:block;font-size:11px;color:#3B4252}
+.tt{font-size:12px;padding:0 5px;border-radius:2px}
+.tt.deb{background:#EFEAFD;color:#5B3FD1}.tt.cred{background:#DDF3E5;color:#15803D}.tt.wd{background:#EFEAFD;color:#5B3FD1}.tt.hold{background:#FDECEC;color:#C8232F}
+.menu{position:absolute;top:40px;right:0;width:200px;background:#fff;border-radius:4px;box-shadow:0 6px 24px rgba(20,24,40,.18),0 0 0 1px rgba(20,24,40,.06);padding:6px 0;z-index:5}
+.menu .mh{font-size:12.5px;color:#5B6275;padding:6px 16px}
+.menu div.it{padding:10px 16px;font-size:14.5px;display:flex;gap:10px;align-items:center}
+.menu div.it.on{background:#EDEFF3}
+.menu hr{border:0;border-top:1px solid #E7E9EE;margin:4px 0}
+.menu .dot{width:14px;height:14px;border-radius:50%;border:3px solid currentColor}
+.party{display:flex;gap:10px;align-items:center;font-size:13px}
+.party .av{width:28px;height:28px;font-size:10.5px}
+.party b{display:block;font-size:13px}.party small{color:#5B6275;font-size:11.5px}
+.party .r{margin-left:auto;font-weight:700;font-variant-numeric:tabular-nums}
+.share{height:6px;border-radius:3px;background:#EDEFF3;overflow:hidden;display:flex}
+.share i{display:block;height:100%}
+/* ===== journey map ===== */
+.map-wrap{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:14px}
+.map-wrap h2{font-size:17px;margin:0;font-weight:700}
+.map-wrap p{margin:0;color:var(--muted);font-size:13px}
+.map-scroll{overflow-x:auto}
+.map{display:grid;grid-template-columns:120px repeat(5,minmax(170px,1fr));gap:6px;min-width:980px}
+.map .h{font-size:12px;font-weight:600;padding:8px 10px;border-radius:8px;background:var(--soft);cursor:pointer;border:1px solid transparent}
+.map .h small{display:block;color:var(--muted);font-weight:500;font-size:11px}
+.map .h.cur{border-color:var(--blue);background:var(--blue-soft);color:var(--blue-ink)}
+.map .lane{font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding:10px 4px}
+.map .c{font-size:12.5px;padding:9px 10px;border-radius:8px;border:1px solid var(--line);line-height:1.45}
+.map .c.cur{border-color:var(--blue)}
+.map .c.ai{background:var(--blue-soft);border-color:transparent}
+.map .c.ai.cur{border-color:var(--blue)}
+.foot{color:var(--muted);font-size:12px}
+
+</style>
+
+<link rel="stylesheet" href="nextiq-ui.css?v=2">
+<div class="shell">
+  <header class="intro">
+    <div>
+      <div class="eyebrow">NextIQ agent copilot · Financial services</div>
+      <h1>Contact centre journeys for retail banking</h1>
+      <p class="lede">Built on the NextIQ banking workspace: ticket list, call timeline, NextIQ panel and account overview. Choose a call type and step through it from screen pop to wrap-up. Buttons inside the screen, like <b>Mark as verified</b> or <b>Send via SMS</b>, move the call forward too.</p>
+    </div>
+  </header>
+
+  <section class="controls" aria-label="Journey controls">
+    <div class="seg" id="scn" role="group" aria-label="Call type"></div>
+    <div class="steps" id="steps"></div>
+    <div class="navrow">
+      <span class="hint" id="hint"></span>
+      <div class="navbtns">
+        <button class="btn" id="prev" type="button">Back</button>
+        <button class="btn primary" id="next" type="button">Next stage</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="stage" id="stage" aria-label="Agent desktop prototype">
+    <div class="stage-inner" id="stageInner"><div class="screen" id="screen"></div></div>
+  </section>
+
+  <section class="map-wrap" aria-label="Journey map">
+    <div>
+      <h2 id="mapTitle">Journey map</h2>
+      <p>What the customer does, what the agent does, how NextIQ helps, and which systems are involved at each stage. Click a column heading to jump to that stage.</p>
+    </div>
+    <div class="map-scroll"><div class="map" id="map"></div></div>
+  </section>
+  <p class="foot">ACME Corp, the customers and all account data here are fictional sample content for design review.</p>
+</div>
+
+<script>
+/* ---------- icons ---------- */
+var P={
+ search:'<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/>',
+ phone:'<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/>',
+ video:'<rect x="2" y="6" width="14" height="12" rx="2"/><path d="M16 10l6-4v12l-6-4z"/>',
+ mic:'<rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4"/>',
+ pause:'<path d="M9 5v14M15 5v14"/>',
+ keypad:'<circle cx="6" cy="6" r="1"/><circle cx="12" cy="6" r="1"/><circle cx="18" cy="6" r="1"/><circle cx="6" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="18" cy="12" r="1"/><circle cx="6" cy="18" r="1"/><circle cx="12" cy="18" r="1"/><circle cx="18" cy="18" r="1"/>',
+ rec:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.5" fill="currentColor"/>',
+ more:'<circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/>',
+ check:'<path d="M20 6L9 17l-5-5"/>',
+ chevR:'<path d="M9 18l6-6-6-6"/>', chevD:'<path d="M6 9l6 6 6-6"/>', chevL:'<path d="M15 18l-6-6 6-6"/>',
+ plus:'<path d="M12 5v14M5 12h14"/>', x:'<path d="M18 6L6 18M6 6l12 12"/>',
+ home:'<path d="M3 10l9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
+ inbox:'<path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5h13L22 12v6a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-6z"/>',
+ globe:'<circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/>',
+ users:'<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/>',
+ bell:'<path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/>',
+ card:'<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/>',
+ shield:'<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>',
+ bolt:'<path d="M13 2L3 14h9l-1 8 10-12h-9z" fill="currentColor" stroke="none"/>',
+ file:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/>',
+ up:'<path d="M12 19V5M5 12l7-7 7 7"/>',
+ clip:'<path d="M21.4 11l-9.2 9.2a6 6 0 0 1-8.5-8.5l9.2-9.2a4 4 0 0 1 5.7 5.7l-9.2 9.2a2 2 0 0 1-2.8-2.8l8.5-8.5"/>',
+ thumb:'<path d="M7 10v11H3V10zM7 10l4-8a3 3 0 0 1 3 3v4h6a2 2 0 0 1 2 2.3l-1.4 8A2 2 0 0 1 18.6 21H7"/>',
+ thumbd:'<path d="M17 14V3h4v11zM17 14l-4 8a3 3 0 0 1-3-3v-4H4a2 2 0 0 1-2-2.3l1.4-8A2 2 0 0 1 5.4 3H17"/>',
+ chat:'<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
+ reply:'<path d="M9 17l-5-5 5-5"/><path d="M20 18v-2a4 4 0 0 0-4-4H4"/>',
+ expand:'<path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>',
+ lock:'<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
+ menu:'<path d="M4 6h16M4 12h16M4 18h16"/>',
+ bank:'<path d="M3 21h18M5 21V10M19 21V10M9 21V10M15 21V10M2 10l10-6 10 6z"/>',
+ mail:'<rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/>',
+ smile:'<circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01"/>',
+ pen:'<path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>',
+ book:'<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5V21h16"/>',
+ clock:'<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',
+ alert:'<path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0zM12 9v4M12 17h.01"/>',
+ hand:'<path d="M18 11V6a2 2 0 0 0-4 0M14 10V4a2 2 0 0 0-4 0v2M10 10.5V6a2 2 0 0 0-4 0v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.9-6-2.4l-3.6-3.6a2 2 0 0 1 2.8-2.8L7 15"/>',
+ cal:'<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',
+ swap:'<path d="M17 1l4 4-4 4M3 11V9a4 4 0 0 1 4-4h14M7 23l-4-4 4-4M21 13v2a4 4 0 0 1-4 4H3"/>'
+};
+const I=(n,s=16,w=1.8)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[n]||''}</svg>`;
+const hl=s=>s.replace(/\[(o|p|b|g|m):([^\]]+)\]/g,'<span class="hl $1">$2</span>');
+
+
+Object.assign(P,{
+ filter:'<path d="M22 3H2l8 9.5V19l4 2v-8.5z"/>',
+ share:'<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/>',
+ refresh:'<path d="M23 4v6h-6M1 20v-6h6"/><path d="M3.5 9a9 9 0 0 1 14.9-3.4L23 10M1 14l4.6 4.4A9 9 0 0 0 20.5 15"/>',
+ sliders:'<path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/>',
+ full:'<path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3"/>',
+ heart:'<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/>',
+ eq:'<path d="M5 9h14M5 15h14"/>',
+ xc:'<circle cx="12" cy="12" r="10"/><path d="M15 9l-6 6M9 9l6 6"/>',
+ cc:'<circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/>',
+ clk:'<circle cx="12" cy="12" r="10"/><path d="M12 7v5l3 2"/>',
+ ext:'<path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/>',
+ collapse:'<path d="M4 4v16M20 12H8M13 7l-5 5 5 5"/>',
+ assign:'<circle cx="9" cy="6" r="3"/><path d="M5 21v-5l4-3 3 3 4-1M14 9l3 3"/>',
+ id:'<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="11" r="2.5"/><path d="M5.5 17a3.5 3.5 0 0 1 7 0M15 9h3M15 13h3"/>',
+ play:'<circle cx="12" cy="12" r="10"/><path d="M10 8l6 4-6 4z"/>',
+ list:'<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>'
+});
+Object.assign(P,{
+ pausec:'<circle cx="12" cy="12" r="9"/><path d="M10 9v6M14 9v6"/>',
+ morev:'<circle cx="12" cy="5" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="12" cy="19" r="1.3"/>',
+ phoned:'<g transform="rotate(135 12 12)">'+P.phone+'</g>',
+ rocket:'<path d="M5 15c-1.5 1.3-2 5-2 5s3.7-.5 5-2c.7-.8.7-2.1-.1-2.9a2.2 2.2 0 0 0-2.9-.1z"/><path d="M12 15l-3-3a22 22 0 0 1 2-4 12.9 12.9 0 0 1 11-6c0 2.7-.8 7.5-6 11a22 22 0 0 1-4 2z"/><path d="M9 12H4s.6-3 2-4c1.6-1.1 5 0 5 0M12 15v5s3-.6 4-2c1.1-1.6 0-5 0-5"/>',
+ plug:'<path d="M9 2v6M15 2v6M6 8h12v4a6 6 0 0 1-12 0zM12 18v4"/>',
+ gear:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',
+ help:'<circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/>',
+ contacts:'<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="11" r="2.5"/><path d="M5.5 17a3.5 3.5 0 0 1 7 0M15 9h3M15 13h3"/>',
+ stack:'<path d="M12 2l9 5-9 5-9-5z"/><path d="M3 12l9 5 9-5M3 17l9 5 9-5"/>',
+ caret:'<path d="M6 9l6 6 6-6"/>'
+});
+const nxLogoTile=()=>`<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5l12 14M18 5L6 19" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/><circle cx="18.6" cy="18.6" r="2.4" fill="#3BC8E7"/></svg>`;
+const nqLogo=(s=18)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#5B6CF0"/><circle cx="8" cy="9" r="6" fill="#F27BB6" opacity=".9"/><circle cx="16" cy="16" r="6.5" fill="#2F7BF5" opacity=".9"/><path d="M8.6 8.6l6.8 6.8M15.4 8.6l-6.8 6.8" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>`;
+const railHTML=()=>`<div class="rail"><div class="ri">${I('menu',19)}</div><div class="ri">${I('home',19)}</div><div class="ri">${I('contacts',19)}</div><hr><div class="ri on">${I('stack',19)}</div><div class="ri">${I('globe',19)}</div><div class="ri">${I('rocket',19)}</div><div class="ri">${I('smile',19)}</div><hr><div class="ri badge">${I('inbox',19)}<i>6</i></div><hr><div class="ri">${I('users',19)}</div><div class="ri">${I('plug',19)}</div><div class="ri">${I('more',19)}</div><div class="sp"></div><div class="ri">${I('gear',19)}</div><div class="ri">${I('help',19)}</div></div>`;
+const tabsHTML=(name,ticket,secs)=>`<div class="tabs">
+  <div class="tab on"><span class="ti" style="background:#0E9F5B">${I('phone',13,2.4)}</span><div><b>${name}</b><small>${ticket} <span class="chip g">${I('clk',11,2.4)} ${secs}</span></small></div><span class="x">${I('xc',17,1.6)}</span></div>
+  <div class="tab"><span class="ti" style="background:#F08A24">${I('mail',13,2.4)}</span><div><b>Jacob Jones</b><small>RKSI-6758 <span class="chip o">${I('clk',11,2.4)} 12m</span></small></div><span class="x">${I('xc',17,1.6)}</span></div>
+  <div class="tab"><span class="ti" style="background:#E5253B">${I('mail',13,2.4)}</span><div><b>Floyd Miles</b><small>RKSI-6612 <span class="chip r">${I('clk',11,2.4)} 39m</span></small></div><span class="x"><span class="nb">9+</span>${I('xc',17,1.6)}</span></div>
+</div>`;
+const avRail=(ini,bg)=>{const o=[['SN','#F8D7A8'],['MK','#BFD9F7'],['',''],['',''],['JB','#D6EFA8',1],['RP','#BFE0FA'],['',''],['JM','#F9C6CF'],['SN','#F8D7A8'],['MK','#C9B8F0'],['JM','#F9C6CF'],['SN','#F8D7A8']];
+ return `<div class="avrail"><span class="ibtn">${I('collapse',15)}</span><div class="a on" style="background:${bg}">${ini}<i class="call">${I('phone',8,2.6)}</i></div>${o.map(x=>x[0]?`<div class="a" style="background:${x[1]}">${x[0]}<i${x[2]?' class="call"':''}>${I(x[2]?'phone':'chat',8,2.6)}</i></div>`:`<div class="a ghost">${I('users',15,1.8)}<i>${I('chat',8,2.6)}</i></div>`).join('')}</div>`;};
+const collapsedCard=(t,ic)=>`<div class="collapsed"><span class="t">${I(ic,17)}</span>${t}<span class="c">${I('chevD',17)}</span></div>`;
+
+const ent=s=>s.replace(/\[m:([^\]]+)\]/g,'<span class="msk">$1</span>').replace(/\[[a-z]:([^\]]+)\]/g,'<span class="ent">$1</span>');
+const money=(n,sign)=>{const v=Math.abs(n).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});return (n<0?'- ':'')+'$'+v;};
+
+/* ---------- NextIQ blocks ---------- */
+const head=t=>`<div class="nq-h">NextIQ<time>${t}</time></div>`;
+const BD={mentioned:['g','cc','Mentioned'],suggested:['b','bolt','Suggested'],action:['p','bolt','Action'],verified:['g','shield','Verified'],verify:['o','shield','Verify first'],alert:['r','alert','Urgent'],knowledge:['b','book','Knowledge'],guard:['p','shield','Guardrail'],intent:['b','bolt','Intent']};
+const badge=k=>{const b=BD[k];return `<span class="bd ${b[0]}">${I(b[1],11,2.4)} ${b[2]}</span>`;};
+function cm(o){
+  return `<div class="nq">${head(o.time)}<div class="cm"><div class="cm-t"><i>${o.title}</i>${o.badge?badge(o.badge):''}</div>
+  ${o.bullets?`<ul>${o.bullets.map(b=>`<li>${b}</li>`).join('')}</ul>`:''}${o.body||''}${o.badge&&!o.nofb&&['suggested','action','knowledge'].indexOf(o.badge)>=0?`<div class="fb"><b>${I('thumb',15)}</b><b>${I('thumbd',15)}</b></div>`:''}</div>
+  ${o.source?`<div class="srcl">SOURCE</div><div class="src"><span class="lg">jh</span><div><b>Jack Henry &amp; Associates</b><small>Core banking · ${o.source}</small></div><span style="color:#5B6275">${I('ext',15)}</span></div>`:''}</div>`;
+}
+function verify(o,st){
+  const done=st>2;
+  return cm({time:o.time,title:'Verify caller before sharing account details',badge:done?'verified':'verify',body:`
+   ${o.items.map(([l,v,s])=>`<div class="chk"><span class="d ${s}">${s==='ok'?I('check',11,2.8):I('x',10,2.8)}</span>${l}<span class="v">${v}</span></div>`).join('')}
+   ${o.note?`<div class="row" style="font-size:12.5px;color:#5B6275">${I('lock',12)}<span>${o.note}</span></div>`:''}
+   <div class="btns">${done?`<span class="mb done">${I('check',14,2.6)} Caller verified</span>`:`<button class="mb">Send OTP</button><button class="mb pri" data-next>${I('check',14,2.6)} Mark as verified</button>`}</div>`});
+}
+let toneId=0;
+function say(o,st,doneAt){
+  const id='t'+(toneId++),said=st>=doneAt,n=['Professional','Empathetic','Concise'];
+  return cm({time:o.time,title:'Suggested response',badge:'suggested',nofb:1,body:`
+   <div class="tones" data-group="${id}">${n.map((x,i)=>`<button type="button" data-i="${i}" class="${i===o.def?'on':''}">${x}</button>`).join('')}</div>
+   <div class="say ${said?'struck':''}" data-group="${id}">${o.tones.map((t,i)=>`<div data-tone="${i}" class="${i===o.def?'on':''}">${t}</div>`).join('')}</div>
+   <div class="btns row2"><span class="fbi"><b>${I('thumb',15)}</b><b>${I('thumbd',15)}</b></span>${said?`<span class="mb mentioned">${I('check',14,2.6)} Mentioned</span>`:`<button class="mb pri" data-next>${I('check',14,2.6)} Mark as said to caller</button><button class="mb caret" type="button" aria-label="More options">${I('caret',15,2.4)}</button>`}</div>`});
+}
+function act(o,st,doneAt){
+  const done=st>=doneAt;
+  return cm({time:o.time,title:o.title,badge:o.badge||'action',source:o.source,body:`${o.body||''}
+   <div class="btns">${done?`<span class="mb done">${I('check',14,2.6)} ${o.doneText}</span>`:`<button class="mb">${o.secondary}</button><button class="mb pri" data-next>${o.primary}</button>`}</div>`});
+}
+function wrapup(o){
+  return cm({time:o.time,title:'Call summary · ready for CRM',badge:'suggested',body:`
+   <div style="font-size:14px;color:#3B4252">${o.summary}</div>
+   <dl class="kv"><dt>Disposition</dt><dd>${o.disp}</dd><dt>Reference</dt><dd>${o.ref}</dd><dt>Sentiment</dt><dd>${o.sent}</dd><dt>First-call resolution</dt><dd style="color:#15803D">${o.fcr}</dd></dl>
+   <div class="lbl" style="font-size:10.5px;color:#5B6275">Follow-ups created</div>
+   ${o.follow.map(f=>`<div class="chk"><span class="d ok">${I('check',11,2.8)}</span>${f}</div>`).join('')}
+   <div class="btns"><button class="mb">Edit summary</button><button class="mb pri" type="button">Save to ticket &amp; close</button></div>`});
+}
+const kv=rows=>`<dl class="kv">${rows.map(r=>`<dt>${r[0]}</dt><dd${r[2]?` style="color:${r[2]}"`:''}>${r[1]}</dd>`).join('')}</dl>`;
+const SUGS=[['Check balance','What is my current account balance?'],['Transaction history','Can you provide the last 10 transactions?'],['Joint account','Can I add someone to my account?'],['Nominee / beneficiary','Who is the beneficiary on my account?'],['Lost/stolen card','Can you help me report a lost or stolen card?'],['Update contact details','Can I update my contact information?']];
+function greet(hot,st){
+  return `<div class="nq"><div class="greet">Hey <b>Cindy</b>! What do you need help with?</div>
+  <div class="sugs">${SUGS.map(([t,q])=>`<div class="sug ${t===hot?'hot':''}"><span class="q">?</span><div><b>${t}${t===hot?'<span class="from">PREDICTED FROM IVR</span>':''}</b><small>${q}</small></div></div>`).join('')}</div></div>`;
+}
+
+/* ---------- right-panel blocks ---------- */
+const TI={x:['xc','#E02D3C'],ok:['cc','#16A34A'],p:['clk','#E8793A']};
+const tt={Debit:'deb',Credit:'cred',Withdrawal:'wd',Blocked:'hold',Declined:'hold'};
+function txList(rows){
+  return `<div class="txl">${rows.map(r=>{const [s,date,name,type,desc,amt,bal]=r;const ic=TI[s];
+   return `<div class="tx"><div><div class="dt"><span style="color:${ic[1]}">${I(ic[0],14)}</span>${date}</div><div class="nm">${name} <span class="tt ${tt[type]}">${type}</span></div><div class="ds">${desc}</div></div>
+   <div class="am" style="color:${amt<0?'#E0452F':'#1A56DB'}">${money(amt)}<small>${money(bal)}</small></div></div>`;}).join('')}</div>`;
+}
+const accsel=(name,num,on,extra)=>`<div class="accsel ${on?'on':''}"><span style="color:#3B4252">${I('bank',22,1.5)}</span><div><b>${name}${extra||''}</b><small>Account number&nbsp; ${num}</small></div><span class="c">${I(on?'chevD':'chevR',17)}</span></div>`;
+const menuShare=()=>`<div class="menu"><div class="mh">Share via…</div>${[['Text message','#5B3FD1',1],['Live chat','#5B3FD1'],['Email','#5B3FD1'],['WhatsApp','#16A34A']].map(m=>`<div class="it ${m[2]?'on':''}"><span class="dot" style="color:${m[1]}"></span>${m[0]}</div>`).join('')}<hr><div class="it"><span class="dot" style="color:#E8793A"></span>Internal note</div></div>`;
+const menuDate=(sel)=>`<div class="menu" style="right:48px;width:176px">${['Today','Last 3 days','Last 7 days','This month','Last month','Custom date range'].map(x=>`<div class="it ${x===sel?'on':''}">${x}</div>`).join('')}</div>`;
+function overview(o){
+  return `<div class="pnl ao"><div class="ao-h"><span class="t">${I('bank',17)}</span>Account overview<span class="c">${I('chevD',17)}</span></div>
+   <div class="sec"><span class="lbl">Accounts summary</span><span style="color:#5B6275">${I('refresh',15)}</span></div>
+   ${o.accounts}
+   ${o.extra||''}
+   <div class="sec"><span class="lbl">${o.txTitle||'Transactions'}</span><a>Show account details</a></div>
+   <div class="toolbar"><div class="sb">${I('search',17)} Search</div><span class="ibtn ${o.menu==='date'?'on':''}" style="width:34px;height:34px">${I('cal',16)}</span><span class="ibtn" style="width:34px;height:34px">${I('filter',15)}</span><span class="ibtn ${o.menu==='share'?'on':''}" style="width:34px;height:34px">${I('share',15)}</span>
+     ${o.menu==='share'?menuShare():o.menu==='date'?menuDate(o.menuSel):''}</div>
+   <div class="bal"><small>Current balance</small><b>${o.balance}</b></div>
+   ${txList(o.tx)}</div>`;
+}
+const party=(ini,bg,name,sub,right)=>`<div class="party"><div class="av" style="background:${bg}">${ini}</div><div><b>${name}</b><small>${sub}</small></div><span class="r">${right||''}</span></div>`;
+
+/* ---------- stages ---------- */
+const STAGES=[
+ {k:'Screen pop',d:'Call routed, customer matched'},
+ {k:'Verify',d:'Identity before any data'},
+ {k:'Understand',d:'Intent and account context'},
+ {k:'Resolve',d:'Action taken in-call'},
+ {k:'Wrap-up',d:'Summary, disposition, ticket'}
+];
+const AGENT='Cindy Applesworth';
+const TIMERS=['00:00','00:48','01:52','03:34','05:23'];
+const CALLMM=['','0:48','1:52','3:34','5:23'];
+
+/* ---------- scenarios ---------- */
+const S={
+status:{
+ label:'Account status', hot:'Transaction history', ticket:'RKSI-6420', team:'Retail Banking Team', ivr:'Accounts',
+ cust:{name:'Melissa Murphy',ini:'MM',bg:'#FCD9A8',email:'melissa.murphy@acme.com',role:'General Manager at ACME Corp',tags:[['Checking account','y'],['Business account','pu']]},
+ tx:[
+  {s:2,w:'a',t:'0:00',x:'Thank you for calling, this is Cindy. Who am I speaking with today?'},
+  {s:2,w:'c',t:'0:04',x:'Hi Cindy, it\'s Melissa Murphy.'},
+  {s:2,w:'a',t:'0:07',x:'Thanks, Melissa. Before I open your accounts, could you confirm your date of birth and the last four digits of your Social Security number?'},
+  {s:2,w:'c',t:'0:16',x:'[p:April 3rd, 1984], and it\'s [m:••••].'},
+  {s:3,w:'c',t:'0:48',x:'Could you please provide the [b:transaction history for the past month] on my [b:primary account]?'},
+  {s:3,w:'a',t:'0:55',x:'I\'ll go ahead and open your primary account overview. This will take a moment.'},
+  {s:3,w:'a',t:'1:12',x:'Thank you for being patient. I\'ve pulled the last 30 days of transactions for your primary account and generated a PDF. Would you like it by SMS or at your registered email address?'},
+  {s:4,w:'c',t:'1:52',x:'[b:Send via SMS].'},
+  {s:4,w:'a',t:'1:58',x:'Done, it\'s on its way to the number ending [m:0116].'},
+  {s:4,w:'c',t:'2:06',x:'Thanks. Can you also check [b:account number 9767899080]? A [b:vendor payment bounced] this morning.'},
+  {s:4,w:'a',t:'2:20',x:'I see it. The business account is marked [b:dormant] because there\'s been no activity you started in over twelve months, so outgoing payments are held. Now that you\'re verified, I can reactivate it on this call.'},
+  {s:4,w:'c',t:'2:48',x:'Yes, please do that.'},
+  {s:5,w:'a',t:'3:20',x:'It\'s active again. You can resend the vendor payment now. Is there anything else I can help with?'},
+  {s:5,w:'c',t:'3:28',x:'No, that\'s everything. Thank you!'}
+ ],
+ feed:[
+  {s:1,f:st=>greet('Transaction history',st)},
+  {s:1,f:st=>cm({time:'3:15 pm',title:'Incoming call · customer matched',badge:'intent',bullets:['Caller ID matches <b>Melissa Murphy</b>, 2 accounts','IVR path: Accounts › Transaction history','<b>Business account ••9080 is dormant.</b> A payment was declined today at 9:12 am'],body:st===1?`<div class="btns"><button class="mb pri" data-next>${I('phone',14)} Accept call</button></div>`:''})},
+  {s:2,f:st=>verify({time:'3:15 pm',items:[['Caller ID matches registered mobile','(316) ••• 0116','ok'],['Voice biometrics','94% match','ok'],['Date of birth','04/03/1984','ok'],['SSN last 4','matched','ok']],note:'SSN digits are masked in the recording and transcript.'},st)},
+  {s:3,f:st=>cm({time:'3:16 pm',title:'Communicated on the call',badge:'mentioned',bullets:['I\'ll open your primary account overview','This may take a moment']})},
+  {s:3,f:st=>act({time:'3:16 pm',title:'Transaction history · last month',badge:'action',source:'www.jackhenry.com',body:kv([['Account','Primary ••8990'],['Period','Aug 27 – Sep 26, 2026'],['Transactions','32'],['File','PDF, 2 pages']])+`<div style="font-size:14px;color:#3B4252">The PDF is ready: <a style="color:#1A56DB;text-decoration:underline">statement-8990-sep.pdf</a></div>`,primary:`${I('share',14)} Send via SMS`,secondary:'Email',doneText:'Sent via SMS · 3:17 pm'},st,4)},
+  {s:3,f:st=>say({time:'3:16 pm',def:0,tones:['I\'ve retrieved the last 30 days of transactions for your primary account and generated a PDF. Would you like me to send it by SMS or to your registered email address?','Thanks for waiting, Melissa. Your last month of transactions is ready as a PDF. Should I text it to you, or would email be easier?','Your 30-day history is ready as a PDF. SMS or email?']},st,4)},
+  {s:4,f:st=>cm({time:'3:17 pm',title:'Communicated on the call',badge:'mentioned',bullets:['Thank you for being patient.','I\'ve retrieved the last 30 days of transactions for your primary account.','Would you like me to send it by SMS or to your registered email address as well?']})},
+  {s:4,f:st=>act({time:'3:18 pm',title:'Business account ••9080 is dormant',badge:'intent',source:'Account status',body:kv([['Status','Dormant','#C2410C'],['Last customer activity','Aug 14, 2025'],['Declined today','ACH to Northline Supply · $4,200.00'],['Current balance','$14,380.62'],['Rule','12 months without activity']])+`<div class="row" style="font-size:12.5px;color:#5B6275">${I('book',13)}<span>Reactivate after full verification. No fee. Payments release right away.</span></div>`,primary:'Reactivate account',secondary:'Open service request',doneText:'Reactivated · SR-40771'},st,5)},
+  {s:5,f:st=>wrapup({time:'3:20 pm',summary:'Melissa asked for last month\'s transaction history on Primary ••8990. Generated a 32-transaction PDF and sent it by SMS. She also asked about business account ••9080: an ACH payment was declined because the account was dormant (no activity since Aug 2025). Reactivated after verification; she will resend the payment.',disp:'Accounts · History + reactivation',ref:'RKSI-6420 · SR-40771',sent:'Neutral → Positive',fcr:'Yes',follow:['Text a reactivation confirmation to ••0116','Alert if the vendor payment fails again within 24 h']})}
+ ],
+ right:st=>overview({
+   accounts:accsel('Primary account details','8097678990',st<4)+accsel('Business account details','9767899080',st>=4,st>=5?' <span class="tt cred">Active</span>':' <span class="tt hold">Dormant</span>'),
+   menu:st===3?'date':st===4?'share':'', menuSel:'Last month',
+   balance:'$2,525.00',
+   tx:[['x','Sep 25, 2026','Whole Foods','Debit','Weekly groceries',-86.40,2525.00],['ok','Sep 22, 2026','PG&E','Debit','Electricity bill',-142.18,2611.40],['p','Sep 18, 2026','Starbucks','Debit','Coffee + croissant',-12.75,2753.58],['ok','Sep 15, 2026','Uber','Debit','Trip downtown',-18.20,2766.33],['ok','Sep 12, 2026','ATM','Withdrawal','Toronto',-100.00,2784.53]]}),
+ map:[
+  ['Chooses Accounts in the IVR.','Sees the ticket arrive with the customer matched.','Predicts "Transaction history" and flags the dormant business account.','IVR, CTI, core banking flags'],
+  ['Gives date of birth and last 4 of SSN.','Asks the verification questions.','Voice biometrics runs silently; SSN digits masked.','Voice biometrics, CRM, redaction'],
+  ['Asks for last month\'s transactions.','Opens the account overview with the date filter set to last month.','Tracks what was said, builds the PDF and suggests a reply.','Jack Henry core, document service'],
+  ['Picks SMS, then asks about the bounced payment.','Sends the PDF, then reactivates the business account.','Share menu opens on Text message; dormant-account card with the declined payment and the rule.','SMS gateway, account servicing'],
+  ['Confirms nothing else.','Saves the summary to the ticket.','Drafts summary, disposition and follow-ups.','Ticketing, CRM, QA analytics']
+ ]
+},
+joint:{
+ label:'Joint account', hot:'Joint account', ticket:'RKSI-4471', team:'Deposit Services Team', ivr:'Joint accounts',
+ cust:{name:'Marvin McKinney',ini:'MK',bg:'#C7E6D4',email:'marvin.mckinney@acme.com',role:'Operations Director at ACME Corp',tags:[['Savings account','y'],['Individual','pu']]},
+ tx:[
+  {s:2,w:'a',t:'0:00',x:'Thank you for calling, this is Cindy. Who am I speaking with?'},
+  {s:2,w:'c',t:'0:03',x:'Hi, Marvin McKinney. I want to ask about making my savings a [b:joint account].'},
+  {s:2,w:'a',t:'0:10',x:'Happy to help. First, can you confirm your date of birth and the ZIP code on the account?'},
+  {s:2,w:'c',t:'0:17',x:'[p:November 12th, 1976], ZIP [p:67202].'},
+  {s:3,w:'c',t:'0:48',x:'I\'d like to [b:add my wife Rosa] to my savings. If something happens to me, [b:can she get to the money without probate]? And is it all insured?'},
+  {s:3,w:'a',t:'1:05',x:'Good questions. As a joint account with right of survivorship, the funds pass to Rosa directly. For insurance, joint accounts are covered up to [b:$250,000 per co-owner], so with two owners this account would be covered up to $500,000.'},
+  {s:4,w:'c',t:'1:52',x:'Great. What does [b:Rosa need to do]? She\'s at work right now.'},
+  {s:4,w:'a',t:'2:00',x:'I\'ll text her a secure link to verify her ID and sign. Once she\'s done and you sign too, she\'s added. Usually the same day.'},
+  {s:4,w:'c',t:'2:12',x:'Perfect, her number is the one on file as my [b:emergency contact].'},
+  {s:5,w:'a',t:'2:30',x:'I\'ve sent the links to both of you. You\'ll get a text once Rosa is added. Anything else today?'},
+  {s:5,w:'c',t:'2:36',x:'That\'s it, thanks Cindy.'}
+ ],
+ feed:[
+  {s:1,f:st=>greet('Joint account',st)},
+  {s:1,f:st=>cm({time:'4:02 pm',title:'Incoming call · customer matched',badge:'intent',bullets:['Caller ID matches <b>Marvin McKinney</b>','IVR path: Accounts › Joint accounts','Individual savings ••4471 holds <b>$312,400.00</b>'],body:st===1?`<div class="btns"><button class="mb pri" data-next>${I('phone',14)} Accept call</button></div>`:''})},
+  {s:2,f:st=>verify({time:'4:02 pm',items:[['Caller ID matches registered mobile','(316) ••• 0116','ok'],['Voice biometrics','Not enrolled','na'],['Date of birth','11/12/1976','ok'],['ZIP code','67202','ok']],note:'Voice biometrics not enrolled. Offer enrolment at wrap-up.'},st)},
+  {s:3,f:st=>cm({time:'4:03 pm',title:'Add joint owner · what applies',badge:'knowledge',bullets:['Ownership: <b>Joint with right of survivorship</b>. Funds pass to the surviving owner without probate','Either owner can transact alone','Deposit insurance: <b>$250,000 per co-owner</b> for joint accounts'],source:'Deposit policy DP-12'})},
+  {s:3,f:st=>cm({time:'4:03 pm',title:'Coverage check',badge:'intent',body:`${kv([['Balance','$312,400.00'],['Covered today (individual)','$250,000.00'],['Above the limit','$62,400.00','#C2410C'],['Covered as joint (2 owners)','Up to $500,000.00','#15803D']])}`})},
+  {s:3,f:st=>say({time:'4:04 pm',def:1,tones:['As a joint account with right of survivorship, the funds pass to Rosa directly. Joint accounts are insured up to $250,000 per co-owner, so this account would be covered up to $500,000.','That\'s a thoughtful step. With Rosa as joint owner, the money goes straight to her if anything happens, without probate. It also raises your insurance coverage to $500,000, which covers your full balance.','Joint with survivorship: funds go straight to Rosa. Coverage rises to $500,000, covering your whole balance.']},st,4)},
+  {s:4,f:st=>act({time:'4:05 pm',title:'Add joint owner · Savings ••4471',badge:'action',body:`${party('RM','#FBD5E0','Rosa McKinney','New owner · ID check + e-sign',st>=5?'<span class="tt deb">Link sent</span>':'')}${party('MK','#C7E6D4','Marvin McKinney','Current owner · e-sign',st>=5?'<span class="tt deb">Link sent</span>':'')}<div class="row" style="font-size:12.5px;color:#5B6275">${I('lock',12)}<span>Rosa's ID is checked through the link. Don't take her SSN on this call.</span></div>`,primary:`${I('share',14)} Send links to both`,secondary:'Branch visit instead',doneText:'Links sent · SR-40802'},st,5)},
+  {s:4,f:st=>cm({time:'4:05 pm',title:'Communicated on the call',badge:'mentioned',bullets:['Joint with right of survivorship','$250,000 per co-owner','Secure link for ID check and signature']})},
+  {s:5,f:st=>wrapup({time:'4:06 pm',summary:'Marvin asked to add his wife Rosa as a joint owner on savings ••4471 ($312,400). Explained right of survivorship and that coverage rises from $250,000 to $500,000 with two owners. Sent ID-check and e-sign links to Rosa and e-sign to Marvin.',disp:'Deposits · Add joint owner',ref:'RKSI-4471 · SR-40802',sent:'Neutral → Positive',fcr:'Yes, pending signatures',follow:['Remind Rosa after 24 h if not signed','Offer voice-biometrics enrolment by SMS']})}
+ ],
+ right:st=>overview({
+   accounts:accsel('Savings account details','3301844471',true),
+   extra:`<div class="sec"><span class="lbl">Account owners</span><a>${st>=5?'1 pending':'Individual'}</a></div>
+     ${party('MK','#C7E6D4','Marvin McKinney','Primary owner','100%')}
+     ${st>=4?party('RM','#FBD5E0','Rosa McKinney',st>=5?'Joint owner · awaiting signatures':'Proposed joint owner',''):''}`,
+   balance:'$312,400.00', txTitle:'Recent activity',
+   tx:[['ok','Sep 20, 2026','Interest','Credit','Monthly interest',1028.40,312400.00],['ok','Sep 02, 2026','Transfer in','Credit','From checking ••2190',5000.00,311371.60],['ok','Aug 15, 2026','Transfer out','Debit','To checking ••2190',-2500.00,306371.60]]}),
+ map:[
+  ['Chooses Joint accounts in the IVR.','Sees an individual account with a large balance.','Predicts the joint-account question and shows the balance.','IVR, CTI, core banking'],
+  ['Gives DOB and ZIP.','Verifies with knowledge questions.','Falls back from voice biometrics, which isn\'t enrolled.','Authentication service'],
+  ['Asks about survivorship and insurance.','Explains ownership and coverage.','Policy card and coverage maths: $62,400 is uninsured today.','Deposit policy, core banking'],
+  ['Asks what Rosa needs to do.','Sends ID-check and e-sign links.','Pre-filled request with status for each owner; guardrail on collecting SSN.','Identity checks, e-sign, SMS'],
+  ['Wraps up.','Saves the summary.','Schedules a signature reminder.','Ticketing, notifications']
+ ]
+},
+nominee:{
+ label:'Nominee / beneficiary', hot:'Nominee / beneficiary', ticket:'RKSI-2231', team:'Deposit Services Team', ivr:'Beneficiaries',
+ cust:{name:'Jerome Bell',ini:'JB',bg:'#D8E6A8',email:'jerome.bell@acme.corp',role:'Finance Lead at ACME Corp',tags:[['Savings account','y'],['CD','gr']]},
+ tx:[
+  {s:2,w:'a',t:'0:00',x:'Thank you for calling, this is Cindy. May I have your name?'},
+  {s:2,w:'c',t:'0:03',x:'Jerome Bell. I want to check [b:who my nominee is] on my accounts.'},
+  {s:2,w:'a',t:'0:09',x:'Sure, Jerome. I\'ve sent a one-time code to your phone. Can you read it with your date of birth?'},
+  {s:2,w:'c',t:'0:18',x:'[p:June 30th, 1986], and the code is [m:••••••].'},
+  {s:3,w:'a',t:'0:48',x:'Thanks, you\'re verified. Your [b:savings] and your [b:CD] both name your mother, [b:Lorraine Bell], as payable-on-death beneficiary at [b:100%].'},
+  {s:3,w:'c',t:'1:02',x:'Right. I got married in June, so I want to [b:add my wife Aisha]. [b:Can I split it]?'},
+  {s:4,w:'a',t:'1:52',x:'Yes, you can name several beneficiaries with a percentage each. What split would you like?'},
+  {s:4,w:'c',t:'2:00',x:'[b:Sixty percent to Aisha], [b:forty to my mom], on [b:both accounts].'},
+  {s:4,w:'a',t:'2:10',x:'I\'ve filled that in. You\'ll get a code to confirm the change.'},
+  {s:5,w:'c',t:'2:40',x:'Code entered. Thanks, that was quick.'}
+ ],
+ feed:[
+  {s:1,f:st=>greet('Nominee / beneficiary',st)},
+  {s:1,f:st=>cm({time:'4:30 pm',title:'Incoming call · customer matched',badge:'intent',bullets:['Caller ID matches <b>Jerome Bell</b>','IVR path: Accounts › Beneficiaries','Marital status changed to <b>Married</b> in June. Beneficiaries not reviewed since'],body:st===1?`<div class="btns"><button class="mb pri" data-next>${I('phone',14)} Accept call</button></div>`:''})},
+  {s:2,f:st=>verify({time:'4:30 pm',items:[['Caller ID matches registered mobile','(415) ••• 2231','ok'],['Voice biometrics','91% match','ok'],['Date of birth','06/30/1986','ok'],['One-time code','entered','ok']],note:'Code digits are masked in the recording and transcript.'},st)},
+  {s:3,f:st=>cm({time:'4:31 pm',title:'Beneficiaries on file',badge:'intent',source:'Beneficiary records',body:`${party('LB','#E7D6F7','Lorraine Bell','Mother · Savings ••2231','100%')}${party('LB','#E7D6F7','Lorraine Bell','Mother · CD ••7702','100%')}<div class="row" style="font-size:12.5px;color:#C2410C">${I('alert',13)}<span>Checking ••0412 has no beneficiary.</span></div>`})},
+  {s:3,f:st=>cm({time:'4:31 pm',title:'Share names and relationship only',badge:'guard',bullets:['Don\'t read out the beneficiary\'s address, SSN or date of birth']})},
+  {s:3,f:st=>say({time:'4:32 pm',def:1,tones:['You can name several payable-on-death beneficiaries with a percentage each, as long as they add up to 100%. I can update both accounts now.','Congratulations on the wedding! You can add Aisha and keep your mother too. Just tell me the split and I\'ll update both accounts now.','Yes, several beneficiaries with a percentage each. What split?']},st,4)},
+  {s:4,f:st=>act({time:'4:33 pm',title:'Update beneficiaries · 2 accounts',badge:'action',body:`${party('AB','#FBD5E0','Aisha Bell','Spouse','60%')}${party('LB','#E7D6F7','Lorraine Bell','Mother','40%')}<div class="share"><i style="width:60%;background:#1A56DB"></i><i style="width:40%;background:#A9C1F5"></i></div>
+    <div class="row" style="font-size:12.5px;color:#15803D">${I('cc',13)}<span>Shares total 100% · applies to Savings ••2231 and CD ••7702</span></div>
+    <div class="row" style="font-size:12.5px;color:#C2410C">${I('alert',13)}<span>Offer to add a beneficiary to checking ••0412 too.</span></div>`,primary:`${I('lock',14)} Send code to confirm`,secondary:'Edit shares',doneText:'Updated · SR-40839'},st,5)},
+  {s:5,f:st=>wrapup({time:'4:34 pm',summary:'Jerome asked who his beneficiary is. Savings ••2231 and CD ••7702 named his mother at 100%. Updated both to Aisha Bell (spouse) 60% and Lorraine Bell (mother) 40%, confirmed by one-time code. Checking ••0412 still has no beneficiary; he\'ll decide later.',disp:'Deposits · Beneficiary update',ref:'RKSI-2231 · SR-40839',sent:'Neutral → Positive',fcr:'Yes',follow:['Email beneficiary confirmation letter','Reminder in 7 days: beneficiary for checking ••0412']})}
+ ],
+ right:st=>overview({
+   accounts:accsel('Savings account details','5521902231',true)+accsel('Certificate of deposit','5521907702',false),
+   extra:`<div class="sec"><span class="lbl">Beneficiaries (payable on death)</span><a>Edit</a></div>
+     ${st>=5?party('AB','#FBD5E0','Aisha Bell','Spouse · added today','60%')+party('LB','#E7D6F7','Lorraine Bell','Mother · since 2014','40%')+'<div class="share"><i style="width:60%;background:#1A56DB"></i><i style="width:40%;background:#A9C1F5"></i></div>'
+            :party('LB','#E7D6F7','Lorraine Bell','Mother · since 2014','100%')+'<div class="share"><i style="width:100%;background:#A9C1F5"></i></div>'}`,
+   balance:'$48,200.00', txTitle:'Recent activity',
+   tx:[['ok','Sep 20, 2026','Interest','Credit','Monthly interest',142.60,48200.00],['ok','Sep 01, 2026','ACME Corp','Credit','Savings transfer',1500.00,48057.40],['ok','Aug 18, 2026','Transfer out','Debit','To checking ••0412',-800.00,46557.40]]}),
+ map:[
+  ['Chooses Beneficiaries in the IVR.','Sees the June marital-status change.','Links the life event to a likely beneficiary review.','IVR, CRM profile history'],
+  ['Reads the code and DOB.','Sends the code and verifies.','Masks the code digits.','OTP service, voice biometrics'],
+  ['Asks who the nominee is; wants to add his wife.','Reads beneficiaries for each account.','Shows every account, spots the checking gap, adds a privacy guardrail.','Beneficiary records, Jack Henry core'],
+  ['Gives the 60/40 split.','Confirms the pre-filled form.','Builds the form from what was said; checks the total is 100%.','Account servicing, OTP'],
+  ['Enters the code.','Saves the summary.','Schedules the checking-account reminder.','Ticketing, letters']
+ ]
+},
+card:{
+ label:'Lost card & FAQs', hot:'Lost/stolen card', ticket:'RKSI-8830', team:'Cards & Fraud Team', ivr:'Cards',
+ cust:{name:'Savannah Nguyen',ini:'SN',bg:'#D8E6A8',email:'savannah.ng@acme.corp',role:'Product Designer at ACME Corp',tags:[['Checking account','y'],['Debit card','gr']]},
+ tx:[
+  {s:2,w:'a',t:'0:00',x:'Thank you for calling, this is Cindy. Who am I speaking with?'},
+  {s:2,w:'c',t:'0:03',x:'Hi, Savannah Nguyen. I think I [b:lost my debit card] at the mall about [b:an hour ago].'},
+  {s:2,w:'a',t:'0:09',x:'I\'m sorry to hear that. Let\'s lock it down quickly. Can you confirm your date of birth and ZIP code?'},
+  {s:2,w:'c',t:'0:16',x:'[p:March 17th, 1995], ZIP [p:94107].'},
+  {s:3,w:'a',t:'0:48',x:'Thank you, you\'re verified. I\'m blocking the card ending [m:8830] now.'},
+  {s:3,w:'c',t:'0:53',x:'Thanks. [b:Were there any charges after 2 pm]?'},
+  {s:3,w:'a',t:'0:58',x:'No. The last one was at 1:42 pm, $6.40 at Blue Bottle Coffee. There\'s also a declined attempt at 2:31 pm online, which the block stopped.'},
+  {s:4,w:'c',t:'1:52',x:'Oh wow. [b:How much is a replacement] and [b:when will it arrive]? And I need a [b:bank statement for my mortgage application].'},
+  {s:4,w:'a',t:'2:04',x:'Standard replacement is free and takes 7 to 10 business days, or $25 for 2-day delivery. Your digital card is already in your wallet app. I\'ll email you the last two statements now.'},
+  {s:4,w:'c',t:'2:22',x:'Standard is fine. Thanks!'},
+  {s:5,w:'a',t:'2:40',x:'All done. New card is on its way, statements are in your inbox, and I\'ve opened a claim for the declined charge just in case.'}
+ ],
+ feed:[
+  {s:1,f:st=>greet('Lost/stolen card',st)},
+  {s:1,f:st=>cm({time:'5:02 pm',title:'Priority call · lost or stolen card',badge:'alert',bullets:['Caller ID matches <b>Savannah Nguyen</b>','IVR path: Cards › Lost or stolen','Routed to the priority queue · waited 0:18'],body:st===1?`<div class="btns"><button class="mb pri" data-next>${I('phone',14)} Accept call</button></div>`:''})},
+  {s:2,f:st=>cm({time:'5:02 pm',title:'Block the card before anything else',badge:'alert',bullets:['Use quick verification, then block','Handle other questions after']})},
+  {s:2,f:st=>verify({time:'5:02 pm',items:[['Caller ID matches registered mobile','(415) ••• 5521','ok'],['Voice biometrics','89% match','ok'],['Date of birth','03/17/1995','ok'],['ZIP code','94107','ok']],note:'Known device. No SIM swap in 30 days.'},st)},
+  {s:3,f:st=>act({time:'5:03 pm',title:'Block debit card ••8830',badge:'action',source:'Card processor',body:kv([['Last approved','Blue Bottle Coffee · 1:42 pm'],['After 2 pm','1 declined attempt · 2:31 pm','#C8232F'],['Digital wallet card','Active']]),primary:`${I('lock',14)} Block card now`,secondary:'Freeze temporarily',doneText:'Card blocked · 5:03 pm'},st,4)},
+  {s:4,f:st=>cm({time:'5:04 pm',title:'Quick answers',badge:'knowledge',body:`
+    <div style="font-size:14px"><b>Replacement card</b><div style="color:#3B4252">Free, 7–10 business days. Expedited 2-day: $25.</div></div>
+    <div style="font-size:14px"><b>Use before it arrives</b><div style="color:#3B4252">Digital card works in Apple Pay and Google Pay now.</div></div>
+    <div style="font-size:14px"><b>Statements for a mortgage</b><div style="color:#3B4252">Lenders usually ask for the last 2 months. Email them as PDFs.</div></div>`})},
+  {s:4,f:st=>act({time:'5:04 pm',title:'Reissue card + email statements',badge:'action',body:kv([['Delivery','Standard · to address on file'],['Fee','$0.00'],['Statements','Jul and Aug 2026 · PDF'],['Dispute','Open claim for declined 2:31 pm attempt']]),primary:'Confirm all',secondary:'Change address',doneText:'Done · SR-40861'},st,5)},
+  {s:5,f:st=>wrapup({time:'5:05 pm',summary:'Savannah reported debit card ••8830 lost around 2 pm. Card blocked at 5:03 pm; no approved charges after 1:42 pm, and one online attempt at 2:31 pm was declined. Free standard replacement ordered; digital card still active. July and August statements emailed for a mortgage application.',disp:'Cards · Lost card + Statements',ref:'RKSI-8830 · SR-40861',sent:'Worried → Relieved',fcr:'Yes',follow:['Text a tracking link when the card ships','Fraud watch on the account for 7 days']})}
+ ],
+ right:st=>overview({
+   accounts:accsel('Checking account details','4401922204',true),
+   extra:`<div class="sec"><span class="lbl">Cards</span><a>Manage</a></div>
+     <div class="party"><span style="color:#3B4252">${I('card',20)}</span><div><b>Debit card ••8830</b><small>Visa · exp 11/29</small></div><span class="r">${st>=4?'<span class="tt hold">Blocked</span>':'<span class="tt cred">Active</span>'}</span></div>
+     ${st>=5?`<div class="party"><span style="color:#3B4252">${I('card',20)}</span><div><b>New debit card</b><small>Ships in 7–10 business days</small></div><span class="r"><span class="tt deb">Ordered</span></span></div>`:''}`,
+   menu:st===3?'date':'', menuSel:'Today',
+   balance:'$4,318.22',
+   tx:[['x','Sep 27 · 2:31 pm','Online merchant','Declined','Card not present',-249.99,4318.22],['ok','Sep 27 · 1:42 pm','Blue Bottle Coffee','Debit','Card present',-6.40,4318.22],['ok','Sep 27 · 11:05 am','Uber','Debit','Trip to mall',-14.20,4324.62],['ok','Sep 26, 2026','Shell','Debit','Fuel',-48.00,4338.82]]}),
+ map:[
+  ['Chooses Cards, then Lost or stolen.','Gets the call from the priority queue.','Flags the call as urgent and predicts the lost-card intent.','IVR, priority routing'],
+  ['Answers two quick questions.','Verifies quickly.','"Block first" prompt; device and SIM-swap checks.','Voice biometrics, device reputation'],
+  ['Asks if anyone used the card.','Blocks the card in one click.','Shows today\'s card activity, including a declined attempt.','Card processor, fraud engine'],
+  ['Asks about the replacement fee, delivery and statements.','Answers from quick answers and confirms everything.','Answers each FAQ as it\'s asked; bundles the reissue, statements and dispute.','Knowledge base, card issuance, statements'],
+  ['Says that\'s all.','Saves the summary.','Creates the shipping-tracking and fraud-watch follow-ups.','Ticketing, fraud monitoring']
+ ]
+}
+};
+
+/* ---------- render ---------- */
+let cur='status', st=1;
+const $=id=>document.getElementById(id);
+const OTHERS=[
+ ['James Manning','JM','#F9C6CF','james.manning@acme.co…','Our basic account includes no monthly fees and access to online…','Loan Servic…','RKSI-3897','8:58 am','mail'],
+ ['Ronald Richards','RR','#D8E6A8','(316) 555-0116','We offer a variety of loan options to meet your needs, including per…','Loan Options','RKSI-3897','Yesterday','mail']
+];
+function ticketList(sc){
+  const c=sc.cust;
+  const others=Object.entries(S).filter(([k])=>k!==cur).map(([k,v])=>[v.cust.name,v.cust.ini,v.cust.bg,v.cust.email,'Incoming call',v.ivr,v.ticket,'8:58 am','call']);
+  const item=(o,on,status)=>`<div class="tk ${on?'on':''}"><div class="av" style="background:${o[2]};width:30px;height:30px;font-size:11px">${o[1]}<i>${I(o[8]==='mail'?'mail':'phone',8,2.4)}</i></div>
+    <div style="min-width:0"><div class="nm"><span>${o[0]}</span><small>${o[7]}</small></div><div class="em">${o[3]}</div>
+    <div class="pv">${o[8]==='call'?I('phone',13)+' '+(status||'Incoming call'):o[4]}</div>
+    <div class="tags"><span class="tg blue">${o[5]}</span><span class="tg grey">${o[6]}</span><span class="end"><span style="color:${on?'#16A34A':'#9AA1B0'}">${I('heart',14)}</span><span style="color:#E8793A">${I('eq',14,2.4)}</span></span></div></div></div>`;
+  const status=st===1?'Incoming call':st===5?'Call ended · wrap-up':'On call';
+  return item([c.name,c.ini,c.bg,c.email,'',sc.ivr,sc.ticket,'3:15 pm','call'],true,status)
+    +`<div class="grp">Today</div>`+item(OTHERS[0],false)+others.slice(0,2).map(o=>item(o,false)).join('')
+    +`<div class="grp">Yesterday</div>`+item(OTHERS[1],false);
+}
+function callBar(sc){
+  const c=sc.cust;
+  const av=`<div class="av" style="background:${c.bg};width:32px;height:32px;font-size:11.5px">${c.ini}</div>`;
+  if(st===1) return `<div class="m-call ring"><div class="who">${av} Incoming · ${c.name}<span style="font-weight:400;color:#5B6275;font-size:12.5px">IVR: ${sc.ivr}</span></div><button class="accept" data-next type="button">${I('phone',13)} Accept</button><span class="end">${I('x',14,2.6)}</span></div>`;
+  if(st===5) return `<div class="m-call wrap"><div class="who">${av} ${c.name} <span style="color:#16A34A">${I('shield',15,2.2)}</span></div><span class="timer" style="color:#E8793A">After-call work · 00:21</span><span class="end" style="background:#E8793A">${I('check',15,2.6)}</span></div>`;
+  return `<div class="m-call"><span class="m-ic">${I('expand',17)}</span><div class="who">${av} ${c.name} ${st>2?`<span style="color:#16A34A">${I('shield',15,2.2)}</span>`:''}</div>
+   <span class="m-ic">${I('pausec',20)}</span><span class="m-ic">${I('mic',18)}</span><span class="m-ic">${I('keypad',18)}</span><span class="m-ic">${I('rec',18)}</span><span class="m-ic">${I('morev',20)}</span><span class="timer">${TIMERS[st-1]}</span><span class="end">${I('phoned',17)}</span></div>`;
+}
+function transcript(sc){
+  const lines=sc.tx.filter(l=>l.s<=st);
+  return lines.map(l=>`<div class="ln ${l.s===st?'new':''}"><span class="t">${l.t}</span><span class="w">${l.w==='a'?AGENT:sc.cust.name}</span><div class="x">${ent(l.x)}</div></div>`).join('');
+}
+function render(){
+  toneId=0;
+  const sc=S[cur], c=sc.cust;
+  const card=st===1?`<div class="ccard ring"><div class="cc-h"><span class="ph">${I('phone',16)}</span><b>Incoming call · ringing</b></div><div style="color:#5B6275;font-size:13.5px">The transcript starts when you accept the call. NextIQ has already matched the customer and read the IVR path.</div><div class="btns"><button class="mb pri" data-next style="flex:none">${I('phone',14)} Accept call</button></div></div>`
+   :`<div class="ccard ${st===5?'ended':''}"><div class="cc-h"><span class="ph">${I('phone',16)}</span><b>${st===5?'Call ended':'Call in progress'}</b><span style="color:#3B4252">${CALLMM[st-1]}</span><span class="recpill">${I('rec',13,2)} Recording…</span><span class="duo"><span class="av" style="background:#BFE0FA">${c.ini}</span><span class="av" style="background:#FCD9A8">CA</span></span></div>
+      <div class="lbl">Call transcription</div><div class="trs" id="trs">${transcript(sc)}</div>
+      <div class="hide">${I('pause',13,2.4)} Hide transcription</div></div>`;
+  $('screen').innerHTML=`
+  <div class="m-top">
+    <div class="nxlogo">${nxLogoTile()}</div>
+    <div class="m-search">${I('search',18)} Search for anything</div>
+    ${callBar(sc)}
+    <span class="m-ic">${I('phone',21)}</span><span class="m-ic">${I('plus',21)}</span>
+    <div class="m-status ${st===5?'wrap':''}"><span style="color:${st===5?'#E8793A':'#16A34A'}">${I('cc',15,2.2)}</span><div><b>${st===5?'Wrap-up':'Available'}</b><small>Live mode: on</small></div>${I('chevD',15)}</div>
+    <div class="av" style="background:#FCD9A8;width:32px;height:32px;font-size:11px">CA</div>
+  </div>
+  <div class="m-body">
+    ${railHTML()}
+    <div class="work">
+      ${tabsHTML(c.name,sc.ticket,st===1?'0s':'35s')}
+      <div class="cols">
+        ${avRail(c.ini,c.bg)}
+        <div class="pnl conv">
+          <div class="c-head"><div class="av">${c.ini}</div><div><b>${c.name} ${I('chevD',13)}</b><small>${c.email}</small></div><div class="acts"><span class="ibtn" style="width:34px;height:34px">${I('phone',15)}</span><span class="ibtn" style="width:50px;height:34px;gap:4px;display:flex;justify-content:center;align-items:center">${I('video',15)}${I('chevD',12)}</span></div></div>
+          <div class="tl">
+            <div class="divider"><span>September 27, 2026</span></div>
+            <div class="evt">${I('assign',15)} ${sc.ticket} was assigned to ${sc.team}</div>
+            <div class="callrow" style="padding-left:42px"><b>${c.name}</b><span class="pill-g">Primary</span>${I('phone',13)} Incoming call at 3:15 pm</div>
+            <div class="callwrap"><div class="av">${c.ini}</div>${card}</div>
+          </div>
+          <div class="reply">${I('reply',17)} Reply to work on this ticket</div>
+        </div>
+        <div class="pnl nqp">
+          <div class="nq-tabs"><span class="on">${nqLogo(18)} NextIQ</span><span>${I('chat',16)} Collaboration <span class="bdg">9+</span></span></div>
+          <div class="feed" id="feed">${sc.feed.filter(f=>f.s<=st).map(f=>{const h=f.f(st);return f.s===st?h.replace('class="nq"','class="nq new"'):h;}).join('')}
+            ${st<5?`<div class="listen">${nqLogo(16)} NextIQ is listening for intent......</div>`:''}</div>
+          <div class="ask">Help me find answers…<span>${I('up',17)}</span></div>
+          <div class="disc">AI-Generated Content; Please Verify</div>
+        </div>
+        <div class="acc">
+          <div class="pnl prof"><div class="av">${c.ini}</div><div><b>${c.name} <span style="color:#5B6275">${I('users',15)}</span></b><div class="role">${c.role}</div><div class="tags">${c.tags.map(t=>`<span class="tg ${t[1]}">${t[0]}</span>`).join('')}</div></div><span class="go">${I('chevR',18)}</span></div>
+          ${sc.right(st)}
+          ${collapsedCard('Cases & disputes','file')}
+        </div>
+      </div>
+    </div>
+  </div>`;
+  requestAnimationFrame(()=>{['trs','feed'].forEach(id=>{const e=$(id);if(e)e.scrollTop=e.scrollHeight;});});
+
+  $('scn').innerHTML=Object.entries(S).map(([k,v],i)=>`<button type="button" data-k="${k}" aria-pressed="${k===cur}"><span class="n">${String.fromCharCode(65+i)}</span>${v.label}</button>`).join('');
+  $('steps').innerHTML=STAGES.map((s,i)=>`<button type="button" data-s="${i+1}" class="${i+1<st?'done':''}" ${i+1===st?'aria-current="step"':''}><b>${i+1}. ${s.k}</b><span>${s.d}</span></button>`).join('');
+  $('prev').disabled=st===1; $('next').textContent=st===5?'Restart call':'Next stage';
+  $('hint').textContent=`${sc.label} · stage ${st} of 5: ${STAGES[st-1].d}`;
+  $('mapTitle').textContent=`Journey map: ${sc.label}`;
+  const lanes=['Customer','Agent','NextIQ','Systems'];
+  let m='<div></div>'+STAGES.map((s,i)=>`<div class="h ${i+1===st?'cur':''}" data-s="${i+1}" role="button" tabindex="0">${i+1}. ${s.k}<small>${s.d}</small></div>`).join('');
+  lanes.forEach((ln,li)=>{m+=`<div class="lane">${ln}</div>`+sc.map.map((col,ci)=>`<div class="c ${li===2?'ai':''} ${ci+1===st?'cur':''}">${col[li]}</div>`).join('');});
+  $('map').innerHTML=m;
+  fit();
+  schedulePins();
+}
+const Q=new URLSearchParams(location.search),VIEW=Q.get('view')||'';
+function fitPanel(){
+  const scr=$('screen'),pn=document.querySelector('.nqp');if(!pn)return;
+  scr.style.transform='none';
+  const sr=scr.getBoundingClientRect(),pr=pn.getBoundingClientRect();
+  const x=pr.left-sr.left,y=pr.top-sr.top,w=document.documentElement.clientWidth,s=w/pr.width;
+  scr.style.transformOrigin='0 0';scr.style.transform='scale('+s+') translate('+(-x)+'px,'+(-y)+'px)';
+  const si=$('stageInner');si.style.width=w+'px';si.style.height=(pr.height*s)+'px';
+}
+
+/* ===== pattern pins (panel embeds): ripple markers anchored to the pattern they point at ===== */
+const PINS=(Q.get('pins')||'').split(',').filter(Boolean);
+const PIN_FIND={
+ sughot:()=>document.querySelector('.nqp .sug.hot'),
+ callcard:()=>fx('.nqp .cm',/Incoming call|Priority call/),
+ urgenttag:()=>document.querySelector('.nqp .bd.r'),
+ blockfirst:()=>fx('.nqp .cm',/Block the card before/),
+ verify:()=>fx('.nqp .cm',/Verify caller/),
+ notenrolled:()=>document.querySelector('.nqp .chk .d.na'),
+ conf:()=>fx('.nqp .chk',/Voice biometrics/),
+ freeze:()=>document.querySelector('.nqp .btns .mb:not(.pri):not(.done)'),
+ blockbtn:()=>document.querySelector('.nqp .btns .mb.pri'),
+ tones:()=>document.querySelector('.nqp .tones'),
+ said:()=>document.querySelector('.nqp .row2 .mb'),
+ kv:()=>document.querySelector('.nqp .kv'),
+ follow:()=>fx('.nqp .lbl',/Follow-ups/),
+ sentiment:()=>{const d=[...document.querySelectorAll('.nqp .kv dt')].find(e=>/Sentiment/.test(e.textContent));return d&&d.nextElementSibling;},
+ source:()=>document.querySelector('.nqp .src'),
+ disc:()=>document.querySelector('.nqp .disc'),
+ guard:()=>fx('.nqp .row',/SSN/)
+};
+function fx(sel,rx){return [...document.querySelectorAll(sel)].find(e=>rx.test(e.textContent));}
+function placePins(){
+ if(VIEW!=='panel'||!PINS.length)return;
+ const scr=$('screen'),pn=document.querySelector('.nqp'),fd=$('feed');if(!scr||!pn)return;
+ scr.querySelectorAll('.pin').forEach(e=>e.remove());
+ const FOC=Q.get('focus');
+ if(FOC&&fd&&!fd._foc&&st===(+(Q.get('s'))||1)){fd._foc=1;const fe=PIN_FIND[FOC]&&PIN_FIND[FOC]();if(fe){const kk=scr.getBoundingClientRect().width/1600;fd.scrollTop+=(fe.getBoundingClientRect().top-fd.getBoundingClientRect().top)/kk-110;}}
+ const sr=scr.getBoundingClientRect(),k=sr.width/1600,pr=pn.getBoundingClientRect(),fr=fd?fd.getBoundingClientRect():pr;
+ PINS.forEach((id,i)=>{
+  const f=PIN_FIND[id],el=f&&f();if(!el)return;
+  const r=el.getBoundingClientRect(),cy=r.top+r.height/2;
+  const inFeed=fd&&fd.contains(el);
+  if(inFeed&&(cy<fr.top+8||cy>fr.bottom-8))return;
+  if(cy<pr.top+60||cy>pr.bottom-8)return;
+  const p=document.createElement('div');p.className='pin';p.setAttribute('aria-hidden','true');
+  const corner=/^(freeze|blockbtn|said|tones)$/.test(id);
+  p.style.left=(corner?(r.right-6-sr.left)/k:(pr.left-sr.left)/k+9)+'px';p.style.top=(((corner?r.top:cy)-sr.top)/k)+'px';
+  p.innerHTML='<i>'+(i+1)+'</i>';scr.appendChild(p);
+ });
+}
+function schedulePins(){setTimeout(()=>requestAnimationFrame(placePins),80);const fd=$('feed');if(fd&&!fd._pins){fd._pins=1;fd.addEventListener('scroll',placePins);}}
+function postH(){try{parent.postMessage({nqH:Math.ceil(document.querySelector('.shell').getBoundingClientRect().height)+2},'*');}catch(e){}}
+function fit(){
+  if(VIEW==='panel'){fitPanel();return;}
+  const w=$('stage').clientWidth; let s=Math.min(1,w/1600); if(s<0.45) s=0.45;
+  $('screen').style.transform=`scale(${s})`;
+  $('stageInner').style.height=(960*s)+'px'; $('stageInner').style.width=(1600*s)+'px';
+}
+function go(n){st=Math.max(1,Math.min(5,n));render();postH();}
+document.addEventListener('click',e=>{
+  const t=e.target.closest('button,[data-s],[data-k]'); if(!t) return;
+  if(t.closest('.tones')){const g=t.parentElement.dataset.group,i=t.dataset.i;
+    t.parentElement.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===t));
+    document.querySelectorAll(`.say[data-group="${g}"] [data-tone]`).forEach(d=>d.classList.toggle('on',d.dataset.tone===i));return;}
+  if(t.dataset.k){cur=t.dataset.k;st=1;render();return;}
+  if(t.dataset.s){go(+t.dataset.s);return;}
+  if(t.hasAttribute('data-next')){go(st+1);return;}
+  if(t.id==='next'){st===5?go(1):go(st+1);} else if(t.id==='prev'){go(st-1);}
+});
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight')go(st+1); else if(e.key==='ArrowLeft')go(st-1);
+  else if((e.key==='Enter'||e.key===' ')&&e.target.dataset&&e.target.dataset.s){e.preventDefault();go(+e.target.dataset.s);}
+});
+window.addEventListener('resize',function(){fit();postH();});
+if(VIEW){document.body.classList.add('v-'+VIEW);document.documentElement.setAttribute('data-theme','light');}
+if(Q.get('j')&&S[Q.get('j')])cur=Q.get('j');
+st=Math.max(1,Math.min(5,+(Q.get('s')||(VIEW?1:3))));
+render();postH();
+if(window.ResizeObserver&&VIEW==='full'){new ResizeObserver(postH).observe(document.body);}
+</script>
+
+</body></html>

@@ -2,9 +2,73 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
+<script>
+  /* Cover-image fallback: if a project cover fails to load, use its data-fallback,
+     otherwise a neutral placeholder, so a card never shows a broken image. */
+  document.addEventListener('error',function(e){
+    var i=e.target;if(!i||i.tagName!=='IMG'||!i.closest||!i.closest('.card__cover,.project__cover'))return;
+    if(i.dataset.fallback&&!i.dataset.fbTried){i.dataset.fbTried='1';i.src=i.dataset.fallback;return;}
+    if(i.dataset.fbDone)return;i.dataset.fbDone='1';
+    i.src='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="875"><rect width="100%" height="100%" fill="#EEF0F3"/><text x="50%" y="50%" fill="#8A91A3" font-family="sans-serif" font-size="40" text-anchor="middle">'+(i.alt||'Preview').split(/[:\u2014]/)[0].replace(/[<&>]/g,'')+'</text></svg>');
+    i.style.objectFit='cover';
+  },true);
+</script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Syed Zubair Ahmed — Senior Product Designer</title>
-  <meta name="description" content="Senior Product Designer with 10+ years crafting scalable, intuitive products across enterprise SaaS and AI-powered platforms." />
+  <title>Senior UX/UI Product Designer in Dubai, UAE | Syed Zubair</title>
+  <meta name="description" content="Syed Zubair Ahmed, Senior Product Designer in Dubai: UX/UI for AI copilots, B2B SaaS and design systems. 10+ years, previously at Nextiva, Shell and JLL." />
+  <meta name="author" content="Syed Zubair Ahmed" />
+  <link rel="canonical" href="https://syed-zubair.com/uae/" />
+  <meta property="og:type" content="profile" />
+  <meta property="og:site_name" content="Syed Zubair Ahmed" />
+  <meta property="og:locale" content="en_AE" />
+  <meta property="og:url" content="https://syed-zubair.com/uae/" />
+  <meta property="og:title" content="Senior UX/UI Product Designer in Dubai, UAE | Syed Zubair" />
+  <meta property="og:description" content="Syed Zubair Ahmed, Senior Product Designer in Dubai: UX/UI for AI copilots, B2B SaaS and design systems. 10+ years, previously at Nextiva, Shell and JLL." />
+  <meta property="og:image" content="https://syed-zubair.com/images/profile.png" />
+  <meta property="og:image:width" content="522" />
+  <meta property="og:image:height" content="460" />
+  <meta property="og:image:alt" content="Portrait of Syed Zubair Ahmed" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Senior UX/UI Product Designer in Dubai, UAE | Syed Zubair" />
+  <meta name="twitter:description" content="Syed Zubair Ahmed, Senior Product Designer in Dubai: UX/UI for AI copilots, B2B SaaS and design systems. 10+ years, previously at Nextiva, Shell and JLL." />
+  <meta name="twitter:image" content="https://syed-zubair.com/images/profile.png" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  "@id": "https://syed-zubair.com/uae/#profilepage",
+  "url": "https://syed-zubair.com/uae/",
+  "name": "Senior UX/UI Product Designer in Dubai, UAE | Syed Zubair",
+  "inLanguage": "en",
+  "mainEntity": {
+    "@type": "Person",
+    "@id": "https://syed-zubair.com/#person",
+    "name": "Syed Zubair Ahmed",
+    "alternateName": "Zubair Ahmed",
+    "jobTitle": "Senior Product Designer",
+    "description": "Syed Zubair Ahmed, Senior Product Designer in Dubai: UX/UI for AI copilots, B2B SaaS and design systems. 10+ years, previously at Nextiva, Shell and JLL.",
+    "url": "https://syed-zubair.com/",
+    "image": "https://syed-zubair.com/images/profile.png",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Dubai",
+      "addressCountry": "AE"
+    },
+    "knowsAbout": [
+      "Product Design",
+      "UX/UI Design",
+      "Agentic AI",
+      "AI Copilots",
+      "B2B SaaS",
+      "Enterprise UX",
+      "Design Systems"
+    ],
+    "sameAs": [
+      "https://www.linkedin.com/in/zuuahmed/"
+    ]
+  }
+}
+</script>
   <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -373,6 +437,12 @@
       .about-bio { grid-column: 1; }
       .about-portrait img { max-width: 240px; margin: 0 auto 12px; }
     }
+    /* Phone layout fixes */
+    @media (max-width: 600px) {
+      .nav { left: auto; right: 12px; top: 12px; transform: none; }
+      .hero__ctas { flex-direction: column; align-items: stretch; gap: 12px; }
+      .hero__cta-btn { justify-content: center; }
+    }
   </style>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-33K0YHE1F7"></script>
@@ -417,10 +487,10 @@
 
     <div class="hero__intro">
       <div class="hero__avatar">
-        <img src="../images/profile.png" alt="Syed Zubair Ahmed" />
+        <img src="../images/profile.png" alt="Syed Zubair Ahmed, Senior Product Designer in Dubai" />
       </div>
       <p class="hero__bio">
-        Hi! I'm <strong class="name-rewrite"><span id="nameText">Syed Zubair</span><span class="name-rewrite__cursor"></span></strong> a Senior Product Designer based in Dubai, crafting AI-powered enterprise products that 100K+ professionals trust daily.
+        Hi! I'm <strong class="name-rewrite"><span id="nameText">Syed Zubair</span><span class="name-rewrite__cursor"></span></strong> a Senior Product Designer (UX/UI) based in Dubai, UAE, crafting AI-powered enterprise products that 100K+ professionals trust daily.
       </p>
     </div>
 
@@ -467,7 +537,7 @@
       <button class="work-filter" data-filter="cx">CX</button>
       <button class="work-filter" data-filter="design-systems">Design Systems</button>
       <button class="work-filter" data-filter="ai-agents">AI Agents</button>
-      <button class="work-filter" data-filter="proptech-fintech">PropTech / FinTech</button>
+      <!-- hidden with LaSalle: <button class="work-filter" data-filter="proptech-fintech">PropTech / FinTech</button> -->
     </div>
   </section>
 
@@ -476,18 +546,37 @@
     <div class="project" data-anim="fade-up" data-category="enterprise-saas cx ai-agents">
       <div class="project__inner">
         <div class="project__info">
-          <h3>StructFlow &mdash; Know Which Projects Make Money, Who Delivered, and What Is About to Slip</h3>
-          <p class="project__role">Product Designer &middot; Personal Project</p>
-          <p class="project__desc">A structural design firm&rsquo;s projects, tasks, hours and payments in one workspace, with two roles and task and project creation from a single typed line that shows its working. Built in two days with Claude.</p>
+          <h3>Structural Engineering Teams Create Projects and Jobs From One Typed Line, With AI Filling In the Details</h3>
+          <p class="project__role">StructFlow &middot; Product Designer &middot; Personal Project</p>
+          <p class="project__desc">A structural design firm&rsquo;s projects, tasks, hours and payments in one workspace, with two roles and task and project creation from a single typed line that shows its working. Initial draft built in 3 days with Claude.</p>
           <div class="project__stats">
-            <div class="project__stat"><strong>2 days</strong><span>Brief to prototype</span></div>
+            <div class="project__stat"><strong>3 days</strong><span>Initial draft</span></div>
             <div class="project__stat"><strong>2</strong><span>Roles</span></div>
             <div class="project__stat"><strong>12</strong><span>Screens</span></div>
           </div>
           <a class="project__link" href="../structflow/index.html" target="_blank" rel="noopener">Read the story &nearr;</a>
         </div>
-        <div class="project__cover" style="background:#fff">
-          <img src="../images/structflow-cover.jpg" alt="StructFlow admin dashboard" loading="lazy" style="object-fit:contain" />
+        <div class="project__cover" style="background:#F4F5F7">
+          <img data-fallback="../structflow/img/dashboard.jpg" src="../images/structflow-cover.gif" alt="StructFlow admin dashboard: KPI tiles, task status chart, hours logged and a needs-attention list" loading="lazy" style="object-fit:contain" />
+        </div>
+      </div>
+    </div>
+
+    <div class="project" data-anim="fade-up" data-category="enterprise-saas cx ai-agents">
+      <div class="project__inner">
+        <div class="project__info">
+          <h3>AI Fills the Form From Your Documents, So Registering a Business Takes Half the Steps</h3>
+          <p class="project__role">Guide.ai &middot; Product Design Lead &middot; Consulting Project</p>
+          <p class="project__desc">Applicants were dropping off halfway through a long manual registration form. I designed an AI assistant with compliance guardrails. In my prototype the happy path drops from 59 to 30 interactions (scripted runs, not user data).</p>
+          <div class="project__stats">
+            <div class="project__stat"><strong>59&rarr;30</strong><span>Prototype interactions</span></div>
+            <div class="project__stat"><strong>10</strong><span>Sections simplified</span></div>
+            <div class="project__stat"><strong>7</strong><span>AI design layers</span></div>
+          </div>
+          <a class="project__link" href="../guide-ai/index.html" target="_blank" rel="noopener">Read the story &nearr;</a>
+        </div>
+        <div class="project__cover" style="background:#e7e4fd">
+          <img src="../images/guide-ai-cover.gif" alt="Guide.ai — an AI assistant that turns a long company-registration form into a guided conversation" loading="lazy" style="object-fit:contain" />
         </div>
       </div>
     </div>
@@ -506,7 +595,7 @@
           <a class="project__link" href="https://healthcare-ai-copilot.zubair3ahmed.workers.dev/" target="_blank" rel="noopener" data-locked>&#128274; Password Protected</a>
         </div>
         <div class="project__cover" style="background:#f0f2f5">
-          <img src="../images/nextiq-copilot-preview.gif" alt="Healthcare AI Copilot — live transcription, intent detection, suggested replies and smart scheduling" loading="lazy" style="object-fit:contain" />
+          <img src="../images/nextiq-copilot-preview.gif" alt="Healthcare AI on the Nextiva platform — agent desktop with live call transcription and NextIQ suggested actions" loading="lazy" style="object-fit:contain" />
         </div>
       </div>
     </div>
@@ -514,8 +603,8 @@
     <div class="project" data-anim="fade-up" data-category="cx ai-agents">
       <div class="project__inner">
         <div class="project__info">
-          <h3>AI Travel Concierge &mdash; Plan Holidays, Umrah &amp; Hajj with an AI Agent</h3>
-          <p class="project__role">Product Designer &middot; Personal Project</p>
+          <h3>Plan Holidays, Umrah &amp; Hajj with an AI Agent</h3>
+          <p class="project__role">Travel AI &middot; Product Designer &middot; Personal Project</p>
           <p class="project__desc">An AI-powered travel planning agent for holidays, Umrah, Hajj and meaningful journeys &mdash; across Kashmir, Kerala, Rajasthan, the Gulf and Iraq.</p>
           <div class="project__stats">
             <div class="project__stat"><strong>AI</strong><span>Powered planning</span></div>
@@ -525,11 +614,12 @@
           <a class="project__link" href="../travel-ai-copilot/index.html" target="_blank" rel="noopener">Read the story &nearr;</a>
         </div>
         <div class="project__cover" style="background:#fff">
-          <img src="../images/travel-ai-cover.gif" alt="AI Travel Concierge — reads a whole sentence, asks only the gaps, drafts the plan, hands off to a specialist" loading="lazy" style="object-fit:contain" />
+          <img src="../images/travel-ai-cover.gif" alt="AI Travel Concierge — plan holidays, Umrah, Hajj and meaningful journeys" loading="lazy" style="object-fit:contain" />
         </div>
       </div>
     </div>
 
+<!-- Hidden on the landing page: Al-Saada Healthcare RTL
     <div class="project" data-anim="fade-up" data-category="cx ai-agents">
       <div class="project__inner">
         <div class="project__info">
@@ -544,11 +634,13 @@
           <a class="project__link" href="https://al-saada-healthcare.zubair3ahmed.workers.dev/" target="_blank" rel="noopener">Read the story &nearr;</a>
         </div>
         <div class="project__cover" style="background:#9199F8">
-          <img src="../images/saada-cover.gif" alt="Al-Saada Healthcare RTL Landing Page" loading="lazy" style="object-fit:contain" />
+          <img src="../images/saada-cover.gif" alt="Al-Saada Healthcare — Arabic RTL landing page for medical tourism in India" loading="lazy" style="object-fit:contain" />
         </div>
       </div>
     </div>
+    -->
 
+<!-- Hidden: LaSalle / Global Incentive Fee Awards
     <div class="project" data-anim="fade-up" data-category="enterprise-saas proptech-fintech">
       <div class="project__inner">
         <div class="project__info">
@@ -563,11 +655,13 @@
           <a class="project__link" href="../lasalle/index.html" data-locked>&#128274; Password Protected</a>
         </div>
         <div class="project__cover">
-          <img src="../images/warm-work-lasalle.webp" alt="Global Incentive Fee Awards" loading="lazy" />
+          <img src="../images/warm-work-lasalle.webp" alt="Global Incentive Fee Awards — fund payout dashboard with process streamline and allocations" loading="lazy" />
         </div>
       </div>
     </div>
+    -->
 
+<!-- Hidden: Enterprise Video Platform
     <div class="project" data-anim="fade-up" data-category="enterprise-saas">
       <div class="project__inner">
         <div class="project__info">
@@ -582,11 +676,13 @@
           <a class="project__link" href="https://video-conferencing-app.zubair3ahmed.workers.dev/" target="_blank" rel="noopener" data-locked>&#128274; Password Protected</a>
         </div>
         <div class="project__cover">
-          <img src="../images/meet-cover.gif" alt="Enterprise Video Conferencing Platform" loading="lazy" style="object-fit:contain" />
+          <img src="../images/meet-cover.gif" alt="Enterprise video conferencing platform with real-time chat and meeting controls" loading="lazy" style="object-fit:contain" />
         </div>
       </div>
     </div>
+-->
 
+<!-- Hidden: Dark Mode with Figma Variables
     <div class="project" data-anim="fade-up" data-category="design-systems">
       <div class="project__inner">
         <div class="project__info">
@@ -601,7 +697,68 @@
           <a class="project__link" href="https://dark-mode-design-systems.zubair3ahmed.workers.dev/" target="_blank" rel="noopener" data-locked>&#128274; Password Protected</a>
         </div>
         <div class="project__cover">
-          <img src="../images/warm-work-3.png" alt="Dark Mode with Figma Variables" loading="lazy" />
+          <img src="../images/warm-work-3.png" alt="Theming architecture preview — product UI built on Figma Variables" loading="lazy" />
+        </div>
+      </div>
+    </div>
+-->
+
+    <div class="project" data-anim="fade-up" data-category="design-systems">
+      <div class="project__inner">
+        <div class="project__info">
+          <h3>Component Library for an AI-Guided Registration Flow</h3>
+          <p class="project__role">Design system &middot; Guide.ai</p>
+          <p class="project__desc">Three-tier tokens with light and dark built in, and a copyable React snippet under every component. The AI-guided company registration flow: chat bubbles, choice cards, AI suggestion, compliance gate.</p>
+          <div class="project__stats"><div class="project__stat"><strong>183</strong><span>Tokens</span></div><div class="project__stat"><strong>3</strong><span>Token tiers</span></div><div class="project__stat"><strong>2</strong><span>Themes</span></div></div>
+          <a class="project__link" href="../guide-ai/components.html" target="_blank" rel="noopener">Open the live library &#8599;</a>
+        </div>
+        <div class="project__cover" style="background:#fff">
+          <video muted loop playsinline preload="none" poster="../images/design-systems/ds-guide-poster.jpg" aria-label="Walkthrough of the Guide.ai component library" style="object-position:top"><source src="../images/design-systems/ds-guide.webm" type="video/webm"></video>
+        </div>
+      </div>
+    </div>
+
+    <div class="project hidden-by-filter" data-category="design-systems" data-only="design-systems">
+      <div class="project__inner">
+        <div class="project__info">
+          <h3>Reusable Components for AI Copilots</h3>
+          <p class="project__role">Design system &middot; AIX</p>
+          <p class="project__desc">The patterns behind my NextIQ copilot work, packaged as two files and one wrapper. Predicted intent, honest empty states, mark-as-said, guardrails, streaming text, autonomy ladder.</p>
+          <div class="project__stats"><div class="project__stat"><strong>19</strong><span>Components</span></div><div class="project__stat"><strong>3</strong><span>Live themes</span></div><div class="project__stat"><strong>0</strong><span>Dependencies</span></div></div>
+          <a class="project__link" href="../ai-patterns/components.html" target="_blank" rel="noopener">Open the live library &#8599;</a>
+        </div>
+        <div class="project__cover" style="background:#fff">
+          <video muted loop playsinline preload="none" poster="../images/design-systems/ds-aix-poster.jpg" aria-label="Walkthrough of the AIX: AI copilot component library" style="object-position:top"><source src="../images/design-systems/ds-aix.webm" type="video/webm"></video>
+        </div>
+      </div>
+    </div>
+
+    <div class="project" data-anim="fade-up" data-category="design-systems">
+      <div class="project__inner">
+        <div class="project__info">
+          <h3>Design System for a Travel AI Concierge</h3>
+          <p class="project__role">Design system &middot; Concierge</p>
+          <p class="project__desc">Rebuilt from a reference recording, then re-themed for the client on the same components. The travel AI concierge: hotel cards, rate tables, budget tiers, calendar and booking summary.</p>
+          <div class="project__stats"><div class="project__stat"><strong>320</strong><span>Tokens</span></div><div class="project__stat"><strong>40</strong><span>Components</span></div><div class="project__stat"><strong>2</strong><span>Brand themes</span></div></div>
+          <a class="project__link" href="../travel-ai-copilot/design-system/index.html" target="_blank" rel="noopener">Open the live library &#8599;</a>
+        </div>
+        <div class="project__cover" style="background:#fff">
+          <video muted loop playsinline preload="none" poster="../images/design-systems/ds-concierge-poster.jpg" aria-label="Walkthrough of the Concierge design system" style="object-position:top"><source src="../images/design-systems/ds-concierge.webm" type="video/webm"></video>
+        </div>
+      </div>
+    </div>
+
+    <div class="project" data-anim="fade-up" data-category="design-systems">
+      <div class="project__inner">
+        <div class="project__info">
+          <h3>Design System for a Work Management Tool</h3>
+          <p class="project__role">Design system &middot; StructFlow</p>
+          <p class="project__desc">shadcn/ui primitives themed to my Core UI system, wrapped so pages keep a simple API. Work management for a structural design firm: forms, badges, tables, toasts and tabs.</p>
+          <div class="project__stats"><div class="project__stat"><strong>287</strong><span>Core UI variables</span></div><div class="project__stat"><strong>2</strong><span>Roles served</span></div><div class="project__stat"><strong>1</strong><span>Token export</span></div></div>
+          <a class="project__link" href="../structflow/design-system.html" target="_blank" rel="noopener">Open the live library &#8599;</a>
+        </div>
+        <div class="project__cover" style="background:#fff">
+          <video muted loop playsinline preload="none" poster="../images/design-systems/ds-structflow-poster.jpg" aria-label="Walkthrough of the StructFlow design system" style="object-position:top"><source src="../images/design-systems/ds-structflow.webm" type="video/webm"></video>
         </div>
       </div>
     </div>
@@ -620,7 +777,7 @@
           <a class="project__link" href="https://on-demand-ride-booking.zubair3ahmed.workers.dev/" target="_blank" rel="noopener" data-locked>&#128274; Password Protected</a>
         </div>
         <div class="project__cover">
-          <img src="../images/warm-work-ridebooking.png" alt="On-Demand Corporate Ride Booking" loading="lazy" />
+          <img src="../images/warm-work-ridebooking.png" alt="On-demand corporate ride booking iOS app — booking flow and driver selection" loading="lazy" />
         </div>
       </div>
     </div>
@@ -639,7 +796,7 @@
           <a class="project__link" href="https://xd.adobe.com/view/6d701ed2-eb90-4d79-5fcb-a780421d407e-1b41/?fullscreen" target="_blank" rel="noopener">Read the story &nearr;</a>
         </div>
         <div class="project__cover">
-          <img src="../images/warm-work-4.png" alt="Earlier Work Archives" loading="lazy" />
+          <img src="../images/warm-work-4.png" alt="Telehealth web design — connect with a doctor in minutes, landing page mockups" loading="lazy" />
         </div>
       </div>
     </div>
@@ -657,7 +814,7 @@
 
     <div class="about-grid">
       <div class="about-portrait" data-anim="fade-up" style="animation-delay:.15s">
-        <img src="../images/profile.png" alt="Syed Zubair Ahmed" loading="lazy" />
+        <img src="../images/profile.png" alt="Portrait of Syed Zubair Ahmed" loading="lazy" />
         <span class="about-caption">Syed Zubair Ahmed &middot; Dubai, UAE</span>
       </div>
       <div class="about-bio">
@@ -807,7 +964,7 @@
       <div class="cta-card" data-anim="fade-up" style="animation-delay:.1s">
         <p class="cta-card__label">For Hiring Managers</p>
         <h3>HIRING?</h3>
-        <p>Senior product designer roles &mdash; enterprise SaaS, AI platforms, and design systems. Remote or Dubai-based.</p>
+        <p>Senior Product Designer and UX/UI roles in enterprise SaaS, AI platforms and design systems. Dubai-based or remote.</p>
         <a class="cta-card__btn" href="../resume.html" target="_blank" rel="noopener">View the Resume</a>
       </div>
       <div class="cta-card" data-anim="fade-up" style="animation-delay:.25s">
@@ -850,6 +1007,7 @@
   <footer class="footer">
     <span class="footer__copy">&copy; 2026 Syed Zubair Ahmed</span>
     <div class="footer__links">
+      <a href="../index.html">Main portfolio</a>
       <a href="https://www.linkedin.com/in/zuuahmed/" target="_blank" rel="noopener">LinkedIn</a>
       <a href="mailto:zubair3ahmed@gmail.com">Email</a>
     </div>
@@ -876,7 +1034,7 @@
         btn.classList.add('active');
         const f = btn.getAttribute('data-filter');
         projects.forEach(p => {
-          if (f === 'all') { p.classList.remove('hidden-by-filter'); }
+          if (f === 'all') { p.classList.toggle('hidden-by-filter', p.hasAttribute('data-only')); }
           else {
             const cats = (p.getAttribute('data-category') || '').split(' ');
             p.classList.toggle('hidden-by-filter', cats.indexOf(f) === -1);
@@ -1015,5 +1173,16 @@
       setTimeout(cycle, holdTime);
     })();
   </script>
+  <script>
+  /* Design-system cards: hidden under "All", shown under Design Systems; loops play only while visible. */
+  (function(){
+    var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var vids=[].slice.call(document.querySelectorAll('[data-category~="design-systems"] video'));
+    if(reduce||!('IntersectionObserver' in window))return;
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(e.isIntersecting&&e.intersectionRatio>.3){if(v.preload==='none')v.preload='auto';v.play().catch(function(){});}else v.pause();});},{threshold:[0,.3,.6]});
+    vids.forEach(function(v){io.observe(v);});
+  })();
+  </script>
+
 </body>
 </html>
