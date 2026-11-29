@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AIX component library for AI copilots · Syed Zubair Ahmed</title>
+  <meta name="description" content="AIX: 19 drop-in HTML and CSS components for AI copilots, with themeable tokens, no dependencies and copyable markup. Extracted from the NextIQ banking pattern library." />
+  <meta name="theme-color" content="#050505" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="patterns.css" />
+  <link rel="stylesheet" href="aix.css" />
+  <style>
+    .code{background:#0d0d0d;border:1px solid var(--line);border-radius:var(--r-s);padding:var(--s2);font-size:13.5px;line-height:1.55;white-space:pre-wrap;word-break:break-word;color:var(--fg);max-height:340px;overflow:auto;font-family:var(--font);tab-size:2}
+    .comp{padding-block:var(--s4);border-top:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s4);align-items:start}
+    .comp__prev{position:sticky;top:16px}
+    .comp h3{margin-bottom:8px}
+    .comp .attrs{margin-top:var(--s2);font-size:15px;color:var(--muted)}
+    .comp .attrs b{color:var(--fg);font-weight:500}
+    .codebar{display:flex;justify-content:space-between;align-items:center;margin:var(--s2) 0 8px;font-size:13px;color:var(--muted)}
+    .copy{font-size:13px;color:var(--fg);background:none;border:1px solid var(--line);border-radius:var(--r-s);padding:6px 12px;min-height:34px;cursor:pointer}
+    .copy:hover{border-color:var(--accent);color:var(--accent)}
+    .prev{background:#E9ECF1;border-radius:var(--r-m);padding:var(--s2);border:1px solid var(--line)}
+    .themes{display:flex;gap:8px;flex-wrap:wrap;margin-top:var(--s3)}
+    .themes button{font-size:15px;font-weight:500;color:var(--muted);background:none;border:1px solid var(--line);border-radius:var(--r-s);padding:10px 16px;cursor:pointer;min-height:44px}
+    .themes button[aria-pressed="true"]{color:#050505;background:var(--accent);border-color:var(--accent)}
+    .install{max-width:760px;margin-top:var(--s3)}
+    .tok{width:100%;border-collapse:collapse;margin-top:var(--s3);font-size:15px}
+    .tok th{text-align:left;font-size:13px;font-weight:500;color:var(--muted);padding:0 var(--s2) var(--s1) 0;border-bottom:1px solid var(--line)}
+    .tok td{padding:10px var(--s2) 10px 0;border-bottom:1px solid var(--line);color:var(--muted);vertical-align:top}
+    .tok td:first-child{color:var(--fg);font-weight:500;white-space:nowrap}
+    @media (max-width:900px){.comp{grid-template-columns:minmax(0,1fr)}.comp__prev{position:static}}
+    @media (max-width:640px){.tok,.tok thead,.tok tbody,.tok tr,.tok td{display:block}.tok thead{position:absolute;left:-9999px}.tok tr{padding-block:10px;border-bottom:1px solid var(--line)}.tok td{border:0;padding:2px 0}.tok td:first-child{white-space:normal}}
+  </style>
+</head>
+<body>
+  <a class="skip" href="#lib">Skip to the components</a>
+  <div class="bar"><div class="wrap">
+    <a class="mark" href="../index.html">SYED ZUBAIR.</a>
+    <a href="index.html">&larr; Pattern library</a>
+  </div></div>
+
+  <main id="main">
+    <header class="hero"><div class="wrap">
+      <p class="kicker">Component library · AIX</p>
+      <h1>Take the patterns into your own product.</h1>
+      <p class="lede">The pattern library explains why. This page is the kit: <span id="count">19</span> components in plain HTML and CSS, themeable with tokens, with behaviour wired from data attributes. Two files, no framework, no build step. Copy the markup, change the words.</p>
+      <dl class="facts">
+        <div><dt>Files</dt><dd>aix.css, aix.js</dd></div>
+        <div><dt>Dependencies</dt><dd>None</dd></div>
+        <div><dt>Theming</dt><dd>CSS custom properties</dd></div>
+        <div><dt>Accessibility</dt><dd>Roles, focus, reduced motion</dd></div>
+      </dl>
+    </div></header>
+
+    <section class="band" aria-labelledby="start"><div class="wrap">
+      <p class="kicker">Install</p>
+      <h2 id="start">Two files and one wrapper</h2>
+      <p class="body">Link the stylesheet and script, then wrap a region in <span class="em">.aix</span>. Components are classed <span class="em">aix-*</span>, so they sit beside your own CSS without collisions. Behaviour is delegated from the document, so markup you add later works without an init call.</p>
+      <pre class="code install" tabindex="0">&lt;link rel="stylesheet" href="aix.css"&gt;
+&lt;script src="aix.js" defer&gt;&lt;/script&gt;
+
+&lt;div class="aix" data-theme="graphite"&gt;
+  …components…
+&lt;/div&gt;</pre>
+      <h3 style="margin-top:40px;font-size:20px">Theme it</h3>
+      <p class="body">Override tokens on <span class="em">.aix</span> or any ancestor. Three presets ship as <span class="em">data-theme</span> values. Try them on every preview below.</p>
+      <div class="themes" role="group" aria-label="Preview theme">
+        <button type="button" data-th="" aria-pressed="true">Ink blue (default)</button>
+        <button type="button" data-th="graphite" aria-pressed="false">Graphite</button>
+        <button type="button" data-th="teal" aria-pressed="false">Deep teal</button>
+      </div>
+      <table class="tok">
+        <thead><tr><th>Token</th><th>Default</th><th>Controls</th></tr></thead>
+        <tbody>
+          <tr><td>--aix-accent</td><td>#1A56DB</td><td>Primary buttons, selected states, focus ring, links</td></tr>
+          <tr><td>--aix-accent-tint</td><td>#E8F0FD</td><td>Selected backgrounds, guardrail, default badge</td></tr>
+          <tr><td>--aix-ok / --aix-warn / --aix-danger</td><td>#12803C / #B45309 / #C8232F</td><td>Verified, step-up and failure states</td></tr>
+          <tr><td>--aix-radius, --aix-radius-l</td><td>4px, 8px</td><td>Controls and cards. Keep small to avoid the pill-everything look</td></tr>
+          <tr><td>--aix-font, --aix-size</td><td>inherit, 14px</td><td>Type. Defaults to the host page</td></tr>
+          <tr><td>--aix-target</td><td>40px</td><td>Minimum height of buttons and tabs (touch target)</td></tr>
+        </tbody>
+      </table>
+    </div></section>
+
+    <div id="lib"></div>
+  </main>
+
+  <footer><div class="wrap">
+    <span>Sample copy uses fictional banking data. Replace it with your own.</span>
+    <a href="index.html">Pattern library</a>
+  </div></footer>
+
+<!-- ===================== component sources ===================== -->
+<div hidden id="sources">
+
+<article data-id="badge" data-title="Badge" data-pat="All patterns" data-desc="A short status label that is always icon-free text, so meaning never depends on colour.">
+<p class="attrs"><b>Variants:</b> default, --ok, --warn, --danger, --neutral.</p>
+<template><div class="aix-row">
+  <span class="aix-badge">Suggested</span>
+  <span class="aix-badge aix-badge--ok">Verified</span>
+  <span class="aix-badge aix-badge--warn">Verify first</span>
+  <span class="aix-badge aix-badge--danger">Urgent</span>
+  <span class="aix-badge aix-badge--neutral">Reversible</span>
+</div></template></article>
+
+<article data-id="button" data-title="Buttons" data-pat="Named per-action buttons" data-desc="One verb per button. Primary is the single recommended action; quiet is for undo and skip. Pair reversible and permanent actions with captions.">
+<p class="attrs"><b>Classes:</b> aix-btn, --primary, --quiet, --done, --mentioned, --sm. Wrap two in <b>aix-btn-pair</b> with an <b>aix-caption</b> under each.</p>
+<template><div class="aix-btn-pair">
+  <div><button type="button" class="aix-btn">Freeze temporarily</button><span class="aix-caption">Reversible. Undo any time.</span></div>
+  <div><button type="button" class="aix-btn aix-btn--primary">Block card now</button><span class="aix-caption">Permanent. Needs a reissue.</span></div>
+</div></template></article>
+
+<article data-id="card" data-title="Card" data-pat="Context before hello, Urgency reordering" data-desc="The container for every suggestion. Same shape for routine and urgent, so urgency is a badge and a border, not a new UI.">
+<p class="attrs"><b>Classes:</b> aix-card, --urgent, aix-card__head, aix-card__title.</p>
+<template><div class="aix-card aix-card--urgent">
+  <div class="aix-card__head"><span class="aix-card__title">Block the card before anything else</span><span class="aix-badge aix-badge--danger">Urgent</span></div>
+  <ul><li>Caller reports a lost card</li><li>Declined online charge at 2:31 pm</li></ul>
+</div></template></article>
+
+<article data-id="choices" data-title="Choice list" data-pat="Predicted, not decided; Override" data-desc="Ranked options where one is predicted but none is pre-selected. Picking another shows the override.">
+<p class="attrs"><b>Behaviour:</b> <b>data-aix="choice"</b> on the group, <b>aria-pressed</b> on each button, <b>data-msg</b> is written into <b>data-aix-out</b>. Emits <b>aix:choice</b>.</p>
+<template><div class="aix-choices" data-aix="choice" data-aix-out="#choice-out" role="group" aria-label="Intents">
+  <button type="button" class="aix-choice aix-choice--predicted" aria-pressed="false" data-msg="You accepted the prediction."><span><b>Lost/stolen card <span class="aix-choice__tag">PREDICTED FROM IVR</span></b><small>Can you help me report a lost or stolen card?</small></span></button>
+  <button type="button" class="aix-choice" aria-pressed="false" data-msg="You overrode the prediction. The miss is logged."><span><b>Check balance</b><small>What is my current account balance?</small></span></button>
+  <button type="button" class="aix-choice" aria-pressed="false" data-msg="You overrode the prediction. The miss is logged."><span><b>Joint account</b><small>Can I add someone to my account?</small></span></button>
+</div>
+<p class="aix-note aix-note--status" id="choice-out" role="status">Predicted from the IVR path. Nothing is chosen until you pick.</p></template></article>
+
+<article data-id="check" data-title="Check rows with honest empty state" data-pat="Confidence with an honest empty state" data-desc="Same rows for every caller. Where a signal does not exist, say so in the row instead of hiding it or faking a pass.">
+<p class="attrs"><b>Classes:</b> aix-check, --fail, --empty, with aix-check__dot and aix-check__val. Use a glyph and a word, never colour alone.</p>
+<template><div class="aix-card">
+  <div class="aix-check"><span class="aix-check__dot" aria-hidden="true">✓</span>Caller ID matches registered mobile<span class="aix-check__val">(316) ••• 0116</span></div>
+  <div class="aix-check aix-check--empty"><span class="aix-check__dot" aria-hidden="true">–</span>Voice biometrics<span class="aix-check__val">Not enrolled</span></div>
+  <div class="aix-check aix-check--fail"><span class="aix-check__dot" aria-hidden="true">×</span>Date of birth<span class="aix-check__val">Mismatch</span></div>
+</div></template></article>
+
+<article data-id="tabs" data-title="Tabs (tone dial)" data-pat="Tone dial" data-desc="Equal tabs that change the register and keep the facts. Arrow keys move between tabs.">
+<p class="attrs"><b>Behaviour:</b> <b>data-aix="tabs"</b> on a <b>role=tablist</b>; each tab has <b>aria-controls</b> pointing at a panel.</p>
+<template><div class="aix-card">
+  <div class="aix-tabs" role="tablist" aria-label="Tone" data-aix="tabs">
+    <button type="button" role="tab" aria-selected="true" aria-controls="tone-a">Professional</button>
+    <button type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="tone-b">Empathetic</button>
+    <button type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="tone-c">Concise</button>
+  </div>
+  <div class="aix-say" role="tabpanel" id="tone-a">Your savings account is covered up to $250,000 individually, and up to $500,000 when held jointly.</div>
+  <div class="aix-say" role="tabpanel" id="tone-b" hidden>Good news: your money is well protected. Up to $250,000 on your own, $500,000 if joint.</div>
+  <div class="aix-say" role="tabpanel" id="tone-c" hidden>Covered to $250,000, or $500,000 if joint.</div>
+</div></template></article>
+
+<article data-id="said" data-title="Mark as said" data-pat="Human confirm-after, Mentioned and done" data-desc="The AI drafts, the human says it, and the log records it only after the click. A second click undoes a mis-click.">
+<p class="attrs"><b>Behaviour:</b> <b>data-aix-said</b> with <b>data-target</b> (text to strike) and <b>data-log</b> (where to write). Emits <b>aix:said</b>.</p>
+<template><div class="aix-card">
+  <div class="aix-say" id="said-text">Your savings account is covered up to $250,000 individually.</div>
+  <div class="aix-btns"><button type="button" class="aix-btn aix-btn--primary" aria-pressed="false" data-aix-said data-target="#said-text" data-log="#said-log" data-log-text="4:06 pm · Coverage explained (confirmed by agent)">Mark as said to caller</button></div>
+  <div class="aix-log" id="said-log" role="status"><b>Call log</b>Nothing logged yet.</div>
+</div></template></article>
+
+<article data-id="guard" data-title="Guardrail" data-pat="Inline compliance guardrail" data-desc="One sentence inside the action card, at the moment of risk. Add aix-guard--live when the risk becomes real.">
+<p class="attrs"><b>Classes:</b> aix-guard, --live. Use <b>role=alert</b> when you switch it to live.</p>
+<template><div class="aix-card">
+  <div class="aix-guard" role="note">Rosa’s ID is checked through the link. <b>Don’t take her SSN on this call.</b></div>
+  <div class="aix-btns"><button type="button" class="aix-btn" style="flex:1">Branch visit instead</button><button type="button" class="aix-btn aix-btn--primary">Send links to both</button></div>
+</div></template></article>
+
+<article data-id="source" data-title="Source chip" data-pat="Source citation" data-desc="Names the system of record next to a figure and expands to the record behind it.">
+<p class="attrs"><b>Behaviour:</b> any button with <b>aria-expanded</b> and <b>aria-controls</b> toggles its panel.</p>
+<template><div class="aix-card">
+  <dl class="aix-kv"><dt>Last approved</dt><dd>Blue Bottle Coffee · 1:42 pm</dd><dt>After 2 pm</dt><dd class="aix-bad">1 declined · 2:31 pm</dd></dl>
+  <button type="button" class="aix-source" aria-expanded="false" aria-controls="src-box"><span><b>Jack Henry &amp; Associates</b><small>Core banking · Card processor</small></span></button>
+  <div class="aix-source__box" id="src-box" hidden>Card ••8830 · authorisation log<br>14:31 DECLINED · online · reason: card reported lost<br>Read at 5:03 pm.</div>
+</div></template></article>
+
+<article data-id="ask" data-title="Ask and disclaimer" data-pat="AI-generated disclaimer" data-desc="The disclaimer sits under the input on every screen and does not dismiss.">
+<p class="attrs"><b>Classes:</b> aix-ask, aix-disclaimer. Add <b>data-aix-ask</b> and <b>data-aix-into</b> to reveal a stub answer in demos.</p>
+<template><div class="aix-card">
+  <div class="aix-ask" data-aix-ask data-aix-into="#ask-ans"><input type="text" aria-label="Ask the copilot" placeholder="Ask the copilot…"><button type="button" class="aix-btn aix-btn--primary" style="flex:none">Ask</button></div>
+  <div class="aix-say" id="ask-ans" role="status" hidden>Up to <b>$500,000</b> when the account is held jointly.</div>
+  <div class="aix-disclaimer">AI-Generated Content; Please Verify</div>
+</div></template></article>
+
+<article data-id="stream" data-title="Streaming text with Stop" data-pat="Streaming text" data-desc="Words arrive as they are produced. Stop keeps what was written. With reduced motion the text appears at once.">
+<p class="attrs"><b>Behaviour:</b> <b>data-aix="stream"</b>, text in <b>data-text</b>, buttons <b>data-aix-start</b> and <b>data-aix-stop</b>. Emits <b>aix:stream</b>.</p>
+<template><div class="aix-card" data-aix="stream">
+  <div class="aix-say" data-text="A standard replacement is free for this account. It ships in 3 to 5 working days to the address on file."></div>
+  <div class="aix-btns"><button type="button" class="aix-btn aix-btn--primary" data-aix-start>Draft response</button><button type="button" class="aix-btn" data-aix-stop hidden>Stop</button></div>
+</div></template></article>
+
+<article data-id="status" data-title="Status line" data-pat="Listening and thinking states" data-desc="Name the state in the person’s terms. The dots are decoration; the text is the state.">
+<p class="attrs"><b>Classes:</b> aix-status, aix-dots. Put <b>role=status</b> on the line so screen readers hear changes.</p>
+<template><div class="aix-card">
+  <div class="aix-status" role="status"><span class="aix-dots" aria-hidden="true"><span></span><span></span><span></span></span><b>Reading the account</b></div>
+  <p class="aix-note">Checking card status and recent transactions.</p>
+</div></template></article>
+
+<article data-id="feedback" data-title="Feedback with reasons" data-pat="Feedback with critique tags" data-desc="One tap rates it. A thumbs down opens optional, named reasons instead of a form.">
+<p class="attrs"><b>Behaviour:</b> <b>data-aix="feedback"</b> with <b>data-vote</b> buttons, <b>data-aix-reasons</b>, <b>data-chip</b>, <b>data-aix-send</b>, <b>data-aix-skip</b>, <b>data-aix-thanks</b>. Emits <b>aix:feedback</b>.</p>
+<template><div class="aix-card" data-aix="feedback">
+  <div class="aix-say">Covered to $250,000 individually, $500,000 if joint.</div>
+  <div class="aix-fb" role="group" aria-label="Rate this suggestion">
+    <button type="button" aria-label="Helpful" aria-pressed="false" data-vote="up"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 10v11H3V10zM7 10l4-8a3 3 0 0 1 3 3v4h6a2 2 0 0 1 2 2.3l-1.4 8A2 2 0 0 1 18.6 21H7"/></svg></button>
+    <button type="button" aria-label="Not helpful" aria-pressed="false" data-vote="down"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 14V3h4v11zM17 14l-4 8a3 3 0 0 1-3-3v-4H4a2 2 0 0 1-2-2.3l1.4-8A2 2 0 0 1 5.4 3H17"/></svg></button>
+  </div>
+  <div data-aix-reasons hidden>
+    <p class="aix-note"><b>What was off?</b> Optional.</p>
+    <div class="aix-chips" role="group" aria-label="What was off">
+      <button type="button" class="aix-chip" aria-pressed="false" data-chip>Wrong tone</button>
+      <button type="button" class="aix-chip" aria-pressed="false" data-chip>Factually incorrect</button>
+      <button type="button" class="aix-chip" aria-pressed="false" data-chip>Too long</button>
+    </div>
+    <div class="aix-btns" style="margin-top:8px"><button type="button" class="aix-btn aix-btn--primary aix-btn--sm" data-aix-send>Send feedback</button><button type="button" class="aix-btn aix-btn--quiet aix-btn--sm" data-aix-skip>Skip</button></div>
+  </div>
+  <p class="aix-note" data-aix-thanks role="status" hidden></p>
+</div></template></article>
+
+<article data-id="collapse" data-title="Collapsible" data-pat="Collapsed and expanded context" data-desc="Reference data defaults to one row. The human opens it and it stays open.">
+<p class="attrs"><b>Behaviour:</b> the header button needs <b>aria-expanded</b> and <b>aria-controls</b>.</p>
+<template><div class="aix-collapse">
+  <button type="button" aria-expanded="false" aria-controls="ao-body">Account overview<span class="aix-chev" aria-hidden="true">▾</span></button>
+  <div class="aix-collapse__body" id="ao-body" hidden>
+    <dl class="aix-kv"><dt>Savings ••4471</dt><dd>$312,400.00</dd><dt>Checking ••8830</dt><dd>$4,118.22</dd></dl>
+  </div>
+</div></template></article>
+
+<article data-id="itemised" data-title="Itemised confirm" data-pat="Itemised confirm" data-desc="Each consequential fact gets its own check. The commit button counts them and stays disabled until all are checked.">
+<p class="attrs"><b>Behaviour:</b> <b>data-aix="itemised"</b> with checkboxes, <b>data-aix-commit</b>, <b>data-aix-count</b>, <b>data-aix-done</b>. Emits <b>aix:commit</b>.</p>
+<template><div class="aix-card" data-aix="itemised">
+  <div class="aix-items">
+    <div class="aix-item"><label><input type="checkbox"><span><b>Delivery</b><small>Standard, to address on file</small></span></label></div>
+    <div class="aix-item aix-item--flag"><label><input type="checkbox"><span><b>Fee</b> <span class="aix-badge aix-badge--warn">Needs your eye</span><small>$0.00 (waived by policy)</small></span></label></div>
+    <div class="aix-item"><label><input type="checkbox"><span><b>Statements</b><small>Jul and Aug 2026, PDF to email</small></span></label></div>
+  </div>
+  <p class="aix-note" data-aix-count role="status"></p>
+  <div class="aix-btns"><button type="button" class="aix-btn aix-btn--primary" data-aix-commit disabled>Confirm 0 of 3</button></div>
+  <p class="aix-btn aix-btn--done" data-aix-done hidden role="status">3 items confirmed</p>
+</div></template></article>
+
+<article data-id="failure" data-title="Failure card" data-pat="Failure state" data-desc="What failed, why, what is kept, and two to four next moves. The first is the safest.">
+<p class="attrs"><b>Behaviour:</b> buttons with <b>data-aix-say</b> write a message into <b>data-aix-into</b>. Replace with your own handlers.</p>
+<template><div class="aix-fail">
+  <div class="aix-card__head"><span class="aix-card__title">Couldn’t reach core banking</span><span class="aix-badge aix-badge--danger">Blocked</span></div>
+  <dl><div><dt>Why</dt><dd>The card processor hasn’t answered in 8 seconds.</dd></div><div><dt>Kept</dt><dd>Verification result and notes. Nothing was changed.</dd></div></dl>
+  <div class="aix-btns">
+    <button type="button" class="aix-btn aix-btn--primary" data-aix-say="Retrying. Last attempt 5:03:08 pm." data-aix-into="#fail-out">Retry</button>
+    <button type="button" class="aix-btn" data-aix-say="Continuing. Balance is marked not checked." data-aix-into="#fail-out">Continue without balance</button>
+    <button type="button" class="aix-btn" data-aix-say="Callback booked for 15 minutes." data-aix-into="#fail-out">Book callback</button>
+  </div>
+  <p class="aix-note aix-note--status" id="fail-out" role="status" hidden></p>
+</div></template></article>
+
+<article data-id="threshold" data-title="Threshold meter" data-pat="Threshold shown" data-desc="Draws the policy next to the score: where it sits, where the lines are, and what happens on each side.">
+<p class="attrs"><b>Behaviour:</b> <b>data-aix="threshold"</b> with <b>data-pass</b>, <b>data-step</b> and the three <b>data-*-text</b> messages. Emits <b>aix:choice</b> with the band.</p>
+<template><div class="aix-card" data-aix="threshold" data-pass="85" data-step="60" data-pass-text="Counts as a passed factor" data-step-text="Step up: ask one more factor" data-fail-text="Does not count. Use the other factors">
+  <div class="aix-card__head"><span class="aix-card__title">Voice biometrics</span><span class="aix-badge aix-badge--ok" data-aix-badge>89% match</span></div>
+  <div class="aix-meter" aria-hidden="true">
+    <div class="aix-meter__z" style="left:0;width:60%;background:#F3B8BC"></div>
+    <div class="aix-meter__z" style="left:60%;width:25%;background:#F5CDA6"></div>
+    <div class="aix-meter__z" style="left:85%;width:15%;background:#9BD7AF"></div>
+    <div class="aix-meter__pin" style="left:89%"></div>
+    <span class="aix-meter__tick" style="left:60%">60</span><span class="aix-meter__tick" style="left:85%">85</span>
+  </div>
+  <label class="aix-label" for="thr-in">Try a score</label>
+  <input id="thr-in" type="range" min="0" max="100" value="89">
+  <p class="aix-note" data-aix-result role="status"></p>
+  <p class="aix-note">Example policy, set by Fraud Ops, v3.2.</p>
+</div></template></article>
+
+<article data-id="summary" data-title="Structured summary" data-pat="Structured wrap-up with sentiment arc" data-desc="The call as fields, with sentiment as an arc, not a word. Edit has equal weight to Save.">
+<p class="attrs"><b>Classes:</b> aix-kv, aix-arc (two dots and a line), --good and --bad on values.</p>
+<template><div class="aix-card">
+  <div class="aix-card__head"><span class="aix-card__title">Call summary · ready for CRM</span><span class="aix-badge">Suggested</span></div>
+  <dl class="aix-kv">
+    <dt>Disposition</dt><dd>Card blocked, replacement ordered</dd>
+    <dt>Reference</dt><dd>SR-48213</dd>
+    <dt>Sentiment</dt><dd><span class="aix-arc">Worried <i></i><u></u><i></i> Relieved</span></dd>
+    <dt>First-call resolution</dt><dd class="aix-good">Yes</dd>
+  </dl>
+  <div class="aix-btns"><button type="button" class="aix-btn" style="flex:1">Edit summary</button><button type="button" class="aix-btn aix-btn--primary">Save to ticket &amp; close</button></div>
+</div></template></article>
+
+<article data-id="ladder" data-title="Autonomy ladder" data-pat="Autonomy ladder" data-desc="Per step, the level the AI works at, what it does and what the human controls.">
+<p class="attrs"><b>Behaviour:</b> a <b>data-aix="choice"</b> group; each button carries <b>data-level</b> and <b>data-msg</b>. The rungs are spans with matching <b>data-level</b>.</p>
+<template><div class="aix-card">
+  <div class="aix-choices" data-aix="choice" data-aix-level data-aix-out="#lad-out" role="group" aria-label="Step">
+    <button type="button" class="aix-choice" aria-pressed="false" data-level="0" data-msg="<div><b>NextIQ does</b>Ranks six intents.</div><div><b>The agent controls</b>Picks any card.</div>"><b>Intent prediction</b></button>
+    <button type="button" class="aix-choice" aria-pressed="true" data-level="1" data-msg="<div><b>NextIQ does</b>Runs four factors live.</div><div><b>The agent controls</b>Send OTP or Mark as verified.</div>"><b>Identity verification</b></button>
+    <button type="button" class="aix-choice" aria-pressed="false" data-level="2" data-msg="<div><b>NextIQ does</b>Bundles a multi-step change.</div><div><b>The agent controls</b>A named button per action.</div>"><b>Account action</b></button>
+  </div>
+  <div class="aix-rungs" aria-hidden="true"><span data-level="0">L0<br>Suggest</span><span data-level="1" aria-current="true">L1<br>Ask</span><span data-level="2">L2<br>Confirm</span><span data-level="3">L3<br>Notify</span><span data-level="4">L4<br>Auto</span></div>
+  <div class="aix-two" id="lad-out" role="status"><div><b>NextIQ does</b>Runs four factors live.</div><div><b>The agent controls</b>Send OTP or Mark as verified.</div></div>
+</div></template></article>
+
+</div>
+
+<script src="aix.js"></script>
+<script>
+(function(){
+  var lib=document.getElementById('lib'),src=document.querySelectorAll('#sources>article'),html='';
+  function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+  function dedent(s){
+    s=s.replace(/^\n+|\s+$/g,'');var lines=s.split('\n'),min=1e9;
+    lines.slice(1).forEach(function(l){if(l.trim()){var m=l.match(/^ */)[0].length;if(m<min)min=m;}});
+    if(min===1e9)min=0;
+    return lines.map(function(l,i){return i?l.slice(Math.min(min,l.match(/^ */)[0].length)):l;}).join('\n');
+  }
+  var items=[];
+  Array.prototype.forEach.call(src,function(a,i){
+    var t=a.querySelector('template'),code=dedent(t.innerHTML),n=('0'+(i+1)).slice(-2);
+    items.push(code);
+    html+='<article class="comp wrap" id="c-'+a.dataset.id+'" aria-labelledby="h-'+a.dataset.id+'"><div><div class="pat__meta"><span class="pat__num">Component '+n+'</span><span class="tag">'+a.dataset.pat+'</span></div><h3 id="h-'+a.dataset.id+'">'+a.dataset.title+'</h3><p class="body">'+a.dataset.desc+'</p>'+a.querySelector('.attrs').outerHTML+'<div class="codebar"><span>Markup</span><button type="button" class="copy" data-i="'+i+'">Copy HTML</button></div><pre class="code" tabindex="0">'+esc(code)+'</pre></div><div class="comp__prev"><div class="prev"><div class="aix">'+t.innerHTML+'</div></div></div></article>';
+  });
+  lib.innerHTML=html;
+  window.AIX&&AIX.sync(lib);
+  document.getElementById('count').textContent=src.length;
+  document.addEventListener('click',function(e){
+    var c=e.target.closest('.copy');
+    if(c){
+      var txt=items[+c.dataset.i],done=function(m){c.textContent=m;setTimeout(function(){c.textContent='Copy HTML';},1600);};
+      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(function(){done('Copied');},function(){fallback();});}else fallback();
+      function fallback(){var ta=document.createElement('textarea');ta.value=txt;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done('Copied');}catch(x){done('Select and copy');}document.body.removeChild(ta);}
+    }
+    var th=e.target.closest('[data-th]');
+    if(th){
+      document.querySelectorAll('[data-th]').forEach(function(b){b.setAttribute('aria-pressed',b===th);});
+      document.querySelectorAll('.aix').forEach(function(a){if(th.dataset.th)a.setAttribute('data-theme',th.dataset.th);else a.removeAttribute('data-theme');});
+    }
+  });
+})();
+</script>
+</body>
+</html>
