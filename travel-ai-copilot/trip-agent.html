@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="taif-rose">
 <head>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-33K0YHE1F7"></script>
@@ -25,7 +25,7 @@
   Earlier reference flow kept: step cards, search, ranked results, rooms, traveller details,
   plus the day-plan stage carried over from the earlier concierge (draft plan, refine, compare versions, rate, undo).
   Styling: design-system/ (tokens.json -> tokens.css, components.css), default blue theme.
-  Add data-theme="al-hateem" on <html> for the gold theme. Every colour, size, radius and duration below is a design token.
+  Theme: taif-rose (data-theme on <html>). al-hateem gives the gold theme. Every colour, size, radius and duration below is a design token.
   Flow: hotel, room, day plan, then payment (deposit or in full; card, UPI or net banking) with a talk-to-an-agent option before paying. Payment is a demo: nothing is charged.
   AI UX patterns applied (ai-ux-patterns skill, 14-pattern set):
    1 Refine output ......... sort + filters on results, live count
@@ -43,7 +43,7 @@
   14 Assistant pattern ..... price-pattern insight card, mutable, with "Why am I seeing this?"
 -->
 <style>
-/* App layer. Built on design-system/tokens.css + components.css (default blue theme).
+/* App layer. Built on design-system/tokens.css + components.css (theme: taif-rose).
    Every value is a design-system token; the old short names below are aliases kept for
    inline styles written by the script. */
 :root{
@@ -133,7 +133,7 @@ button.link{min-height:24px}
 #home{isolation:isolate;background:var(--semantic-background-canvas)}
 #home::before,#home::after{content:"";position:fixed;z-index:-1;width:min(720px,80vw);aspect-ratio:1;border-radius:50%;filter:blur(64px);opacity:.9;pointer-events:none;inset:auto}
 #home::before{top:-24vh;left:-10vw;height:auto;opacity:.7;background:radial-gradient(circle at 50% 50%,var(--semantic-background-gradient-glow-warm),transparent 66%)}
-#home::after{top:4vh;right:-6vw;opacity:.85;background:radial-gradient(circle at 50% 50%,var(--primitive-color-sky-200),transparent 64%)}
+#home::after{top:4vh;right:-6vw;opacity:.85;background:radial-gradient(circle at 50% 50%,var(--semantic-background-gradient-glow-cool),transparent 64%)}
 #home>.home-glow{position:fixed;z-index:-1;left:30vw;bottom:-30vh;width:min(560px,70vw);aspect-ratio:1;border-radius:50%;filter:blur(72px);background:radial-gradient(circle,var(--primitive-color-iris-200),transparent 70%);opacity:.7;pointer-events:none}
 .board,.home-l .ask{background:var(--semantic-background-glass-default);border:1px solid var(--semantic-border-glass);-webkit-backdrop-filter:blur(18px) saturate(150%);backdrop-filter:blur(18px) saturate(150%);box-shadow:var(--semantic-shadow-float)}
 .board button{background:var(--semantic-background-glass-strong);border-color:var(--semantic-border-glass)}

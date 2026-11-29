@@ -21,7 +21,25 @@ To use it in a page:
 <body class="ds">
 ```
 
-The default is the reference blue. Add `data-theme="al-hateem"` to `<html>` (or any container) for the gold brand.
+The library default is the reference blue. The app uses `data-theme="taif-rose"`: a deep rose (`color.taif.600` `#A3325B`, white text 6.6:1) named for the roses grown in Taif near Makkah, chosen so the app doesn't read like another blue product. Add `data-theme="al-hateem"` to `<html>` (or any container) for the gold brand.
+
+## App colour: Taif rose
+
+The Al Hateem concierge runs on `data-theme="taif-rose"`. The docs page opens in it too.
+
+| Step | Hex | Role |
+|---|---|---|
+| `taif.50` | `#FDF3F6` | tint, chat wash start |
+| `taif.100` | `#FBE4EC` | subtle brand fill, strong tint |
+| `taif.200` | `#F5C9D8` | subtle hover, disabled fill |
+| `taif.300` | `#EAA2BB` | accent on the dark surface |
+| `taif.500` | `#C4486F` | vivid brand, non-text use |
+| `taif.600` | `#A3325B` | primary fill, link, focus ring (white 6.6:1) |
+| `taif.700` | `#85264A` | hover, brand text |
+| `taif.800` | `#651D39` | pressed |
+| `taif.900` | `#3F1224` | darkest step, not used by a role yet |
+
+The theme also moves the info status roles to rose. Accent tags (blue, pink, green, orange, yellow) and the violet AI labels keep their own colours, because each tone carries a meaning.
 
 ## What was extracted from the recording
 
@@ -68,7 +86,7 @@ color.sky.600                 (themes override here)
 - **semantic**: roles, named by what a value is for. Property first, then role, variant and state: `background.brand.default`, `background.brand.subtle.hover`, `text.muted`, `text.on-brand`, `border.focus`, `background.success.bold`, `radius.card`, `shadow.float`. Themes override only this tier.
 - **component**: decisions for one component, always pointing at semantic tokens (or a primitive size for a height). They are declared on `:root, [data-theme]` so they re-resolve inside a themed subtree.
 
-Current counts: 125 primitive, 91 semantic and 81 component tokens, plus one theme overriding 23 semantic tokens.
+Current counts: 134 primitive, 91 semantic and 81 component tokens, plus two themes (`al-hateem`, `taif-rose`) that override semantic tokens only.
 
 ### Naming
 
@@ -133,7 +151,7 @@ Current counts: 125 primitive, 91 semantic and 81 component tokens, plus one the
 
 ## Used by
 
-`../trip-agent.html` links `tokens.css` and `components.css` in the default blue theme. Its own stylesheet keeps the app's class names (the script generates them) but every value is a token, and the old short variable names (`--ink`, `--sig`, ...) are aliases to semantic tokens. Add `data-theme="al-hateem"` to `<html>` to see it in the gold theme.
+`../trip-agent.html` links `tokens.css` and `components.css` and sets `data-theme="taif-rose"` on `<html>`. Its own stylesheet keeps the app's class names (the script generates them) but every value is a token, and the old short variable names (`--ink`, `--sig`, ...) are aliases to semantic tokens. Swap the attribute to `al-hateem` for the gold theme, or delete it for the reference blue.
 
 ## Not done yet
 

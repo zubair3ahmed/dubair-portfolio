@@ -539,14 +539,14 @@ footer{padding:48px 0 72px;color:var(--ink-3);font-size:14px;border-top:1px soli
       <p class="sub reveal">I took colours, type and components from a reference recording, then built the tokens before building the screens. The concierge uses nothing else.</p>
       <div class="dsgrid">
         <ul class="reveal">
-          <li>Three tiers of tokens: primitive values, semantic roles and component decisions. A theme swaps semantic roles only, so the reference blue and the Al Hateem gold run on the same components.</li>
-          <li>Text pairs were checked against WCAG AA before use. The reference button blue failed with white text, so text-bearing fills use a darker step.</li>
+          <li>Three tiers of tokens: primitive values, semantic roles and component decisions. A theme swaps semantic roles only, so the app's Taif rose and the Al Hateem gold run on the same components.</li>
+          <li>Text pairs were checked against WCAG AA before use. The app's primary is a deep rose, named for the roses grown in Taif near Makkah, and white text on it passes at 6.6:1.</li>
         </ul>
         <div class="metrics">
-          <div class="metric reveal"><small>Primitive</small><b>125 tokens</b></div>
+          <div class="metric reveal"><small>Primitive</small><b>134 tokens</b></div>
           <div class="metric reveal"><small>Semantic</small><b>91 tokens</b></div>
           <div class="metric reveal"><small>Component</small><b>81 tokens</b></div>
-          <div class="metric reveal"><small>Themes</small><b>Reference blue, Al Hateem gold</b></div>
+          <div class="metric reveal"><small>Themes</small><b>Taif rose (app), Al Hateem gold</b></div>
         </div>
       </div>
       <p class="reveal" style="margin-top:20px"><a class="chip" href="design-system/index.html" target="_blank" rel="noopener" style="text-decoration:none;color:var(--ink)"><b>Open the design system</b> &rarr;</a></p>
@@ -556,13 +556,13 @@ footer{padding:48px 0 72px;color:var(--ink-3);font-size:14px;border-top:1px soli
       <h3 class="reveal">Tokens in three tiers</h3>
       <p class="sub reveal">Each tier only references the one below it, so a rebrand changes the roles and nothing else.</p>
       <div class="tiercards">
-        <div class="tc reveal"><small>1 · Primitive</small><h4>Raw values</h4><p>Colour ramps, spacing, size, radius, type and motion. No meaning yet.</p><code>color.sky.600</code><code>space.16</code><code>radius.8</code></div>
+        <div class="tc reveal"><small>1 · Primitive</small><h4>Raw values</h4><p>Colour ramps, spacing, size, radius, type and motion. No meaning yet.</p><code>color.taif.600</code><code>space.16</code><code>radius.8</code></div>
         <div class="tc reveal"><small>2 · Semantic</small><h4>What a value is for</h4><p>Property, role, variant, state. Themes override only this tier.</p><code>background.brand.default</code><code>text.on-brand</code><code>border.focus</code></div>
         <div class="tc reveal"><small>3 · Component</small><h4>One component's choices</h4><p>Always point at semantic tokens, never at a raw colour.</p><code>button.primary.background.hover</code><code>input.border.focus</code><code>toast.info.text</code></div>
       </div>
-      <div class="chainrow reveal"><span>#1A6FD0</span><i>&rarr;</i><span>primitive color.sky.600</span><i>&rarr;</i><span>semantic background.brand.default</span><i>&rarr;</i><span>component button.primary.background.default</span></div>
+      <div class="chainrow reveal"><span>#A3325B</span><i>&rarr;</i><span>primitive color.taif.600</span><i>&rarr;</i><span>semantic background.brand.default</span><i>&rarr;</i><span>component button.primary.background.default</span></div>
       <div class="swgrid">
-        <div class="swg reveal"><h4>Semantic: brand, reference blue</h4><div class="sw"><i style="background:#1A6FD0"></i><div><b>background.brand.default</b><span>color.sky.600 · #1A6FD0</span></div></div><div class="sw"><i style="background:#175AAB"></i><div><b>background.brand.hover</b><span>color.sky.700 · #175AAB</span></div></div><div class="sw"><i style="background:#144884"></i><div><b>background.brand.pressed</b><span>color.sky.800 · #144884</span></div></div><div class="sw"><i style="background:#E1F1FE"></i><div><b>background.brand.subtle.default</b><span>color.sky.100 · #E1F1FE</span></div></div><div class="sw"><i style="background:#FFFFFF"></i><div><b>text.on-brand</b><span>color.white · #FFFFFF</span></div></div><div class="sw"><i style="background:#1A6FD0"></i><div><b>text.link</b><span>color.sky.600 · #1A6FD0</span></div></div><div class="sw"><i style="background:#0E1520"></i><div><b>background.inverse.default</b><span>color.ink.900 · #0E1520</span></div></div><p class="swn">White on sky.600 is 4.97:1. The brighter sky.500 is kept for non-text use. The Al Hateem gold theme swaps these roles only.</p></div>
+        <div class="swg reveal"><h4>Semantic: brand, Taif rose</h4><div class="sw"><i style="background:#A3325B"></i><div><b>background.brand.default</b><span>color.taif.600 · #A3325B</span></div></div><div class="sw"><i style="background:#85264A"></i><div><b>background.brand.hover</b><span>color.taif.700 · #85264A</span></div></div><div class="sw"><i style="background:#651D39"></i><div><b>background.brand.pressed</b><span>color.taif.800 · #651D39</span></div></div><div class="sw"><i style="background:#FBE4EC"></i><div><b>background.brand.subtle.default</b><span>color.taif.100 · #FBE4EC</span></div></div><div class="sw"><i style="background:#FFFFFF"></i><div><b>text.on-brand</b><span>color.white · #FFFFFF</span></div></div><div class="sw"><i style="background:#A3325B"></i><div><b>text.link</b><span>color.taif.600 · #A3325B</span></div></div><div class="sw"><i style="background:#0E1520"></i><div><b>background.inverse.default</b><span>color.ink.900 · #0E1520</span></div></div><p class="swn">White on taif.600 is 6.6:1. The Al Hateem gold theme swaps colour roles only.</p></div>
         <div class="swg reveal"><h4>Semantic: text, surfaces and borders</h4><div class="sw"><i style="background:#0E1520"></i><div><b>text.primary</b><span>color.ink.900 · #0E1520</span></div></div><div class="sw"><i style="background:#3A4756"></i><div><b>text.secondary</b><span>color.ink.700 · #3A4756</span></div></div><div class="sw"><i style="background:#5D6F84"></i><div><b>text.muted</b><span>color.ink.500 · #5D6F84</span></div></div><div class="sw"><i style="background:#DFE5EC"></i><div><b>border.default</b><span>color.ink.200 · #DFE5EC</span></div></div><div class="sw"><i style="background:#7F8EA0"></i><div><b>border.control</b><span>color.ink.450 · #7F8EA0</span></div></div><div class="sw"><i style="background:#FBFCFD"></i><div><b>background.subtle</b><span>color.ink.25 · #FBFCFD</span></div></div><div class="sw"><i style="background:#F7F9FB"></i><div><b>background.sunken</b><span>color.ink.50 · #F7F9FB</span></div></div><p class="swn">Field outlines use border.control so an input's edge is visible (3.2:1 or better).</p></div>
                       </div>
           </div>
@@ -570,7 +570,7 @@ footer{padding:48px 0 72px;color:var(--ink-3);font-size:14px;border-top:1px soli
     <div class="block">
       <h3 class="reveal">Components</h3>
       <p class="sub reveal">A few of the components, rendered from the same stylesheet the concierge uses.</p>
-      <div class="cmpgrid">
+      <div class="cmpgrid" data-theme="taif-rose">
       <div class="cmpc reveal">
         <div class="cmph"><b>Buttons</b><span>Primary, tonal, ghost, outline, disabled</span></div>
         <div class="stage ds"><button class="ds-btn" type="button">Confirm</button><button class="ds-btn ds-btn--tonal" type="button"><svg class="ds-ico" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Add to trip</button><button class="ds-btn ds-btn--ghost" type="button">Cancel</button><button class="ds-btn ds-btn--outline" type="button">Back</button><button class="ds-btn" type="button" disabled>Confirm</button></div>
@@ -589,7 +589,7 @@ footer{padding:48px 0 72px;color:var(--ink-3);font-size:14px;border-top:1px soli
       </div>
       <div class="cmpc reveal wide">
         <div class="cmph"><b>One component set, two themes</b><span>The theme swaps colour roles, not components</span></div>
-        <div class="stage ds"><div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;width:100%"><div class="ds" style="display:flex;flex-direction:column;gap:12px;align-items:flex-start"><span class="ds-micro">Reference blue</span><button class="ds-btn" type="button">Confirm</button><span class="ds-tag ds-tag--blue">Pay at check-in</span></div><div class="ds" data-theme="al-hateem" style="display:flex;flex-direction:column;gap:12px;align-items:flex-start"><span class="ds-micro">Al Hateem gold</span><button class="ds-btn" type="button">Confirm</button><span class="ds-tag ds-tag--yellow">Ready to book</span></div></div></div>
+        <div class="stage ds"><div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;width:100%"><div class="ds" style="display:flex;flex-direction:column;gap:12px;align-items:flex-start"><span class="ds-micro">Taif rose</span><button class="ds-btn" type="button">Confirm</button><span class="ds-tag ds-tag--blue">Pay at check-in</span></div><div class="ds" data-theme="al-hateem" style="display:flex;flex-direction:column;gap:12px;align-items:flex-start"><span class="ds-micro">Al Hateem gold</span><button class="ds-btn" type="button">Confirm</button><span class="ds-tag ds-tag--yellow">Ready to book</span></div></div></div>
       </div>
       </div>
     </div>

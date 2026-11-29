@@ -68,6 +68,15 @@
   --primitive-color-gold-700: #7A5B12;
   --primitive-color-gold-800: #2E2410;
   --primitive-color-gold-900: #1B1406;
+  --primitive-color-taif-50: #FDF3F6;
+  --primitive-color-taif-100: #FBE4EC;
+  --primitive-color-taif-200: #F5C9D8;
+  --primitive-color-taif-300: #EAA2BB;
+  --primitive-color-taif-500: #C4486F;
+  --primitive-color-taif-600: #A3325B;
+  --primitive-color-taif-700: #85264A;
+  --primitive-color-taif-800: #651D39;
+  --primitive-color-taif-900: #3F1224;
   --primitive-font-family-sans: 'Figtree', 'Google Sans', system-ui, sans-serif;
   --primitive-font-family-mono: 'JetBrains Mono', ui-monospace, monospace;
   --primitive-font-size-11: 11px;
@@ -249,6 +258,33 @@
   --semantic-text-inverse-accent: var(--primitive-color-gold-300);
   --semantic-border-focus: var(--primitive-color-gold-700);
   --semantic-border-inverse: var(--primitive-color-gold-700);
+}
+
+/* Theme: taif-rose (semantic overrides) */
+[data-theme="taif-rose"] {
+  --semantic-background-brand-default: var(--primitive-color-taif-600);
+  --semantic-background-brand-hover: var(--primitive-color-taif-700);
+  --semantic-background-brand-pressed: var(--primitive-color-taif-800);
+  --semantic-background-brand-vivid: var(--primitive-color-taif-500);
+  --semantic-background-brand-subtle-default: var(--primitive-color-taif-100);
+  --semantic-background-brand-subtle-hover: var(--primitive-color-taif-200);
+  --semantic-background-brand-disabled: var(--primitive-color-taif-200);
+  --semantic-background-tint: var(--primitive-color-taif-50);
+  --semantic-background-tint-strong: var(--primitive-color-taif-100);
+  --semantic-background-gradient-chat-start: var(--primitive-color-taif-50);
+  --semantic-background-gradient-chat-end: var(--primitive-color-sand-50);
+  --semantic-background-gradient-glow-warm: var(--primitive-color-taif-100);
+  --semantic-background-gradient-glow-cool: var(--primitive-color-sand-200);
+  --semantic-background-gradient-feature-end: var(--primitive-color-taif-200);
+  --semantic-background-info-subtle: var(--primitive-color-taif-50);
+  --semantic-background-info-bold: var(--primitive-color-taif-600);
+  --semantic-text-brand: var(--primitive-color-taif-700);
+  --semantic-text-link: var(--primitive-color-taif-600);
+  --semantic-text-prompt: var(--primitive-color-taif-600);
+  --semantic-text-info: var(--primitive-color-taif-700);
+  --semantic-text-inverse-accent: var(--primitive-color-taif-300);
+  --semantic-text-on-brand: var(--primitive-color-white);
+  --semantic-border-focus: var(--primitive-color-taif-600);
 }
 
 /* Tier 3: component (per-component decisions) */
