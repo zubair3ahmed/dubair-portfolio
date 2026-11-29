@@ -1,0 +1,6 @@
+/* Inter — the only UI face the Figma file uses (1290 of 1305 text runs).
+   No font binaries ship in the .fig, so Inter is loaded from Google Fonts.
+   The file also shows Söhne Halbfett on 15 runs at 22px (cover/section titles);
+   Söhne is a licensed face with no binary in the source — see readme.md. */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+:root{--font-sans:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;--font-display:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif}

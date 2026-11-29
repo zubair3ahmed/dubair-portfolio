@@ -1,0 +1,15 @@
+/* Elevation. Figma effect styles do not carry resolvable layer values in the
+   extracted file; the blur radii below are the ones the file's own elevation
+   documentation states (xs 2 / sm 3 / md 8 / lg 16 / xl 24 / 2xl 48 / 3xl 64)
+   layered over the file's shadow alpha tokens. See readme.md > Visual foundations. */
+:root{
+  --shadow-xs:0 1px 2px 0 var(--alpha-shadow-sm);
+  --shadow-sm:0 1px 3px 0 var(--alpha-shadow-md), 0 1px 2px -1px var(--alpha-shadow-md);
+  --shadow-md:0 4px 8px -2px var(--alpha-shadow-md), 0 2px 4px -2px var(--alpha-shadow-sm);
+  --shadow-lg:0 8px 16px -4px var(--alpha-shadow-md), 0 4px 6px -2px var(--alpha-shadow-sm);
+  --shadow-xl:0 12px 24px -4px var(--alpha-shadow-md), 0 8px 8px -4px var(--alpha-shadow-sm);
+  --shadow-2xl:0 24px 48px -12px rgba(16,24,40,0.18);
+  --shadow-3xl:0 32px 64px -12px rgba(16,24,40,0.14);
+  --focus-ring-brand:0 0 0 4px rgba(21,112,239,0.24);
+  --focus-ring-error:0 0 0 4px rgba(253,162,155,0.45);
+}

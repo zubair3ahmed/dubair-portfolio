@@ -1,0 +1,22 @@
+/* Type scale — derived from the Typography variable collection (33 float variables).
+   Sizes/line-heights are unitless tokens; these classes multiply them by 1px. */
+:root{
+  --text-display:var(--font-size-display);
+  --text-h1:var(--font-size-heading-1);
+  --text-h2:var(--font-size-heading-2);
+  --text-h3:var(--font-size-heading-3);
+}
+.cui-display-2xl{font-family:var(--font-display);font-weight:var(--font-weight-semibold);font-size:calc(var(--font-size-display-2xl) * 1px);line-height:calc(var(--line-height-display-2xl) * 1px);letter-spacing:calc(var(--letter-spacing-tight) * 1px);color:var(--text-body-primary)}
+.cui-display-xl{font-family:var(--font-display);font-weight:var(--font-weight-semibold);font-size:calc(var(--font-size-display-xl) * 1px);line-height:calc(var(--line-height-display-xl) * 1px);letter-spacing:calc(var(--letter-spacing-tight) * 1px);color:var(--text-body-primary)}
+.cui-display-lg{font-family:var(--font-display);font-weight:var(--font-weight-semibold);font-size:calc(var(--font-size-display-lg) * 1px);line-height:calc(var(--line-height-display-lg) * 1px);letter-spacing:calc(var(--letter-spacing-tight) * 1px);color:var(--text-body-primary)}
+.cui-display-md{font-family:var(--font-display);font-weight:var(--font-weight-medium);font-size:calc(var(--font-size-display-md) * 1px);line-height:calc(var(--line-height-display-md) * 1px);letter-spacing:calc(var(--letter-spacing-tight) * 1px);color:var(--text-body-primary)}
+.cui-display-sm{font-family:var(--font-display);font-weight:var(--font-weight-medium);font-size:calc(var(--font-size-display-sm) * 1px);line-height:calc(var(--line-height-display-sm) * 1px);color:var(--text-body-primary)}
+.cui-display-xs{font-family:var(--font-display);font-weight:var(--font-weight-medium);font-size:calc(var(--font-size-display-xs) * 1px);line-height:calc(var(--line-height-display-xs) * 1px);color:var(--text-body-primary)}
+.cui-text-xl{font-family:var(--font-sans);font-weight:var(--font-weight-regular);font-size:calc(var(--font-size-text-xl) * 1px);line-height:calc(var(--line-height-text-xl) * 1px);color:var(--text-body-primary)}
+.cui-text-lg{font-family:var(--font-sans);font-weight:var(--font-weight-regular);font-size:calc(var(--font-size-text-lg) * 1px);line-height:calc(var(--line-height-text-lg) * 1px);color:var(--text-body-primary)}
+.cui-text-md{font-family:var(--font-sans);font-weight:var(--font-weight-regular);font-size:calc(var(--font-size-text-md) * 1px);line-height:calc(var(--line-height-text-md) * 1px);color:var(--text-body-primary)}
+.cui-text-sm{font-family:var(--font-sans);font-weight:var(--font-weight-regular);font-size:calc(var(--font-size-text-sm) * 1px);line-height:calc(var(--line-height-text-sm) * 1px);color:var(--text-body-primary)}
+.cui-text-xs{font-family:var(--font-sans);font-weight:var(--font-weight-regular);font-size:calc(var(--font-size-text-xs) * 1px);line-height:calc(var(--line-height-text-xs) * 1px);color:var(--text-body-primary)}
+.cui-label{font-family:var(--font-sans);font-weight:var(--font-weight-medium);font-size:12px;line-height:100%;color:var(--input-text-label)}
+.cui-caption{font-family:var(--font-sans);font-weight:var(--font-weight-regular);font-size:calc(var(--font-size-caption) * 1px);line-height:100%;color:var(--text-neutral-tertiary)}
+.cui-strong{font-weight:var(--font-weight-semibold)}
