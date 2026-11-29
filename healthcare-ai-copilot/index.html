@@ -13,6 +13,41 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script src="./support.js"></script>
+<style>
+  .hc-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+  .hc-tabs button{font-family:var(--mono);font-size:12px;letter-spacing:1px;text-transform:uppercase;padding:10px 16px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+  .hc-tabs button[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+  .hc-tabs button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+</style>
+<style>
+  .hc-layers__h{font-family:var(--serif);font-weight:700;font-size:clamp(26px,2.8vw,34px);line-height:1.15;letter-spacing:-.015em;margin:0 0 12px;color:var(--ink)}
+  .hc-layer{display:grid;grid-template-columns:1fr 360px;gap:48px;align-items:start;padding:44px 0;border-top:1px solid var(--line)}
+  .hc-layer:nth-of-type(even){grid-template-columns:360px 1fr}
+  .hc-layer:nth-of-type(even) .hc-layer__text{order:2}
+  .hc-layer__tag{font-family:var(--mono);font-size:11.5px;letter-spacing:1.5px;text-transform:uppercase;color:var(--accent);margin:0 0 8px}
+  .hc-layer h3{font-family:var(--serif);font-size:clamp(22px,2.2vw,27px);line-height:1.2;margin:0 0 10px;color:var(--ink)}
+  .hc-layer__text>p{margin:0;max-width:none}
+  .hc-rat{margin:20px 0 0;display:grid;gap:14px;border-top:1px solid var(--line);padding-top:16px}
+  .hc-rat div{display:grid;grid-template-columns:150px 1fr;gap:16px}
+  .hc-rat dt{font-family:var(--mono);font-size:11px;letter-spacing:1.2px;text-transform:uppercase;color:var(--accent);padding-top:5px}
+  .hc-rat dd{margin:0;font-size:.86em;line-height:1.6;color:var(--muted)}
+  .hc-rat div:last-child dd{color:var(--ink);font-weight:600}
+  .hc-live{margin:0;display:flex;flex-direction:column;gap:10px}
+  .hc-live__box{aspect-ratio:404/792;width:100%;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;box-shadow:var(--shadow)}
+  .hc-live__box iframe{display:block;width:100%;height:100%;border:0}
+  .hc-pins{list-style:none;counter-reset:hp;margin:4px 0 0;padding:0;display:grid;gap:6px}
+  .hc-pins li{counter-increment:hp;position:relative;padding-left:30px;font-size:.78em;line-height:1.45;color:var(--ink)}
+  .hc-pins li::before{content:counter(hp);position:absolute;left:0;top:1px;width:21px;height:21px;border-radius:50%;background:#FF6A00;color:#fff;font-size:11px;font-weight:700;display:grid;place-items:center}
+  .hc-live figcaption{display:flex;justify-content:space-between;align-items:center;font-family:var(--mono);font-size:11px;letter-spacing:.8px;text-transform:uppercase;color:var(--muted)}
+  .hc-reset{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:5px 10px;cursor:pointer}
+  .hc-reset:hover{border-color:var(--accent);color:var(--accent)}
+  @media (max-width:900px){
+    .hc-layer,.hc-layer:nth-of-type(even){grid-template-columns:1fr;gap:24px}
+    .hc-layer:nth-of-type(even) .hc-layer__text{order:0}
+    .hc-live{max-width:360px}
+    .hc-rat div{grid-template-columns:1fr;gap:2px}
+  }
+</style>
 </head>
 <body>
 <x-dc>
@@ -636,7 +671,154 @@
       </figure>
     </div>
 
+    <div class="reveal hc-try" style="margin-top:44px">
+      <p style="max-width:none"><b>Watch the same lifecycle, then drive it yourself.</b> I rebuilt the copilot as a working prototype from my AI pattern library, using the same logic as above: the one-field-at-a-time HIPAA gate, the four-tier confidence bar with the evidence behind it, the script that turns to &ldquo;Mentioned&rdquo;, and the manual scheduler as the floor. The walkthrough plays one call end to end, including the moment the patient turns down the first slot. The click-through has every failure path: a rejected slot, low confidence, the wrong patient and a second intent.</p>
+      <div class="hc-tabs" role="tablist" aria-label="Copilot prototype view">
+        <button type="button" role="tab" id="hc-tab-play" aria-selected="true" aria-controls="hc-pane-play">Watch the walkthrough</button>
+        <button type="button" role="tab" id="hc-tab-click" aria-selected="false" aria-controls="hc-pane-click" tabindex="-1">Click through it yourself</button>
+      </div>
+      <figure class="fig" style="margin:14px 0 0">
+        <div class="win"><div class="win-bar"><span class="d"></span><span class="d"></span><span class="d"></span><span class="u">nextiq healthcare copilot · rescheduling a follow-up</span></div>
+        <div class="win-body" style="padding:0;background:#F3F5F9">
+          <div id="hc-pane-play" role="tabpanel" aria-labelledby="hc-tab-play">
+            <video id="hc-video" muted playsinline loop controls preload="metadata" poster="copilot-walkthrough-poster.jpg" aria-label="Walkthrough of the NextIQ healthcare copilot rescheduling a follow-up, about one minute" style="display:block;width:100%;height:auto;aspect-ratio:1280/768;background:#fff">
+              <source src="copilot-walkthrough.webm" type="video/webm">
+            </video>
+          </div>
+          <div id="hc-pane-click" role="tabpanel" aria-labelledby="hc-tab-click" hidden>
+            <iframe data-autoh data-src="copilot.html?view=full&amp;v=2" title="Interactive NextIQ healthcare copilot prototype with five scenarios" style="display:block;width:100%;height:900px;border:0"></iframe>
+          </div>
+        </div></div>
+        <figcaption>Fictional patient, provider and practice data. Confidence figures are illustrative points on the tier policy; the closing numbers are from the moderated study in section 15. <a href="copilot.html" target="_blank" rel="noopener">Open the prototype full screen &nearr;</a></figcaption>
+      </figure>
+    </div>
+
     <p class="reveal" style="margin-top:34px;max-width:none"><b>Prescriptions and billing, in the same canvas.</b> Scheduling was the deepest flow, but the intent model was built to generalize. When the patient pivots mid-call to "what do I owe?", NextIQ detects the second intent and surfaces the billing action — no new tab. Prescriptions followed the same pattern; deepening the refill flow with a live medication list was the top V2 item.</p>
+
+    <div class="hc-layers">
+      <p class="kicker reveal" style="margin-top:64px">How it’s built to think</p>
+      <h3 class="hc-layers__h reveal">Seven layers, one docked panel</h3>
+      <p class="reveal">Any capable copilot is answering seven questions at once: what does the human want, what does it already know, what’s the plan, what is it touching, who is in control, what actually happened, and can you see why. Each panel below is the live prototype, opened at the moment that layer matters. The numbered markers point at the pattern, and every panel can be clicked through.</p>
+      <div class="hc-layer reveal">
+        <div class="hc-layer__text">
+          <p class="hc-layer__tag">Layer 1 · Intent</p>
+          <h3>Detected, then confirmed</h3>
+          <p>The intent arrives as one plain sentence, a confidence bar and the patient’s own words. “Not this” sits right beside Confirm, so a wrong guess costs one click.</p>
+          <dl class="hc-rat">
+            <div><dt>Design decision</dt><dd>A sentence the agent can check at a glance beats a label. The four-tier bar is the one visual agents read instantly in testing, so it shipped over three other confidence treatments.</dd></div>
+            <div><dt>AI logic</dt><dd>Intent classification reads the live transcript. It was chosen over an LLM for speed at roughly 94% accuracy, and the score maps straight to a tier: pre-fill, suggest, options or hand to a human.</dd></div>
+            <div><dt>Principle</dt><dd>Recommend, don’t act.</dd></div>
+          </dl>
+        </div>
+        <figure class="hc-live">
+          <div class="hc-live__box"><iframe data-src="copilot.html?view=panel&amp;v=4&amp;scn=happy&amp;s=3&amp;pins=conf,evi,notthis" title="Interactive NextIQ panel: Detected, then confirmed"></iframe></div>
+          <ol class="hc-pins"><li>Confidence shown as a tier, not just a number</li><li>The quotes that triggered it</li><li>Override one click away</li></ol>
+          <figcaption><span>Interactive: use the blue buttons</span><button type="button" class="hc-reset">Reset</button></figcaption>
+        </figure>
+      </div>
+      <div class="hc-layer reveal">
+        <div class="hc-layer__text">
+          <p class="hc-layer__tag">Layer 2 · Context</p>
+          <h3>The patient arrives before hello</h3>
+          <p>The call lands already matched from the virtual assistant: caller ID, the IVA path and how many patients share the number. The agent reads it while the phone is still ringing.</p>
+          <dl class="hc-rat">
+            <div><dt>Design decision</dt><dd>The first seconds of a call are the most expensive. Showing the match and the IVA path up front removes the “who am I speaking with” scramble, and the household line flags when one number covers several patients.</dd></div>
+            <div><dt>AI logic</dt><dd>Matches caller ID against the patient record and reads the IVA path. If the number belongs to more than one patient, it asks the agent to pick before anything else happens.</dd></div>
+            <div><dt>Principle</dt><dd>Context before the conversation.</dd></div>
+          </dl>
+        </div>
+        <figure class="hc-live">
+          <div class="hc-live__box"><iframe data-src="copilot.html?view=panel&amp;v=4&amp;scn=happy&amp;s=1&amp;pins=callcard,guard" title="Interactive NextIQ panel: The patient arrives before hello"></iframe></div>
+          <ol class="hc-pins"><li>Matched before the agent speaks</li><li>Locked until verified</li></ol>
+          <figcaption><span>Interactive: use the blue buttons</span><button type="button" class="hc-reset">Reset</button></figcaption>
+        </figure>
+      </div>
+      <div class="hc-layer reveal">
+        <div class="hc-layer__text">
+          <p class="hc-layer__tag">Layer 3 · Planning and progress</p>
+          <h3>Identity before intent</h3>
+          <p>Verification is the first step of every plan. Date of birth, patient ID and ZIP are checked one at a time as the patient says them. Nothing is pre-ticked, and Continue only appears when all three match.</p>
+          <dl class="hc-rat">
+            <div><dt>Design decision</dt><dd>This is the one step designed to be un-skippable. One field at a time keeps the conversation moving, and the gate stays visible so the agent always knows how far the call has got.</dd></div>
+            <div><dt>AI logic</dt><dd>NextIQ does not read the chart, detect intent or pre-fill anything until identity matches. A mismatch freezes the pre-fill and escalates to the full verification modal.</dd></div>
+            <div><dt>Principle</dt><dd>Verify first. The gate never moves.</dd></div>
+          </dl>
+        </div>
+        <figure class="hc-live">
+          <div class="hc-live__box"><iframe data-src="copilot.html?view=panel&amp;v=4&amp;scn=happy&amp;s=2&amp;pins=vrow,matchbtn" title="Interactive NextIQ panel: Identity before intent"></iframe></div>
+          <ol class="hc-pins"><li>One field at a time, nothing pre-ticked</li><li>The agent confirms what they heard</li></ol>
+          <figcaption><span>Interactive: use the blue buttons</span><button type="button" class="hc-reset">Reset</button></figcaption>
+        </figure>
+      </div>
+      <div class="hc-layer reveal">
+        <div class="hc-layer__text">
+          <p class="hc-layer__tag">Layer 4 · Tools and actions</p>
+          <h3>Slots from the EHR, booked in the scheduler</h3>
+          <p>Open slots come straight from the provider’s calendar, earliest first. Picking one updates the pre-filled scheduler beside the panel, which stays fully editable.</p>
+          <dl class="hc-rat">
+            <div><dt>Design decision</dt><dd>The manual scheduler was kept as the floor the AI sits on. Every suggestion pre-fills that same form, so the agent can always take the wheel or ignore the AI and book by hand.</dd></div>
+            <div><dt>AI logic</dt><dd>Queries the EHR calendar for the provider and merges it with preferences from the transcript, so three lookups collapse into one card. The booking itself only fires after the agent confirms.</dd></div>
+            <div><dt>Principle</dt><dd>The human can always finish without the AI.</dd></div>
+          </dl>
+        </div>
+        <figure class="hc-live">
+          <div class="hc-live__box"><iframe data-src="copilot.html?view=panel&amp;v=4&amp;scn=happy&amp;s=4&amp;pins=slot,slotfb&amp;focus=slot" title="Interactive NextIQ panel: Slots from the EHR, booked in the scheduler"></iframe></div>
+          <ol class="hc-pins"><li>Real slots, earliest tagged</li><li>Agents rate every suggestion</li></ol>
+          <figcaption><span>Interactive: use the blue buttons</span><button type="button" class="hc-reset">Reset</button></figcaption>
+        </figure>
+      </div>
+      <div class="hc-layer reveal">
+        <div class="hc-layer__text">
+          <p class="hc-layer__tag">Layer 5 · Human control</p>
+          <h3>Nothing is said or sent until the agent does it</h3>
+          <p>The script is drafted in the agent’s voice with a tone switch. Use script turns it into “Mentioned”, and Confirm reschedule stays disabled until the slot has actually been offered.</p>
+          <dl class="hc-rat">
+            <div><dt>Design decision</dt><dd>Agents trusted the copilot once they saw they could edit before anything went out. A struck-through “Mentioned” line stops the same sentence being read twice when the call moves on.</dd></div>
+            <div><dt>AI logic</dt><dd>Drafts from slots already on screen, never new numbers. When the patient rejects a slot, it re-queries from the transcript and dims the old suggestion instead of deleting it.</dd></div>
+            <div><dt>Principle</dt><dd>Suggest, then wait for the human.</dd></div>
+          </dl>
+        </div>
+        <figure class="hc-live">
+          <div class="hc-live__box"><iframe data-src="copilot.html?view=panel&amp;v=4&amp;scn=happy&amp;s=4&amp;pins=tones,usebtn" title="Interactive NextIQ panel: Nothing is said or sent until the agent does it"></iframe></div>
+          <ol class="hc-pins"><li>Tone is the agent’s choice</li><li>Used by the agent, then marked Mentioned</li></ol>
+          <figcaption><span>Interactive: use the blue buttons</span><button type="button" class="hc-reset">Reset</button></figcaption>
+        </figure>
+      </div>
+      <div class="hc-layer reveal">
+        <div class="hc-layer__text">
+          <p class="hc-layer__tag">Layer 6 · Outcome</p>
+          <h3>One confirm, itemised</h3>
+          <p>Every downstream step is its own checkbox: book, text, reminder, clinical note and disposition. The clinical note is flagged and left unticked until the agent reviews it.</p>
+          <dl class="hc-rat">
+            <div><dt>Design decision</dt><dd>“Confirm all” would hide five decisions in one click. Itemising them keeps the speed of a single confirm while letting the agent drop a step, such as a text the patient didn’t consent to.</dd></div>
+            <div><dt>AI logic</dt><dd>Drafts the booking, SMS, reminder, note and disposition from the call. It runs only what is ticked, and clinical content never files to the chart without a human review.</dd></div>
+            <div><dt>Principle</dt><dd>Speed without hiding decisions.</dd></div>
+          </dl>
+        </div>
+        <figure class="hc-live">
+          <div class="hc-live__box"><iframe data-src="copilot.html?view=panel&amp;v=4&amp;scn=happy&amp;s=5&amp;pins=items,note" title="Interactive NextIQ panel: One confirm, itemised"></iframe></div>
+          <ol class="hc-pins"><li>Each step is its own decision</li><li>Clinical content waits for review</li></ol>
+          <figcaption><span>Interactive: use the blue buttons</span><button type="button" class="hc-reset">Reset</button></figcaption>
+        </figure>
+      </div>
+      <div class="hc-layer reveal">
+        <div class="hc-layer__text">
+          <p class="hc-layer__tag">Layer 7 · Transparency and recovery</p>
+          <h3>When it isn’t sure, it says so</h3>
+          <p>Below the threshold, NextIQ stops pre-filling and says “I’m not sure. Here’s what I heard.” It shows the quotes, offers the readings that fit and hands over the manual scheduler.</p>
+          <dl class="hc-rat">
+            <div><dt>Design decision</dt><dd>A copilot you can only trust when it’s right is just lucky. The bad days were designed as carefully as the good ones, and every failure path lands on the manual scheduler, never a dead end.</dd></div>
+            <div><dt>AI logic</dt><dd>A four-tier policy: pre-fill at 90% and above, suggest with evidence from 70%, options only from 44%, and anything lower, or anything clinical, routes to a human.</dd></div>
+            <div><dt>Principle</dt><dd>Fail toward the human.</dd></div>
+          </dl>
+        </div>
+        <figure class="hc-live">
+          <div class="hc-live__box"><iframe data-src="copilot.html?view=panel&amp;v=4&amp;scn=low&amp;s=3&amp;pins=lowcard,conf,manual" title="Interactive NextIQ panel: When it isn’t sure, it says so"></iframe></div>
+          <ol class="hc-pins"><li>Says it isn’t sure</li><li>Options-only tier, no pre-fill</li><li>The manual path always works</li></ol>
+          <figcaption><span>Interactive: use the blue buttons</span><button type="button" class="hc-reset">Reset</button></figcaption>
+        </figure>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -902,6 +1084,45 @@ class Component extends DCLogic {
   }
 }
 
+</script>
+<script>
+  // Interactive prototype frames report their content height.
+  addEventListener('message',function(e){
+    if(!e.data||typeof e.data.nqH!=='number'||e.data.nqH<100)return;
+    document.querySelectorAll('iframe[data-autoh]').forEach(function(f){if(f.contentWindow===e.source)f.style.height=Math.ceil(e.data.nqH)+'px';});
+  });
+</script>
+<script>
+  // Copilot walkthrough: tabs, lazy click-through, and autoplay (muted) only while the video is on screen.
+  // The page framework can re-render this section, so everything is delegated or re-attached.
+  (function(){
+    var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+    document.addEventListener('click',function(e){
+      var t=e.target.closest&&e.target.closest('.hc-tabs [role=tab]');if(!t)return;
+      var tabs=[].slice.call(t.parentNode.querySelectorAll('[role=tab]'));
+      tabs.forEach(function(x){var on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;
+        var p=document.getElementById(x.getAttribute('aria-controls'));if(!p)return;p.hidden=!on;
+        var f=p.querySelector('iframe');if(on&&f&&!f.getAttribute('src')&&f.dataset.src)f.src=f.dataset.src;});
+      var v=document.getElementById('hc-video');if(v&&t.id!=='hc-tab-play')v.pause();
+    });
+    if(reduce||!('IntersectionObserver' in window))return;
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;
+      if(e.isIntersecting&&e.intersectionRatio>.5&&!v.closest('[hidden]'))v.play().catch(function(){});else v.pause();
+    });},{threshold:[0,.5,1]});
+    var seen=null;
+    setInterval(function(){var v=document.getElementById('hc-video');if(v&&v!==seen){if(seen)io.unobserve(seen);io.observe(v);seen=v;}},700);
+  })();
+</script>
+<script>
+  // Load layer panels as they near the viewport. Re-attaches if the page re-renders the section.
+  (function(){
+    function load(f){if(!f.getAttribute('src')&&f.dataset.src)f.src=f.dataset.src;}
+    var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){load(e.target);io.unobserve(e.target);}});},{rootMargin:'600px 0px'}):null;
+    setInterval(function(){document.querySelectorAll('.hc-live iframe[data-src]:not([src])').forEach(function(f){if(f._obs)return;f._obs=1;if(io)io.observe(f);else load(f);});},600);
+  })();
+  // Reset a live layer panel (delegated: the page can re-render this section).
+  document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.hc-reset');if(!b)return;
+    var f=b.closest('.hc-live').querySelector('iframe');if(!f.getAttribute('src')){f.src=f.dataset.src;return;}try{f.contentWindow.location.reload();}catch(x){f.src=f.src;}});
 </script>
 </body>
 </html>

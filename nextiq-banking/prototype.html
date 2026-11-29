@@ -290,7 +290,7 @@ button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 
 </style>
 
-<link rel="stylesheet" href="nextiq-ui.css?v=1">
+<link rel="stylesheet" href="nextiq-ui.css?v=2">
 <div class="shell">
   <header class="intro">
     <div>
@@ -764,6 +764,7 @@ function render(){
   lanes.forEach((ln,li)=>{m+=`<div class="lane">${ln}</div>`+sc.map.map((col,ci)=>`<div class="c ${li===2?'ai':''} ${ci+1===st?'cur':''}">${col[li]}</div>`).join('');});
   $('map').innerHTML=m;
   fit();
+  schedulePins();
 }
 const Q=new URLSearchParams(location.search),VIEW=Q.get('view')||'';
 function fitPanel(){
@@ -774,6 +775,49 @@ function fitPanel(){
   scr.style.transformOrigin='0 0';scr.style.transform='scale('+s+') translate('+(-x)+'px,'+(-y)+'px)';
   const si=$('stageInner');si.style.width=w+'px';si.style.height=(pr.height*s)+'px';
 }
+
+/* ===== pattern pins (panel embeds): ripple markers anchored to the pattern they point at ===== */
+const PINS=(Q.get('pins')||'').split(',').filter(Boolean);
+const PIN_FIND={
+ sughot:()=>document.querySelector('.nqp .sug.hot'),
+ callcard:()=>fx('.nqp .cm',/Incoming call|Priority call/),
+ urgenttag:()=>document.querySelector('.nqp .bd.r'),
+ blockfirst:()=>fx('.nqp .cm',/Block the card before/),
+ verify:()=>fx('.nqp .cm',/Verify caller/),
+ notenrolled:()=>document.querySelector('.nqp .chk .d.na'),
+ conf:()=>fx('.nqp .chk',/Voice biometrics/),
+ freeze:()=>document.querySelector('.nqp .btns .mb:not(.pri):not(.done)'),
+ blockbtn:()=>document.querySelector('.nqp .btns .mb.pri'),
+ tones:()=>document.querySelector('.nqp .tones'),
+ said:()=>document.querySelector('.nqp .row2 .mb'),
+ kv:()=>document.querySelector('.nqp .kv'),
+ follow:()=>fx('.nqp .lbl',/Follow-ups/),
+ sentiment:()=>{const d=[...document.querySelectorAll('.nqp .kv dt')].find(e=>/Sentiment/.test(e.textContent));return d&&d.nextElementSibling;},
+ source:()=>document.querySelector('.nqp .src'),
+ disc:()=>document.querySelector('.nqp .disc'),
+ guard:()=>fx('.nqp .row',/SSN/)
+};
+function fx(sel,rx){return [...document.querySelectorAll(sel)].find(e=>rx.test(e.textContent));}
+function placePins(){
+ if(VIEW!=='panel'||!PINS.length)return;
+ const scr=$('screen'),pn=document.querySelector('.nqp'),fd=$('feed');if(!scr||!pn)return;
+ scr.querySelectorAll('.pin').forEach(e=>e.remove());
+ const FOC=Q.get('focus');
+ if(FOC&&fd&&!fd._foc&&st===(+(Q.get('s'))||1)){fd._foc=1;const fe=PIN_FIND[FOC]&&PIN_FIND[FOC]();if(fe){const kk=scr.getBoundingClientRect().width/1600;fd.scrollTop+=(fe.getBoundingClientRect().top-fd.getBoundingClientRect().top)/kk-110;}}
+ const sr=scr.getBoundingClientRect(),k=sr.width/1600,pr=pn.getBoundingClientRect(),fr=fd?fd.getBoundingClientRect():pr;
+ PINS.forEach((id,i)=>{
+  const f=PIN_FIND[id],el=f&&f();if(!el)return;
+  const r=el.getBoundingClientRect(),cy=r.top+r.height/2;
+  const inFeed=fd&&fd.contains(el);
+  if(inFeed&&(cy<fr.top+8||cy>fr.bottom-8))return;
+  if(cy<pr.top+60||cy>pr.bottom-8)return;
+  const p=document.createElement('div');p.className='pin';p.setAttribute('aria-hidden','true');
+  const corner=/^(freeze|blockbtn|said|tones)$/.test(id);
+  p.style.left=(corner?(r.right-6-sr.left)/k:(pr.left-sr.left)/k+9)+'px';p.style.top=(((corner?r.top:cy)-sr.top)/k)+'px';
+  p.innerHTML='<i>'+(i+1)+'</i>';scr.appendChild(p);
+ });
+}
+function schedulePins(){setTimeout(()=>requestAnimationFrame(placePins),80);const fd=$('feed');if(fd&&!fd._pins){fd._pins=1;fd.addEventListener('scroll',placePins);}}
 function postH(){try{parent.postMessage({nqH:Math.ceil(document.querySelector('.shell').getBoundingClientRect().height)+2},'*');}catch(e){}}
 function fit(){
   if(VIEW==='panel'){fitPanel();return;}

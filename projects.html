@@ -11,6 +11,17 @@
   gtag('config', 'G-33K0YHE1F7');
 </script>
   <meta charset="UTF-8" />
+<script>
+  /* Cover-image fallback: if a project cover fails to load, use its data-fallback,
+     otherwise a neutral placeholder, so a card never shows a broken image. */
+  document.addEventListener('error',function(e){
+    var i=e.target;if(!i||i.tagName!=='IMG'||!i.closest||!i.closest('.card__cover,.project__cover'))return;
+    if(i.dataset.fallback&&!i.dataset.fbTried){i.dataset.fbTried='1';i.src=i.dataset.fallback;return;}
+    if(i.dataset.fbDone)return;i.dataset.fbDone='1';
+    i.src='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="875"><rect width="100%" height="100%" fill="#EEF0F3"/><text x="50%" y="50%" fill="#8A91A3" font-family="sans-serif" font-size="40" text-anchor="middle">'+(i.alt||'Preview').split(/[:\u2014]/)[0].replace(/[<&>]/g,'')+'</text></svg>');
+    i.style.objectFit='cover';
+  },true);
+</script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Projects — Syed Zubair Ahmed</title>
   <meta name="description" content="Selected case studies and projects by Syed Zubair Ahmed — AI healthcare, enterprise UX, design systems, e-commerce, and live commerce." />
@@ -107,6 +118,28 @@
       </div>
 
       <div class="cards">
+
+        <article class="card card--lime" data-card data-category="enterprise-saas cx ai-agents">
+          <div class="card__top">
+            <span class="card__index mono">New / Work Management</span>
+            <span class="card__icon card__icon--arrow">↗</span>
+          </div>
+          <figure class="card__cover" style="background:#F4F5F7"><img data-fallback="structflow/img/dashboard.jpg" src="images/structflow-cover.gif" alt="StructFlow admin dashboard: KPI tiles, task status chart, hours logged and a needs-attention list" loading="lazy" style="object-fit:contain;height:100%" /></figure>
+          <h3 class="card__title display">StructFlow — Structural Engineering Teams Create Projects and Jobs From One Typed Line, With AI Filling In the Details</h3>
+          <p class="card__desc">
+            <strong>Problem:</strong> A structural design firm could not quickly answer project margin, individual contribution or delivery risk.<br>
+            <strong>Solution:</strong> One workspace with two roles, and task and project creation from a single typed line that shows its working.
+          </p>
+          <div class="card__metrics">
+            <div class="metric"><strong>3</strong><span class="mono">Days, initial draft</span></div>
+            <div class="metric"><strong>2</strong><span class="mono">Roles</span></div>
+            <div class="metric"><strong>12</strong><span class="mono">Screens</span></div>
+          </div>
+          <div class="card__foot">
+            <div class="card__tags mono"><span>Enterprise SaaS</span><span>AI-assisted forms</span><span>Design System</span></div>
+            <a class="card__open" href="structflow/index.html" target="_blank" rel="noopener" data-cursor="open" aria-label="View StructFlow case study">View Case Study <i>↗</i></a>
+          </div>
+        </article>
 
         <article class="card card--lime" data-card data-category="enterprise-saas cx ai-agents">
           <div class="card__top">
@@ -311,6 +344,7 @@
           </div>
         </article>
 
+<!-- Hidden: NextIQ Banking / FinServ (restore by removing this comment)
         <article class="card card--teal" data-card data-category="enterprise-saas cx ai-agents proptech-fintech">
           <div class="card__top">
             <span class="card__index mono">10</span>
@@ -332,10 +366,11 @@
             <a class="card__open" href="nextiq-banking/index.html" target="_blank" rel="noopener" data-cursor="open" aria-label="View NextIQ Banking case study">View Case Study <i>↗</i></a>
           </div>
         </article>
+        -->
 
         <article class="card card--purple" data-card data-category="">
           <div class="card__top">
-            <span class="card__index mono">11</span>
+            <span class="card__index mono">10</span>
             <span class="card__cat mono">Open · Past &amp; freelance work</span>
           </div>
           <figure class="card__cover"><img src="images/warm-work-4.png" alt="Telehealth web design — connect with a doctor in minutes, landing page mockups" loading="lazy" /></figure>

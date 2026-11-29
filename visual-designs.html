@@ -230,6 +230,76 @@
     @media (max-width: 480px) {
       .gallery { columns: 2; }
     }
+  
+    /* ---------- Collection tabs ---------- */
+    .vd-tabs{max-width:var(--maxw);margin:0 auto 32px;padding:0 clamp(20px,5vw,64px);display:flex;gap:6px;border-bottom:1px solid var(--border)}
+    .vd-tabs button{font:500 15px/1 var(--font);color:var(--muted);background:none;border:0;border-bottom:2px solid transparent;padding:14px 4px;margin:0 12px -1px 0;cursor:pointer;display:inline-flex;gap:8px;align-items:center}
+    .vd-tabs button span{font:500 12px/1 var(--font-mono);color:var(--muted);border:1px solid var(--border);border-radius:6px;padding:3px 6px}
+    .vd-tabs button[aria-selected=true]{color:var(--fg);border-bottom-color:var(--accent)}
+    .vd-tabs button[aria-selected=true] span{color:#050505;background:var(--accent);border-color:var(--accent)}
+    .vd-tabs button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+    [role=tabpanel][hidden]{display:none!important}
+    /* ---------- Visual UI designs ---------- */
+    .ui{max-width:var(--maxw);margin:0 auto;padding:0 clamp(20px,5vw,64px) 80px}
+    .ui-intro{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:28px}
+    .ui-kicker{font-family:var(--font-mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);margin-bottom:10px}
+    .ui-intro h2{font-size:clamp(24px,3vw,34px);font-weight:700;letter-spacing:-.02em;line-height:1.15}
+    .ui-intro p{color:var(--muted);margin-top:8px;font-size:15px}
+    .ui-links{display:flex;gap:10px;flex-wrap:wrap}
+    .ui-links a{font-size:14px;font-weight:500;padding:10px 16px;border:1px solid var(--border);border-radius:8px;color:var(--fg)}
+    .ui-links a:hover{border-color:var(--accent);color:var(--accent)}
+    .ui-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+    .ui-card{background:#0d0d0d;border:1px solid var(--border);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+    .ui-card--wide{grid-column:1/-1}
+    .ui-media{position:relative;display:block;width:100%;padding:0;border:0;background:#161616;cursor:zoom-in;text-align:left}
+    .ui-bar{display:flex;gap:6px;padding:9px 12px;background:#161616;border-bottom:1px solid var(--border)}
+    .ui-bar i{width:9px;height:9px;border-radius:50%;background:#333}
+    .ui-media video{display:block;width:100%;height:auto;aspect-ratio:16/10;background:#fff}
+    .ui-badge{position:absolute;right:12px;top:42px;font:500 11px/1 var(--font-mono);letter-spacing:.04em;color:#050505;background:var(--accent);border-radius:6px;padding:6px 8px}
+    .ui-media:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+    .ui-body{padding:18px 20px 20px}
+    .ui-body h3{font-size:19px;font-weight:700;letter-spacing:-.01em}
+    .ui-body p{color:var(--muted);font-size:14.5px;line-height:1.55;margin-top:6px;max-width:760px}
+    .ui-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+    .ui-tags span{font:500 11.5px/1 var(--font-mono);color:var(--muted);border:1px solid var(--border);border-radius:6px;padding:6px 8px}
+    .ui-sub{font-size:18px;font-weight:700;margin:44px 0 16px}
+    .ui-sub--first{margin-top:0}
+    .ui-stills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+    .ui-still{padding:0;border:1px solid var(--border);border-radius:10px;overflow:hidden;background:#0d0d0d;cursor:zoom-in;text-align:left;color:var(--fg)}
+    .ui-still img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;transition:transform .4s ease}
+    .ui-still:hover img{transform:scale(1.03)}
+    .ui-still span{display:block;padding:10px 12px;font-size:13px;color:var(--muted)}
+    .ui-still:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+    .ui-stills--work{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+    .ui-stills--work img{aspect-ratio:1708/1080;height:auto;display:block;background:#fff}
+    .ui-stills--work span{padding:12px 16px 16px;font-size:14px;line-height:1.5}
+    .ui-stills--work b{display:block;color:var(--fg);font-size:16px;margin-bottom:2px}
+    .ui-stills--work .ui-still{font-family:var(--font)}
+    .vd-tabs{overflow-x:auto;scrollbar-width:none}
+    .vd-tabs button{white-space:nowrap;flex:none}
+    .ui-view{position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#050505;color:var(--fg)}
+    .ui-view::backdrop{background:#050505}
+    .ui-view[open]{display:flex;flex-direction:column}
+    .ui-view__bar{display:flex;align-items:center;gap:16px;padding:12px 16px 12px 20px;border-bottom:1px solid var(--border)}
+    .ui-view__bar p{flex:1;font-size:15px;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    .ui-view__x{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);color:#fff;font-size:22px;cursor:pointer}
+    .ui-view__x:hover{background:rgba(255,255,255,.14)}
+    .ui-view__stage{flex:1;min-height:0;display:grid;place-items:center;padding:20px}
+    .ui-view__stage video,.ui-view__stage img{max-width:100%;max-height:100%;width:auto;height:auto;border-radius:8px;background:#fff}
+    @media(max-width:860px){.ui-grid,.ui-stills{grid-template-columns:1fr}.ui-badge{top:38px}}
+    @media (prefers-reduced-motion:reduce){.ui-still img{transition:none}}
+  
+    /* ---------- Design systems tab ---------- */
+    .ds-grid{grid-template-columns:1fr}
+    .ds-card{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
+    .ds-card .ui-body{padding:24px 26px;display:flex;flex-direction:column}
+    .ds-ctx{font-family:var(--font-mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);margin:0 0 8px!important}
+    .ds-card h3{font-size:22px}
+    .ds-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:18px}
+    .ds-links a{font-size:13.5px;font-weight:500;padding:9px 14px;border:1px solid var(--border);border-radius:8px}
+    .ds-links a:first-child{background:var(--accent);color:#050505;border-color:var(--accent)}
+    .ds-links a:hover{border-color:var(--accent)}
+    @media(max-width:960px){.ds-card{grid-template-columns:1fr}}
   </style>
 </head>
 <body>
@@ -249,14 +319,14 @@
 
   <!-- Hero -->
   <section class="hero">
-    <p class="hero__eyebrow">Digital Marketing &middot; Meta Ads &middot; Creative Design</p>
+    <p class="hero__eyebrow">Product UI &middot; Meta Ads &middot; Creative Design</p>
     <h1 class="hero__title">Visual Designs<em>.</em></h1>
     <p class="hero__sub">
-      Meta Ads creatives &amp; product page designs — crafted using AI-assisted workflows
-      and Photoshop for high-converting digital campaigns.
+      Mobile apps, e-commerce websites and dashboards, plus Meta Ads creatives &amp; product page designs
+      crafted with AI-assisted workflows and Photoshop.
     </p>
     <div class="hero__count">
-      <strong>29</strong> creatives in this collection
+      <strong>14</strong> mobile &amp; web showcases &middot; <strong>3</strong> dashboard loops &middot; <strong>4</strong> design systems &middot; <strong>29</strong> ad creatives
     </div>
     <div class="hero__socials">
       <a class="btn-social btn-social--behance" href="https://www.behance.net/ZuuAhmed" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 7h-7V5h7v2zm1.726 10c-.442 1.297-2.029 3-5.101 3-3.074 0-5.564-1.729-5.564-5.675 0-3.91 2.325-5.92 5.466-5.92 3.082 0 4.964 1.782 5.375 4.426.078.506.109 1.188.095 2.14H15.97c.13 3.211 3.483 3.312 4.588 2.029h3.168zm-7.686-4h4.965c-.105-1.547-1.136-2.219-2.477-2.219-1.466 0-2.277.768-2.488 2.219zm-9.574 6.988H0V5.021h6.953c5.476.081 5.58 5.444 2.72 6.906 3.461 1.26 3.577 8.061-3.207 8.061zM3 11h3.584c2.508 0 2.906-3-.312-3H3v3zm3.391 3H3v3.016h3.341c3.055 0 2.868-3.016.05-3.016z"/></svg> View on Behance &#8599;</a>
@@ -265,6 +335,157 @@
     </div>
   </section>
 
+
+  <!-- Tabs -->
+  <div class="vd-tabs" role="tablist" aria-label="Collections">
+    <button type="button" role="tab" id="t-apps" aria-controls="p-apps" aria-selected="true">Mobile &amp; web UI <span>14</span></button>
+    <button type="button" role="tab" id="t-ui" aria-controls="p-ui" aria-selected="false" tabindex="-1">Dashboards <span>3</span></button>
+    <button type="button" role="tab" id="t-ds" aria-controls="p-ds" aria-selected="false" tabindex="-1">Design systems <span>4</span></button>
+    <button type="button" role="tab" id="t-ads" aria-controls="p-ads" aria-selected="false" tabindex="-1">Meta ad creatives <span>29</span></button>
+  </div>
+
+  <!-- Mobile & web UI -->
+  <section class="ui" id="p-apps" role="tabpanel" aria-labelledby="t-apps">
+    <div class="ui-intro">
+      <div>
+        <p class="ui-kicker">Mobile apps &middot; websites &middot; e-commerce</p>
+        <h2>Different products, platforms and audiences</h2>
+        <p>Selected screens from my UI portfolio. Select one to view it full size.</p>
+      </div>
+      <div class="ui-links"><a href="https://xd.adobe.com/view/6d701ed2-eb90-4d79-5fcb-a780421d407e-1b41/?fullscreen" target="_blank" rel="noopener">Full Adobe XD portfolio &#8599;</a></div>
+    </div>
+    <h3 class="ui-sub ui-sub--first">Mobile apps</h3>
+    <div class="ui-stills ui-stills--work">
+      <button type="button" class="ui-still" data-img="images/ui-work/app-healthcare.jpg" data-title="Healthcare app"><img src="images/ui-work/app-healthcare.jpg" width="1708" height="1080" alt="Healthcare app: Onboarding, sign-up, doctor search and booking." loading="lazy"><span><b>Healthcare app</b>Onboarding, sign-up, doctor search and booking.</span></button>
+      <button type="button" class="ui-still" data-img="images/ui-work/app-real-estate.jpg" data-title="SwipeState: real estate app"><img src="images/ui-work/app-real-estate.jpg" width="1708" height="1080" alt="SwipeState: real estate app: Swipeable listings, agent menu, property types and details." loading="lazy"><span><b>SwipeState: real estate app</b>Swipeable listings, agent menu, property types and details.</span></button>
+      <button type="button" class="ui-still" data-img="images/ui-work/app-shopping.jpg" data-title="Shopping app"><img src="images/ui-work/app-shopping.jpg" width="1708" height="1080" alt="Shopping app: Home deals, product page, cart and checkout." loading="lazy"><span><b>Shopping app</b>Home deals, product page, cart and checkout.</span></button>
+      <button type="button" class="ui-still" data-img="images/ui-work/app-dating.jpg" data-title="Dating app"><img src="images/ui-work/app-dating.jpg" width="1708" height="1080" alt="Dating app: Discovery, match chats, planning a date and calls." loading="lazy"><span><b>Dating app</b>Discovery, match chats, planning a date and calls.</span></button>
+      <button type="button" class="ui-still" data-img="images/ui-work/app-school.jpg" data-title="School app"><img src="images/ui-work/app-school.jpg" width="1708" height="1080" alt="School app: Class feed, attendance, schedule and assignments." loading="lazy"><span><b>School app</b>Class feed, attendance, schedule and assignments.</span></button>
+      <button type="button" class="ui-still" data-img="images/ui-work/app-ar.jpg" data-title="Wexxle: AR app"><img src="images/ui-work/app-ar.jpg" width="1708" height="1080" alt="Wexxle: AR app: Feed, discovery grid, profile, watchers and scenes." loading="lazy"><span><b>Wexxle: AR app</b>Feed, discovery grid, profile, watchers and scenes.</span></button>
+    </div>
+    <h3 class="ui-sub">Web and e-commerce</h3>
+    <div class="ui-stills ui-stills--work">
+      <button type="button" class="ui-still" data-img="images/ui-work/web-marketplace.jpg" data-title="Marketplace home page"><img src="images/ui-work/web-marketplace.jpg" width="1708" height="1080" alt="Marketplace home page: Pedija: search, categories and local stores." loading="lazy"><span><b>Marketplace home page</b>Pedija: search, categories and local stores.</span></button>
+      <button type="button" class="ui-still" data-img="images/ui-work/web-listing.jpg" data-title="Product listing with filters"><img src="images/ui-work/web-listing.jpg" width="1708" height="1080" alt="Product listing with filters: Grocery category page with category, brand and price filters." loading="lazy"><span><b>Product listing with filters</b>Grocery category page with category, brand and price filters.</span></button>
+      <button type="button" class="ui-still" data-img="images/ui-work/web-product.jpg" data-title="Product detail page"><img src="images/ui-work/web-product.jpg" width="1708" height="1080" alt="Product detail page: Variants, sizes, offers and add to cart." loading="lazy"><span><b>Product detail page</b>Variants, sizes, offers and add to cart.</span></button>
+      <button type="button" class="ui-still" data-img="images/ui-work/web-checkout.jpg" data-title="Step-by-step checkout"><img src="images/ui-work/web-checkout.jpg" width="1708" height="1080" alt="Step-by-step checkout: Sign-in, order type, address and delivery slot beside the order summary." loading="lazy"><span><b>Step-by-step checkout</b>Sign-in, order type, address and delivery slot beside the order summary.</span></button>
+      <button type="button" class="ui-still" data-img="images/ui-work/web-tracking.jpg" data-title="Live order tracking"><img src="images/ui-work/web-tracking.jpg" width="1708" height="1080" alt="Live order tracking: Map, arrival time, driver contact and order status." loading="lazy"><span><b>Live order tracking</b>Map, arrival time, driver contact and order status.</span></button>
+      <button type="button" class="ui-still" data-img="images/ui-work/web-fashion.jpg" data-title="Fashion e-commerce website"><img src="images/ui-work/web-fashion.jpg" width="1708" height="1080" alt="Fashion e-commerce website: Brand story page and a filtered product grid." loading="lazy"><span><b>Fashion e-commerce website</b>Brand story page and a filtered product grid.</span></button>
+      <button type="button" class="ui-still" data-img="images/ui-work/web-services.jpg" data-title="Home services marketplace"><img src="images/ui-work/web-services.jpg" width="1708" height="1080" alt="Home services marketplace: Service categories, locations and app download." loading="lazy"><span><b>Home services marketplace</b>Service categories, locations and app download.</span></button>
+      <button type="button" class="ui-still" data-img="images/ui-work/web-dispatch.jpg" data-title="Food delivery dispatcher"><img src="images/ui-work/web-dispatch.jpg" width="1708" height="1080" alt="Food delivery dispatcher: Order creation and a live map for dispatch staff." loading="lazy"><span><b>Food delivery dispatcher</b>Order creation and a live map for dispatch staff.</span></button>
+    </div>
+  </section>
+
+  <!-- Dashboards -->
+  <section class="ui" id="p-ui" role="tabpanel" aria-labelledby="t-ui" hidden>
+    <div class="ui-intro">
+      <div>
+        <p class="ui-kicker">StructFlow &middot; work management for a structural design firm</p>
+        <h2>Key dashboard screens, recorded from the working prototype</h2>
+        <p>Not mock-ups: every loop is the live app being used. Select one to watch it full size.</p>
+      </div>
+      <div class="ui-links"><a href="structflow/index.html" target="_blank" rel="noopener">Read the case study &#8599;</a><a href="structflow/prototype.html" target="_blank" rel="noopener">Try the prototype &#8599;</a></div>
+    </div>
+    <div class="ui-grid">
+      <article class="ui-card ui-card--wide">
+        <button type="button" class="ui-media" data-video="images/ui-structflow/dashboard.webm" data-title="A calm first screen" aria-label="Play A calm first screen larger">
+          <span class="ui-bar"><i></i><i></i><i></i></span>
+          <video muted loop playsinline preload="none" poster="images/ui-structflow/dashboard-poster.jpg" aria-hidden="true"><source src="images/ui-structflow/dashboard.webm" type="video/webm"></video>
+          <span class="ui-badge">HD · live loop</span>
+        </button>
+        <div class="ui-body"><h3>A calm first screen</h3><p>Four numbers, a task donut, hours by day, what needs attention and upcoming milestones. Charts animate in so the eye has an order.</p><div class="ui-tags"><span>Dashboard</span><span>Data viz</span></div></div>
+      </article>
+      <article class="ui-card">
+        <button type="button" class="ui-media" data-video="images/ui-structflow/task.webm" data-title="One line in, a full task out" aria-label="Play One line in, a full task out larger">
+          <span class="ui-bar"><i></i><i></i><i></i></span>
+          <video muted loop playsinline preload="none" poster="images/ui-structflow/task-poster.jpg" aria-hidden="true"><source src="images/ui-structflow/task.webm" type="video/webm"></video>
+          <span class="ui-badge">HD · live loop</span>
+        </button>
+        <div class="ui-body"><h3>One line in, a full task out</h3><p>Typing “Column schedule Prestige Towers @Amit !high due fri 8h” fills project, assignee, priority, date and estimate, tagged Auto, with the reasons one click away.</p><div class="ui-tags"><span>Smart fill</span><span>Forms</span><span>AI-assisted</span></div></div>
+      </article>
+      <article class="ui-card">
+        <button type="button" class="ui-media" data-video="images/ui-structflow/profile.webm" data-title="From a report to a person" aria-label="Play From a report to a person larger">
+          <span class="ui-bar"><i></i><i></i><i></i></span>
+          <video muted loop playsinline preload="none" poster="images/ui-structflow/profile-poster.jpg" aria-hidden="true"><source src="images/ui-structflow/profile.webm" type="video/webm"></video>
+          <span class="ui-badge">HD · live loop</span>
+        </button>
+        <div class="ui-body"><h3>From a report to a person</h3><p>Reports show revenue and profit per person; a name opens the staff profile with hours, revenue and profit for every project.</p><div class="ui-tags"><span>Reports</span><span>Tables</span><span>Profiles</span></div></div>
+      </article>
+    </div>
+  </section>
+
+
+  <!-- Design systems -->
+  <section class="ui" id="p-ds" role="tabpanel" aria-labelledby="t-ds" hidden>
+    <div class="ui-intro">
+      <div>
+        <p class="ui-kicker">Design systems &middot; from four case studies</p>
+        <h2>Libraries I built, walked through live</h2>
+        <p>Each loop is the real library page: tokens, components, states and themes. Open any library to use it.</p>
+      </div>
+    </div>
+    <div class="ui-grid ds-grid">
+      <article class="ui-card ds-card">
+        <button type="button" class="ui-media" data-video="images/design-systems/ds-guide.webm" data-title="Guide.ai component library" aria-label="Play the Guide.ai component library walkthrough larger">
+          <span class="ui-bar"><i></i><i></i><i></i></span>
+          <video muted loop playsinline preload="none" poster="images/design-systems/ds-guide-poster.jpg" aria-hidden="true"><source src="images/design-systems/ds-guide.webm" type="video/webm"></video>
+          <span class="ui-badge">HD · live walkthrough</span>
+        </button>
+        <div class="ui-body">
+          <p class="ds-ctx">AI-guided company registration</p>
+          <h3>Guide.ai component library</h3>
+          <p>Three-tier tokens (reference, system, component) with light and dark built in, a brand switch, and a copyable React snippet under every component: buttons, choice cards, chat bubbles, the AI suggestion card, the compliance gate and the step rail.</p>
+          <div class="ui-tags"><span>183 tokens</span><span>W3C token JSON</span><span>Light + dark</span><span>React snippets</span></div>
+          <div class="ds-links"><a href="guide-ai/components.html" target="_blank" rel="noopener">Open the live library &#8599;</a><a href="guide-ai/index.html" target="_blank" rel="noopener">Guide.ai case study &#8599;</a></div>
+        </div>
+      </article>
+      <article class="ui-card ds-card">
+        <button type="button" class="ui-media" data-video="images/design-systems/ds-aix.webm" data-title="AIX: AI copilot components" aria-label="Play the AIX: AI copilot components walkthrough larger">
+          <span class="ui-bar"><i></i><i></i><i></i></span>
+          <video muted loop playsinline preload="none" poster="images/design-systems/ds-aix-poster.jpg" aria-hidden="true"><source src="images/design-systems/ds-aix.webm" type="video/webm"></video>
+          <span class="ui-badge">HD · live walkthrough</span>
+        </button>
+        <div class="ui-body">
+          <p class="ds-ctx">Drop-in kit from my AI pattern library</p>
+          <h3>AIX: AI copilot components</h3>
+          <p>The interaction patterns behind the NextIQ copilot, packaged as two files and one wrapper: predicted-intent choices, honest empty states, mark-as-said, guardrails, streaming text with stop, threshold meter and the autonomy ladder. Three themes switch live.</p>
+          <div class="ui-tags"><span>19 components</span><span>3 themes</span><span>No dependencies</span><span>Keyboard + reduced motion</span></div>
+          <div class="ds-links"><a href="ai-patterns/components.html" target="_blank" rel="noopener">Open the live library &#8599;</a><a href="ai-patterns/index.html" target="_blank" rel="noopener">AI pattern library &#8599;</a></div>
+        </div>
+      </article>
+      <article class="ui-card ds-card">
+        <button type="button" class="ui-media" data-video="images/design-systems/ds-concierge.webm" data-title="Concierge design system" aria-label="Play the Concierge design system walkthrough larger">
+          <span class="ui-bar"><i></i><i></i><i></i></span>
+          <video muted loop playsinline preload="none" poster="images/design-systems/ds-concierge-poster.jpg" aria-hidden="true"><source src="images/design-systems/ds-concierge.webm" type="video/webm"></video>
+          <span class="ui-badge">HD · live walkthrough</span>
+        </button>
+        <div class="ui-body">
+          <p class="ds-ctx">Travel AI concierge for Umrah and holidays</p>
+          <h3>Concierge design system</h3>
+          <p>Built from a reference recording, then re-themed for the client: Reference blue and Al Hateem gold run on the same components. Travel-specific parts include hotel cards, rate tables, budget tiers, a calendar and booking summaries.</p>
+          <div class="ui-tags"><span>320 tokens</span><span>40 components</span><span>2 brand themes</span><span>Token build script</span></div>
+          <div class="ds-links"><a href="travel-ai-copilot/design-system/index.html" target="_blank" rel="noopener">Open the live library &#8599;</a><a href="travel-ai-copilot/index.html" target="_blank" rel="noopener">Travel AI case study &#8599;</a></div>
+        </div>
+      </article>
+      <article class="ui-card ds-card">
+        <button type="button" class="ui-media" data-video="images/design-systems/ds-structflow.webm" data-title="StructFlow design system" aria-label="Play the StructFlow design system walkthrough larger">
+          <span class="ui-bar"><i></i><i></i><i></i></span>
+          <video muted loop playsinline preload="none" poster="images/design-systems/ds-structflow-poster.jpg" aria-hidden="true"><source src="images/design-systems/ds-structflow.webm" type="video/webm"></video>
+          <span class="ui-badge">HD · live walkthrough</span>
+        </button>
+        <div class="ui-body">
+          <p class="ds-ctx">Work management for a structural design firm</p>
+          <h3>StructFlow design system</h3>
+          <p>shadcn/ui primitives themed to my own Core UI system, wrapped so pages keep a simple API. Each component shows live states, a props table and its code, and the tokens export for engineering.</p>
+          <div class="ui-tags"><span>Core UI tokens</span><span>shadcn/ui, themed</span><span>Props + code</span><span>Token export</span></div>
+          <div class="ds-links"><a href="structflow/design-system.html" target="_blank" rel="noopener">Open the live library &#8599;</a><a href="structflow/index.html" target="_blank" rel="noopener">StructFlow case study &#8599;</a></div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Meta ad creatives -->
+  <div id="p-ads" role="tabpanel" aria-labelledby="t-ads" hidden>
   <!-- Masonry Gallery -->
   <div class="gallery" id="gallery">
     <div class="gallery__item"><img src="images/meta-ads/526869283_122133844430841910_5914596306656277299_n.jpg" alt="Meta Ad Creative" loading="lazy" /></div>
@@ -297,6 +518,7 @@
     <div class="gallery__item"><img src="images/meta-ads/644247208_122171440148841910_1753530933817144911_n.jpg" alt="Meta Ad Creative" loading="lazy" /></div>
     <div class="gallery__item"><img src="images/meta-ads/648775206_17898267795404485_2908867059023109979_n.jpg" alt="Meta Ad Creative" loading="lazy" /></div>
   </div>
+  </div>
 
   <!-- Magnifier -->
   <div class="magnifier" id="magnifier"></div>
@@ -309,6 +531,13 @@
     <img id="lb-img" src="" alt="Full view" />
     <div class="lightbox__counter" id="lb-counter"></div>
   </div>
+
+
+  <!-- UI viewer -->
+  <dialog class="ui-view" id="uiView" aria-label="Screen viewer">
+    <div class="ui-view__bar"><p id="uiViewTitle"></p><button type="button" class="ui-view__x" id="uiViewClose" aria-label="Close viewer">&times;</button></div>
+    <div class="ui-view__stage" id="uiViewStage"></div>
+  </dialog>
 
   <!-- Footer -->
   <footer class="foot">
@@ -403,6 +632,34 @@
         obs.observe(item);
       });
     }
+  </script>
+
+  <script>
+    /* Collection tabs + Visual UI designs: loops play only while on screen; select to view full size. */
+    (function(){
+      var tabs=[].slice.call(document.querySelectorAll('.vd-tabs [role=tab]'));
+      function sel(t,focus){tabs.forEach(function(x){var on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;document.getElementById(x.getAttribute('aria-controls')).hidden=!on;});if(focus)t.focus();
+        if(t.id==='t-ads')document.querySelectorAll('.gallery__item').forEach(function(it){it.style.animationPlayState='running';});}
+      tabs.forEach(function(t,i){t.addEventListener('click',function(){sel(t);});t.addEventListener('keydown',function(e){if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();sel(tabs[(i+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length],true);}});});
+      if(location.hash==='#ads')sel(document.getElementById('t-ads'));
+      if(location.hash==='#dashboards')sel(document.getElementById('t-ui'));
+      if(location.hash==='#design-systems')sel(document.getElementById('t-ds'));
+      var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var vids=[].slice.call(document.querySelectorAll('.ui-media video'));
+      if(!reduce&&'IntersectionObserver' in window){
+        var io=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(e.isIntersecting&&e.intersectionRatio>.35){if(v.preload==='none')v.preload='auto';v.play().catch(function(){});}else v.pause();});},{threshold:[0,.35,.7]});
+        vids.forEach(function(v){io.observe(v);});
+      }
+      var dlg=document.getElementById('uiView'),stage=document.getElementById('uiViewStage'),title=document.getElementById('uiViewTitle'),opener=null;
+      function open(node,t,from){opener=from;stage.innerHTML='';stage.appendChild(node);title.textContent=t;vids.forEach(function(v){v.pause();});if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','');document.documentElement.style.overflow='hidden';}
+      function cleanup(){document.documentElement.style.overflow='';stage.innerHTML='';if(opener)setTimeout(function(){opener.focus();},0);}
+      function close(){if(dlg.open)dlg.close();cleanup();}
+      dlg.addEventListener('cancel',function(e){e.preventDefault();close();});
+      dlg.addEventListener('click',function(e){if(e.target===dlg||e.target===stage)close();});
+      document.getElementById('uiViewClose').addEventListener('click',close);
+      document.querySelectorAll('.ui-media').forEach(function(b){b.addEventListener('click',function(){var v=document.createElement('video');v.src=b.dataset.video;v.muted=true;v.loop=true;v.autoplay=true;v.playsInline=true;v.controls=true;open(v,b.dataset.title,b);v.play().catch(function(){});});});
+      document.querySelectorAll('.ui-still').forEach(function(b){b.addEventListener('click',function(){var im=document.createElement('img');im.src=b.dataset.img;im.alt=b.dataset.title;open(im,b.dataset.title,b);});});
+    })();
   </script>
 
 </body>

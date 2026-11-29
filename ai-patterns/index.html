@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI interaction patterns for agent copilots · Syed Zubair Ahmed</title>
+  <meta name="description" content="A library of 21 AI interaction patterns drawn from the NextIQ banking copilot: each with a live demo, the rule behind it, do and don't, and the failure it prevents." />
+  <meta name="author" content="Syed Zubair Ahmed" />
+  <meta name="theme-color" content="#050505" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="patterns.css" />
+</head>
+<body>
+  <a class="skip" href="#patterns">Skip to the patterns</a>
+  <div class="bar">
+    <div class="wrap">
+      <a class="mark" href="../index.html">SYED ZUBAIR.</a>
+      <span><a href="components.html">Component kit</a> &nbsp;·&nbsp; <a href="../nextiq-banking/index.html">NextIQ case study</a></span>
+    </div>
+  </div>
+
+  <main id="main">
+    <header class="hero">
+      <div class="wrap">
+        <p class="kicker">Pattern library · AI copilots</p>
+        <h1>Every interaction the copilot makes, as a rule you can reuse.</h1>
+        <p class="lede">The NextIQ banking prototype answers one question over and over: when an AI sits beside a human doing a high-stakes job, who is in charge at this moment, and how can they tell? This library pulls each answer out of the case study. <span id="count">21</span> patterns, each with a working demo you can press, the rule behind it, and the failure it stops.</p>
+        <dl class="facts">
+          <div><dt>Source</dt><dd>NextIQ banking copilot</dd></div>
+          <div><dt>Patterns</dt><dd><span class="em">17 extracted, 4 new</span></dd></div>
+          <div><dt>Domain risk</dt><dd>High: money and identity</dd></div>
+          <div><dt>Frame</dt><dd>Seven layers, five autonomy levels</dd></div>
+        </dl>
+      </div>
+    </header>
+
+    <section class="band" aria-labelledby="how">
+      <div class="wrap">
+        <p class="kicker">How to read it</p>
+        <h2 id="how">One format, so patterns can be compared</h2>
+        <div class="method">
+          <div><h3>Each card says the same six things</h3><p>When to use it, the rule, the failure it prevents, a do and a don’t, and a live demo. Press the buttons in the demo. Reset puts it back.</p></div>
+          <div><h3>Layer tag</h3><p>Where the pattern sits in the seven layers an AI experience has to answer: intent, context, planning, tools and actions, human control, outcome, transparency and recovery.</p></div>
+          <div><h3>Autonomy tag</h3><p>L0 Suggest, L1 Ask permission, L2 Execute with confirmation, L3 Execute and notify, L4 Autonomous within limits. The tag is the level the pattern was designed for, not a ceiling.</p></div>
+          <div><h3>Scope and data</h3><p>The demos use the light NextIQ agent-desktop style and fictional sample data. Money and identity make this a high-risk domain, so the defaults lean toward asking and naming. For a low-risk product, some of these gates would be too heavy.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="idx">
+      <div class="wrap">
+        <p class="kicker">Index</p>
+        <h2 id="idx">All patterns</h2>
+        <div class="index" id="index-list"></div>
+        <noscript><p class="body" style="margin-top:24px">The pattern cards and demos need JavaScript.</p></noscript>
+      </div>
+    </section>
+
+    <div id="patterns"></div>
+
+    <section class="band" aria-labelledby="gapmap">
+      <div class="wrap">
+        <p class="kicker">Traceability</p>
+        <h2 id="gapmap">From open question to new pattern</h2>
+        <p class="body">The case study ends with four honest gaps. Each one now has a pattern.</p>
+        <ol class="gaps">
+          <li><p><b>No failure state is shown.</b> Every mocked check passes.</p><p>Designed as <a href="#p-failure">Failure state</a>.</p></li>
+          <li><p><b>89% match doesn’t say what passes.</b> The rule is invisible.</p><p>Designed as <a href="#p-threshold">Threshold shown</a>.</p></li>
+          <li><p><b>“Confirm all” hides four decisions.</b> Delivery, fee, statements, dispute.</p><p>Designed as <a href="#p-itemised">Itemised confirm</a>.</p></li>
+          <li><p><b>The override is never shown.</b> Every card appears already correct.</p><p>Designed as <a href="#p-override">Override and edit flow</a>.</p></li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>All customer data is fictional sample data (ACME Corp). Demos are prototypes, not production code.</span>
+      <a href="../projects.html">All projects</a>
+    </div>
+  </footer>
+  <script src="patterns.js"></script>
+</body>
+</html>

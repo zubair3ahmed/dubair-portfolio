@@ -11,7 +11,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>NextIQ Banking — AI copilot for retail-bank contact centres · Syed Zubair Ahmed</title>
-  <meta name="description" content="Case study: an AI copilot panel docked beside a live bank call. Verification, compliance guardrails and call wrap-up for a routine joint-account change and a stolen-card emergency." />
+  <meta name="description" content="Case study: an AI copilot panel docked beside a live bank call. A stolen card blocked 53 seconds after pickup, with verification, compliance guardrails and a drafted wrap-up." />
   <meta name="author" content="Syed Zubair Ahmed" />
   <meta name="theme-color" content="#050505" />
   <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
@@ -48,7 +48,7 @@
 
     section{padding-block:var(--s6)}
     .kicker{font-size:14px;font-weight:500;color:var(--accent);margin-bottom:var(--s2)}
-    h1{font-size:clamp(36px,6vw,72px);line-height:1.04;letter-spacing:-.025em;font-weight:700;max-width:16ch}
+    h1{font-size:clamp(36px,6vw,72px);line-height:1.04;letter-spacing:-.025em;font-weight:700;max-width:17ch}
     h2{font-size:clamp(28px,3.8vw,44px);line-height:1.12;letter-spacing:-.015em;font-weight:700;max-width:20ch;margin-bottom:var(--s2)}
     h3{font-size:22px;line-height:1.25;font-weight:700;margin-bottom:var(--s1)}
     p{color:var(--muted)}
@@ -66,6 +66,12 @@
     .zones li{counter-increment:z;font-size:15px;color:var(--muted)}
     .zones li::before{content:"0" counter(z);display:block;color:var(--accent);font-weight:500;font-size:13px}
     .zones b{display:block;color:var(--fg);font-weight:500}
+
+
+    .impact{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s3);margin-top:var(--s5)}
+    .impact li{border-top:2px solid var(--accent);padding-top:var(--s2)}
+    .impact b{display:block;font-size:clamp(34px,4.4vw,56px);line-height:1;font-weight:700;letter-spacing:-.02em;color:var(--fg);font-variant-numeric:tabular-nums}
+    .impact span{display:block;margin-top:var(--s1);font-size:15px;line-height:1.45;color:var(--muted);max-width:24ch}
 
     /* problem */
     .band{background:var(--bg-alt);border-block:1px solid var(--line)}
@@ -104,13 +110,27 @@
     .tabs button:hover:not([aria-selected="true"]){color:var(--fg)}
     .frame{margin-top:var(--s2);border:1px solid var(--line);border-radius:var(--r-m);overflow:hidden;background:#F3F5F9}
     .frame iframe{display:block;width:100%;height:760px;border:0}
+    .frame--video{background:#000}
+    .frame--video video{display:block;width:100%;height:auto;aspect-ratio:1280/768;background:#000}
+    .note a{color:var(--accent)}
     .live{display:flex;flex-direction:column;gap:var(--s1);background:none;border:0;overflow:visible}
     .live__box{aspect-ratio:400/792;width:100%;background:#fff;border:1px solid var(--line);border-radius:var(--r-m);overflow:hidden}
     .live iframe{display:block;width:100%;height:100%;border:0}
     .live figcaption{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--muted)}
     .live figcaption::before{content:"Interactive: click the blue buttons";}
+
+    .pinlist{list-style:none;counter-reset:pl;display:grid;gap:6px;margin-top:4px}
+    .pinlist li{counter-increment:pl;position:relative;padding-left:28px;font-size:14px;line-height:1.4;color:var(--fg)}
+    .pinlist li::before{content:counter(pl);position:absolute;left:0;top:0;width:20px;height:20px;border-radius:50%;background:var(--accent);color:#050505;font-size:11px;font-weight:700;display:grid;place-items:center}
     .reset{font:inherit;font-size:13px;color:var(--fg);background:none;border:1px solid var(--line);border-radius:var(--r-s);padding:4px 10px;cursor:pointer}
     .reset:hover{border-color:var(--accent);color:var(--accent)}
+
+
+    /* per-panel rationale */
+    .rationale{margin-top:var(--s3);display:grid;gap:var(--s2);border-top:1px solid var(--line);padding-top:var(--s2)}
+    .rationale div{display:grid;grid-template-columns:130px 1fr;gap:var(--s2)}
+    .rationale dt{font-size:13px;font-weight:500;color:var(--accent);padding-top:2px}
+    .rationale dd{font-size:15px;color:var(--muted);line-height:1.55}
 
     /* ladder */
     table{width:100%;border-collapse:collapse;margin-top:var(--s4);font-size:16px}
@@ -145,7 +165,7 @@
 
     @media (max-width:900px){
       section{padding-block:var(--s5)}
-      .facts,.zones{grid-template-columns:1fr 1fr}
+      .facts,.zones,.impact{grid-template-columns:1fr 1fr}
       .split,.layer,.layer:nth-of-type(even){grid-template-columns:1fr;gap:var(--s3)}
       .layer:nth-of-type(even) .layer__text{order:0}
       .phone{max-width:340px}
@@ -166,6 +186,7 @@
       .pair{flex-direction:column}
       .pair .live{width:100%;max-width:340px}
       .qs li{grid-template-columns:36px 1fr}
+      .rationale div{grid-template-columns:1fr;gap:2px}
     }
   </style>
 </head>
@@ -184,8 +205,16 @@
     <header class="hero">
       <div class="wrap">
         <p class="kicker">Case study · FinServ · AI copilot</p>
-        <h1>Compliance shouldn&rsquo;t depend on who picks up the phone.</h1>
-        <p class="lede">A bank sells trust, and that trust gets produced one call at a time by thousands of agents with different training, tenure and bad days. NextIQ is the panel that closes the gap: the same verification rigour and the same guardrails on call one thousand as on call one. This case study walks through two calls: a routine joint-account change, and a card reported stolen while a charge is still trying to go through.</p>
+        <h1>Block a stolen card within a minute, whoever picks up.</h1>
+        <p class="lede">NextIQ is the copilot panel that gives every agent the same verification rigour and the same guardrails on call one thousand as on call one. In the lost-card call I designed, the card is blocked 53 seconds after pickup, three follow-up questions are answered without a hold, and nobody types a note.</p>
+
+        <ul class="impact" aria-label="Results from the designed lost-card call">
+          <li><b>0:53</b><span>from pickup to a blocked card</span></li>
+          <li><b>3</b><span>follow-up questions answered from the knowledge base, no hold</span></li>
+          <li><b>1 click</b><span>to reissue the card, email statements and open a dispute</span></li>
+          <li><b>0</b><span>notes typed. The summary is drafted for review</span></li>
+        </ul>
+        <p class="note">Figures come from the designed lost-card call in the prototype below, not from production data.</p>
 
         <dl class="facts">
           <div><dt>Product</dt><dd>NextIQ agent copilot</dd></div>
@@ -200,21 +229,24 @@
     <!-- Try it -->
     <section class="try" id="try" aria-labelledby="try-h">
       <div class="wrap">
-        <p class="kicker">Try it</p>
-        <h2 id="try-h">Take the call yourself</h2>
-        <p class="body">This is the clickable prototype I built for the case study. Pick a call type, then press the blue buttons inside the NextIQ panel (Accept call, Mark as verified, Block card now) to move through the five stages. Or switch to the walkthrough and watch the lost-card call play end to end.</p>
+        <p class="kicker">See it work</p>
+        <h2 id="try-h">A stolen card, blocked and replaced in one call</h2>
+        <p class="body">Watch the 90-second walkthrough of the lost-card call: the priority screen pop, verification ticking in, the card blocked before any other question is answered, then a one-click reissue and a drafted wrap-up. Prefer to drive? Switch to the clickable prototype and press the blue buttons in the NextIQ panel yourself.</p>
 
         <div class="tabs" role="tablist" aria-label="Prototype view">
-          <button type="button" role="tab" id="tab-click" aria-selected="true" aria-controls="pane-click">Click through the calls</button>
-          <button type="button" role="tab" id="tab-play" aria-selected="false" aria-controls="pane-play" tabindex="-1">Watch the lost-card call</button>
+          <button type="button" role="tab" id="tab-play" aria-selected="true" aria-controls="pane-play">Watch the walkthrough</button>
+          <button type="button" role="tab" id="tab-click" aria-selected="false" aria-controls="pane-click" tabindex="-1">Click through the calls</button>
         </div>
-        <div class="frame" id="pane-click" role="tabpanel" aria-labelledby="tab-click">
-          <iframe data-autoh src="prototype.html?v=3&amp;view=full" loading="lazy" title="Interactive NextIQ agent-desktop prototype with four call types"></iframe>
+        <div class="frame frame--video" id="pane-play" role="tabpanel" aria-labelledby="tab-play">
+          <video controls playsinline preload="none" poster="walkthrough-poster.jpg" aria-label="Animated walkthrough of the NextIQ lost-card call, about 90 seconds">
+            <source src="walkthrough.webm" type="video/webm" />
+            Your browser can't play this video. <a href="walkthrough.html?v=3&amp;view=embed">Open the interactive walkthrough</a> instead.
+          </video>
         </div>
-        <div class="frame" id="pane-play" role="tabpanel" aria-labelledby="tab-play" hidden>
-          <iframe data-autoh data-src="walkthrough.html?v=3&amp;view=embed" title="Animated walkthrough of the lost-card call"></iframe>
+        <div class="frame" id="pane-click" role="tabpanel" aria-labelledby="tab-click" hidden>
+          <iframe data-autoh data-src="prototype.html?v=3&amp;view=full" title="Interactive NextIQ agent-desktop prototype with four call types"></iframe>
         </div>
-        <p class="note">Fictional sample data (ACME Corp). Best on a laptop or tablet; on a phone the desktop scales down, so use the panel prototypes further down.</p>
+        <p class="note">Fictional sample data (ACME Corp). The clickable prototype works best on a laptop or tablet; on a phone, use the panel prototypes further down. <a href="walkthrough.html?v=3" target="_blank" rel="noopener">Open the walkthrough as its own page &nearr;</a></p>
 
         <ol class="zones">
           <li><b>Ticket queue</b>Every open conversation across calls, email and chat.</li>
@@ -279,14 +311,14 @@
         <p class="kicker">How it&rsquo;s built to think</p>
         <h2 id="layers">Seven layers, one docked panel</h2>
         <p class="body">Any capable AI copilot is quietly answering seven questions at once: what does the human want, what does it already know, what is the plan, what is it touching, who is in control, what actually happened, and can you see why. NextIQ answers all seven without becoming its own screen.</p>
-
         <div class="layer">
           <div class="layer__text">
             <p class="layer__tag">Layer 1 · Intent</p>
             <h3>Predicted, not decided</h3>
             <p>Six ranked intents, each with the phrasing a customer might use. The IVR&rsquo;s top guess gets a highlighted border and a <span class="tag">Predicted from IVR</span> tag. It is a suggestion the agent can override in one click.</p>
+            <dl class="rationale"><div><dt>Design decision</dt><dd>Same six-card layout for every call; the IVR's guess is marked, not chosen. The first screen has to be readable in one glance because the agent is also greeting the customer.</dd></div><div><dt>AI logic</dt><dd>Ranks intents from the IVR path and caller ID, and writes the example phrasing a customer would use. It stops at a suggestion.</dd></div><div><dt>Principle</dt><dd>Suggest, don&rsquo;t decide.</dd></div></dl>
           </div>
-          <figure class="phone live"><div class="live__box"><iframe src="prototype.html?v=3&amp;view=panel&amp;j=joint&amp;s=1" loading="lazy" title="Interactive NextIQ panel: Six ranked intent suggestions with the IVR-predicted option highlighted, above the incoming-call card"></iframe></div><figcaption><button type="button" class="reset">Reset</button></figcaption></figure>
+          <figure class="phone live"><div class="live__box"><iframe src="prototype.html?v=7&amp;view=panel&amp;pins=sughot,callcard&amp;j=joint&amp;s=1" loading="lazy" title="Interactive NextIQ panel: Six ranked intent suggestions with the IVR-predicted option highlighted, above the incoming-call card"></iframe></div><ol class="pinlist"><li>Predicted from IVR, not decided</li><li>Account context before hello</li></ol><figcaption><button type="button" class="reset">Reset</button></figcaption></figure>
         </div>
 
         <div class="layer">
@@ -294,8 +326,9 @@
             <p class="layer__tag">Layer 2 · Context</p>
             <h3>The account arrives before hello</h3>
             <p>Caller ID match, IVR path and the one account signal that matters, here a balance of $312,400, sit in a single card the moment the call lands. The agent reads it while the phone is still ringing.</p>
+            <dl class="rationale"><div><dt>Design decision</dt><dd>The account card is the first thing in the feed, before the transcript has a word in it. The most useful signal (balance) leads, so the agent has context before &ldquo;hello&rdquo;.</dd></div><div><dt>AI logic</dt><dd>Matches the caller from caller ID, reads the IVR path and pulls the one account fact that matters from core banking.</dd></div><div><dt>Principle</dt><dd>Context before the conversation, not during it.</dd></div></dl>
           </div>
-          <figure class="phone live"><div class="live__box"><iframe src="prototype.html?v=3&amp;view=panel&amp;j=card&amp;s=1" loading="lazy" title="Interactive NextIQ panel: Lost-card screen pop: priority call, caller ID match and IVR path"></iframe></div><figcaption><button type="button" class="reset">Reset</button></figcaption></figure>
+          <figure class="phone live"><div class="live__box"><iframe src="prototype.html?v=7&amp;view=panel&amp;pins=callcard,urgenttag&amp;j=card&amp;s=1" loading="lazy" title="Interactive NextIQ panel: Lost-card screen pop: priority call, caller ID match and IVR path"></iframe></div><ol class="pinlist"><li>Caller and balance matched first</li><li>Urgency as a tag, not a new layout</li></ol><figcaption><button type="button" class="reset">Reset</button></figcaption></figure>
         </div>
 
         <div class="layer">
@@ -303,8 +336,9 @@
             <p class="layer__tag">Layer 3 · Planning and progress</p>
             <h3>One card can reorder the whole panel</h3>
             <p>On the lost-card call a second card jumps the queue: <span class="tag urgent">Urgent</span> &ldquo;Block the card before anything else.&rdquo; NextIQ doesn&rsquo;t only answer questions. When order matters, it says what order to work in.</p>
+            <dl class="rationale"><div><dt>Design decision</dt><dd>A second card jumps the queue and carries the urgent tag. Same card shape as every other, so the agent reads a new priority without learning a new screen.</dd></div><div><dt>AI logic</dt><dd>Detects a fraud intent from the IVR path and reorders the plan: verify quickly, block first, answer everything else after.</dd></div><div><dt>Principle</dt><dd>Same shape, higher stakes.</dd></div></dl>
           </div>
-          <figure class="phone live"><div class="live__box"><iframe src="prototype.html?v=3&amp;view=panel&amp;j=card&amp;s=2" loading="lazy" title="Interactive NextIQ panel: Urgent guidance card telling the agent to block the card first, followed by the verification checklist"></iframe></div><figcaption><button type="button" class="reset">Reset</button></figcaption></figure>
+          <figure class="phone live"><div class="live__box"><iframe src="prototype.html?v=7&amp;view=panel&amp;pins=blockfirst,verify&amp;j=card&amp;s=2" loading="lazy" title="Interactive NextIQ panel: Urgent guidance card telling the agent to block the card first, followed by the verification checklist"></iframe></div><ol class="pinlist"><li>The card jumps the queue: block first</li><li>Verify quickly, then act</li></ol><figcaption><button type="button" class="reset">Reset</button></figcaption></figure>
         </div>
 
         <div class="layer">
@@ -312,8 +346,9 @@
             <p class="layer__tag">Layer 4 · Tools and actions</p>
             <h3>Every action gets its own named button</h3>
             <p>Freeze temporarily and Block card now sit side by side, not stacked behind one generic &ldquo;Confirm.&rdquo; Reversible and irreversible actions never share a button.</p>
+            <dl class="rationale"><div><dt>Design decision</dt><dd>Freeze temporarily and Block card now are two named buttons side by side. Blue marks the single forward action; the reversible one stays neutral.</dd></div><div><dt>AI logic</dt><dd>Bundles the multi-step change into one card with the facts that justify it (last approved charge, declined attempt). It does not execute anything itself.</dd></div><div><dt>Principle</dt><dd>Gate by reversibility.</dd></div></dl>
           </div>
-          <figure class="phone live"><div class="live__box"><iframe src="prototype.html?v=3&amp;view=panel&amp;j=card&amp;s=3" loading="lazy" title="Interactive NextIQ panel: Block debit card action with Freeze temporarily and Block card now as separate buttons"></iframe></div><figcaption><button type="button" class="reset">Reset</button></figcaption></figure>
+          <figure class="phone live"><div class="live__box"><iframe src="prototype.html?v=7&amp;view=panel&amp;pins=freeze,blockbtn&amp;j=card&amp;s=3" loading="lazy" title="Interactive NextIQ panel: Block debit card action with Freeze temporarily and Block card now as separate buttons"></iframe></div><ol class="pinlist"><li>Reversible action, neutral button</li><li>Irreversible action, named and blue</li></ol><figcaption><button type="button" class="reset">Reset</button></figcaption></figure>
         </div>
 
         <div class="layer">
@@ -321,8 +356,9 @@
             <p class="layer__tag">Layer 5 · Human control</p>
             <h3>Confirmed after, not sent before</h3>
             <p>The button reads <span class="em">Mark as said to caller</span>. NextIQ drafts the sentence; it doesn&rsquo;t say it. The log records that it happened only once the agent has said it out loud, in the tone they picked.</p>
+            <dl class="rationale"><div><dt>Design decision</dt><dd>Professional, Empathetic and Concise sit as three equal tabs over the draft. The agent picks the register; the button reads &ldquo;Mark as said to caller&rdquo; so the action is the agent&rsquo;s own speech, not a send.</dd></div><div><dt>AI logic</dt><dd>Drafts the wording from figures already computed in the card above it, in the tone the agent chose. Logging happens only after the agent confirms it was said.</dd></div><div><dt>Principle</dt><dd>The human owns every outcome.</dd></div></dl>
           </div>
-          <figure class="phone live"><div class="live__box"><iframe src="prototype.html?v=3&amp;view=panel&amp;j=joint&amp;s=3" loading="lazy" title="Interactive NextIQ panel: Suggested response with Professional, Empathetic and Concise tone tabs and a Mark as said to caller button"></iframe></div><figcaption><button type="button" class="reset">Reset</button></figcaption></figure>
+          <figure class="phone live"><div class="live__box"><iframe src="prototype.html?v=7&amp;view=panel&amp;pins=tones,said&amp;j=joint&amp;s=3" loading="lazy" title="Interactive NextIQ panel: Suggested response with Professional, Empathetic and Concise tone tabs and a Mark as said to caller button"></iframe></div><ol class="pinlist"><li>Tone is a dial the agent sets</li><li>Confirm after it is said</li></ol><figcaption><button type="button" class="reset">Reset</button></figcaption></figure>
         </div>
 
         <div class="layer">
@@ -330,8 +366,9 @@
             <p class="layer__tag">Layer 6 · Outcome</p>
             <h3>A form, ready for the CRM</h3>
             <p>Disposition, reference number, sentiment, first-call resolution. The call becomes fields, not a recording someone has to relisten to. Follow-up tasks are created underneath it.</p>
+            <dl class="rationale"><div><dt>Design decision</dt><dd>The summary is a form with the same four fields on every call, plus follow-ups as assignable tasks. It is scanned in seconds, not read.</dd></div><div><dt>AI logic</dt><dd>Drafts disposition, reference, sentiment arc and follow-ups from the transcript and the actions taken. The agent can edit before saving.</dd></div><div><dt>Principle</dt><dd>Leave a record, not a memory.</dd></div></dl>
           </div>
-          <figure class="phone live"><div class="live__box"><iframe src="prototype.html?v=3&amp;view=panel&amp;j=joint&amp;s=5" loading="lazy" title="Interactive NextIQ panel: Call summary card with disposition, reference, sentiment and first-call resolution fields"></iframe></div><figcaption><button type="button" class="reset">Reset</button></figcaption></figure>
+          <figure class="phone live"><div class="live__box"><iframe src="prototype.html?v=7&amp;view=panel&amp;pins=kv,follow&amp;focus=kv&amp;j=joint&amp;s=5" loading="lazy" title="Interactive NextIQ panel: Call summary card with disposition, reference, sentiment and first-call resolution fields"></iframe></div><ol class="pinlist"><li>The same four fields on every call</li><li>Follow-ups become tasks</li></ol><figcaption><button type="button" class="reset">Reset</button></figcaption></figure>
         </div>
 
         <div class="layer">
@@ -339,8 +376,9 @@
             <p class="layer__tag">Layer 7 · Transparency and recovery</p>
             <h3>Every number carries its own citation</h3>
             <p><span class="em">Jack Henry &amp; Associates · Core banking · Card processor</span>, with a link out. A figure isn&rsquo;t just stated; it points at the system it came from. &ldquo;AI-Generated Content; Please Verify&rdquo; sits under the input on every screen.</p>
+            <dl class="rationale"><div><dt>Design decision</dt><dd>The source sits in its own card with a link out, and the AI-generated notice stays under the input on every screen. Both are quiet, but always in the same place.</dd></div><div><dt>AI logic</dt><dd>Every figure carries its system of record. The model writes around cited numbers; it never invents them.</dd></div><div><dt>Principle</dt><dd>Show the source. If it can&rsquo;t be traced, it can&rsquo;t be said.</dd></div></dl>
           </div>
-          <figure class="phone live"><div class="live__box"><iframe src="prototype.html?v=3&amp;view=panel&amp;j=card&amp;s=3" loading="lazy" title="Interactive NextIQ panel: Source card citing the core banking card processor, and the AI-generated content notice under the input"></iframe></div><figcaption><button type="button" class="reset">Reset</button></figcaption></figure>
+          <figure class="phone live"><div class="live__box"><iframe src="prototype.html?v=7&amp;view=panel&amp;pins=source,disc&amp;j=card&amp;s=3" loading="lazy" title="Interactive NextIQ panel: Source card citing the core banking card processor, and the AI-generated content notice under the input"></iframe></div><ol class="pinlist"><li>Every figure cites its system</li><li>AI-generated notice, always in place</li></ol><figcaption><button type="button" class="reset">Reset</button></figcaption></figure>
         </div>
       </div>
     </section>
@@ -376,8 +414,8 @@
           <div class="bet__head"><span>Screen pop</span><h3>&ldquo;Predicted, not decided.&rdquo;</h3></div>
           <div class="bet__body">
             <div class="pair">
-              <figure class="phone live"><div class="live__box"><iframe src="prototype.html?v=3&amp;view=panel&amp;j=joint&amp;s=1" loading="lazy" title="Interactive NextIQ panel: Joint account screen pop with a routine intent prediction"></iframe></div><figcaption><button type="button" class="reset">Reset</button></figcaption></figure>
-              <figure class="phone live"><div class="live__box"><iframe src="prototype.html?v=3&amp;view=panel&amp;j=card&amp;s=1" loading="lazy" title="Interactive NextIQ panel: Lost card screen pop flagged urgent"></iframe></div><figcaption><button type="button" class="reset">Reset</button></figcaption></figure>
+              <figure class="phone live"><div class="live__box"><iframe src="prototype.html?v=7&amp;view=panel&amp;pins=sughot&amp;j=joint&amp;s=1" loading="lazy" title="Interactive NextIQ panel: Joint account screen pop with a routine intent prediction"></iframe></div><ol class="pinlist"><li>Routine: predicted from IVR</li></ol><figcaption><button type="button" class="reset">Reset</button></figcaption></figure>
+              <figure class="phone live"><div class="live__box"><iframe src="prototype.html?v=7&amp;view=panel&amp;pins=urgenttag&amp;j=card&amp;s=1" loading="lazy" title="Interactive NextIQ panel: Lost card screen pop flagged urgent"></iframe></div><ol class="pinlist"><li>Urgent: same card, different tag</li></ol><figcaption><button type="button" class="reset">Reset</button></figcaption></figure>
             </div>
             <ol>
               <li>Same layout, same &ldquo;here&rsquo;s the example phrase&rdquo; format. Only the tag changes: <span class="tag">Predicted from IVR</span> on a routine call, <span class="tag urgent">Urgent</span> on a fraud risk. Urgency is a colour and a word, not a different UI the agent has to relearn.</li>
@@ -390,8 +428,8 @@
           <div class="bet__head"><span>Verify</span><h3>&ldquo;Confidence where it exists, honesty where it doesn&rsquo;t.&rdquo;</h3></div>
           <div class="bet__body">
             <div class="pair">
-              <figure class="phone live"><div class="live__box"><iframe src="prototype.html?v=3&amp;view=panel&amp;j=joint&amp;s=2" loading="lazy" title="Interactive NextIQ panel: Verification checklist where voice biometrics shows Not enrolled"></iframe></div><figcaption><button type="button" class="reset">Reset</button></figcaption></figure>
-              <figure class="phone live"><div class="live__box"><iframe src="prototype.html?v=3&amp;view=panel&amp;j=card&amp;s=2" loading="lazy" title="Interactive NextIQ panel: Verification checklist with an 89 percent voice biometric match"></iframe></div><figcaption><button type="button" class="reset">Reset</button></figcaption></figure>
+              <figure class="phone live"><div class="live__box"><iframe src="prototype.html?v=7&amp;view=panel&amp;pins=notenrolled&amp;j=joint&amp;s=2" loading="lazy" title="Interactive NextIQ panel: Verification checklist where voice biometrics shows Not enrolled"></iframe></div><ol class="pinlist"><li>Honest empty state: not enrolled</li></ol><figcaption><button type="button" class="reset">Reset</button></figcaption></figure>
+              <figure class="phone live"><div class="live__box"><iframe src="prototype.html?v=7&amp;view=panel&amp;pins=conf&amp;j=card&amp;s=2" loading="lazy" title="Interactive NextIQ panel: Verification checklist with an 89 percent voice biometric match"></iframe></div><ol class="pinlist"><li>A real score where one exists</li></ol><figcaption><button type="button" class="reset">Reset</button></figcaption></figure>
             </div>
             <ol>
               <li>Same four-row checklist. One caller has no voice print on file, and it says <span class="em">Not enrolled</span> plainly instead of hiding the row or faking a score. The other shows <span class="em">89% match</span>, a real number instead of a bare tick.</li>
@@ -405,7 +443,7 @@
           <div class="bet__head"><span>Resolve</span><h3>&ldquo;The guardrail sits inside the action, not the manual.&rdquo;</h3></div>
           <div class="bet__body">
             <div class="pair">
-              <figure class="phone live"><div class="live__box"><iframe src="prototype.html?v=3&amp;view=panel&amp;j=joint&amp;s=4" loading="lazy" title="Interactive NextIQ panel: Add joint owner action card with an SSN compliance note inside it"></iframe></div><figcaption><button type="button" class="reset">Reset</button></figcaption></figure>
+              <figure class="phone live"><div class="live__box"><iframe src="prototype.html?v=7&amp;view=panel&amp;pins=guard&amp;j=joint&amp;s=4" loading="lazy" title="Interactive NextIQ panel: Add joint owner action card with an SSN compliance note inside it"></iframe></div><ol class="pinlist"><li>Guardrail inside the action</li></ol><figcaption><button type="button" class="reset">Reset</button></figcaption></figure>
             </div>
             <ol>
               <li>&ldquo;Rosa&rsquo;s ID is checked through the link. Don&rsquo;t take her SSN on this call&rdquo; sits inside the Add joint owner card, at the second an agent might otherwise ask for it. Not a policy page in another tab. A sentence, where the mistake would happen.</li>
@@ -418,7 +456,7 @@
           <div class="bet__head"><span>Understand</span><h3>&ldquo;Tone is a dial, not a guess.&rdquo;</h3></div>
           <div class="bet__body">
             <div class="pair">
-              <figure class="phone live"><div class="live__box"><iframe src="prototype.html?v=3&amp;view=panel&amp;j=joint&amp;s=3" loading="lazy" title="Interactive NextIQ panel: Coverage check card and a suggested response with tone tabs"></iframe></div><figcaption><button type="button" class="reset">Reset</button></figcaption></figure>
+              <figure class="phone live"><div class="live__box"><iframe src="prototype.html?v=7&amp;view=panel&amp;pins=tones&amp;j=joint&amp;s=3" loading="lazy" title="Interactive NextIQ panel: Coverage check card and a suggested response with tone tabs"></iframe></div><ol class="pinlist"><li>Agent picks the register</li></ol><figcaption><button type="button" class="reset">Reset</button></figcaption></figure>
             </div>
             <ol>
               <li>Professional, Empathetic and Concise are three equal tabs above the draft. The agent picks the register for this customer; NextIQ fills in the words under the one they chose.</li>
@@ -431,8 +469,8 @@
           <div class="bet__head"><span>Wrap-up</span><h3>&ldquo;The summary is a form you can check, not prose you have to trust.&rdquo;</h3></div>
           <div class="bet__body">
             <div class="pair">
-              <figure class="phone live"><div class="live__box"><iframe src="prototype.html?v=3&amp;view=panel&amp;j=joint&amp;s=5" loading="lazy" title="Interactive NextIQ panel: Joint account call summary with structured fields"></iframe></div><figcaption><button type="button" class="reset">Reset</button></figcaption></figure>
-              <figure class="phone live"><div class="live__box"><iframe src="prototype.html?v=3&amp;view=panel&amp;j=card&amp;s=5" loading="lazy" title="Interactive NextIQ panel: Lost card call summary with a sentiment arc"></iframe></div><figcaption><button type="button" class="reset">Reset</button></figcaption></figure>
+              <figure class="phone live"><div class="live__box"><iframe src="prototype.html?v=7&amp;view=panel&amp;pins=kv&amp;focus=kv&amp;j=joint&amp;s=5" loading="lazy" title="Interactive NextIQ panel: Joint account call summary with structured fields"></iframe></div><ol class="pinlist"><li>Fixed field set</li></ol><figcaption><button type="button" class="reset">Reset</button></figcaption></figure>
+              <figure class="phone live"><div class="live__box"><iframe src="prototype.html?v=7&amp;view=panel&amp;pins=sentiment&amp;j=card&amp;s=5" loading="lazy" title="Interactive NextIQ panel: Lost card call summary with a sentiment arc"></iframe></div><ol class="pinlist"><li>Sentiment as an arc</li></ol><figcaption><button type="button" class="reset">Reset</button></figcaption></figure>
             </div>
             <ol>
               <li>Two different calls produce the same field set (disposition, reference, sentiment, first-call resolution), so whoever reads the ticket next scans the same four lines every time.</li>
@@ -498,7 +536,7 @@
         tabs.forEach(function(x){
           var on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;
           var p=document.getElementById(x.getAttribute('aria-controls'));p.hidden=!on;
-          var f=p.querySelector('iframe');if(on&&f&&!f.src&&f.dataset.src)f.src=f.dataset.src;
+          var f=p.querySelector('iframe');if(on&&f&&!f.src&&f.dataset.src)f.src=f.dataset.src;var vd=p.querySelector('video');if(vd&&!on)vd.pause();
         });
       });});
       document.querySelectorAll('.reset').forEach(function(b){b.addEventListener('click',function(){

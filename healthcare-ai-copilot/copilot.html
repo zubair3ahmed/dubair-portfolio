@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>NextIQ Healthcare Copilot · interactive prototype</title>
+<meta name="description" content="Interactive prototype of the NextIQ healthcare scheduling copilot, built from the AI pattern library: HIPAA hard gate, confidence tiers, evidence chips, mark-as-said, manual-scheduler floor, itemised confirm and second-intent billing." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;0,900;1,400;1,700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../ai-patterns/aix.css?v=1" />
+<style>
+/* Page chrome (controls around the prototype) */
+:root{--bg:#F3F5F9;--surface:#fff;--line:#E3E7EE;--ink:#1A2130;--muted:#667085;--soft:#EEF2F8;--blue:#1A56DB;--blue-soft:#E8F0FD;--blue-ink:#1847C2}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:"Lato",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:14px;line-height:1.5}
+.shell{max-width:1480px;margin:0 auto;padding:24px 20px 48px;display:flex;flex-direction:column;gap:16px}
+.intro .eyebrow{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--blue)}
+.intro h1{font-size:26px;line-height:1.2;margin:4px 0 6px;font-weight:700}
+.intro p{margin:0;color:var(--muted);max-width:72ch}
+.controls{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:10px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{font:inherit;font-size:13px;font-weight:700;border:1px solid var(--line);background:#fff;color:var(--ink);padding:7px 12px;border-radius:6px;cursor:pointer;display:flex;gap:8px;align-items:center}
+.seg button small{font-weight:400;color:var(--muted)}
+.seg button[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:#fff}
+.seg button[aria-pressed="true"] small{color:#D6E2FB}
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.steps button{font:inherit;text-align:left;border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:8px;padding:7px 10px;cursor:pointer;min-width:0}
+.steps button b{display:block;font-size:13px}
+.steps button span{display:block;font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.steps button.done{background:var(--blue-soft);border-color:transparent}
+.steps button[aria-current="step"]{background:#fff;border-color:var(--blue);box-shadow:0 0 0 2px var(--blue-soft)}
+.steps button[aria-current="step"] b{color:var(--blue)}
+.navrow{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.navrow .hint{color:var(--muted);font-size:12.5px}
+.navrow .btn{font:inherit;font-weight:700;font-size:13px;border-radius:6px;padding:7px 14px;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--ink)}
+.navrow .btn.primary{background:var(--blue);border-color:var(--blue);color:#fff}
+.navrow .btn:disabled{opacity:.45;cursor:default}
+button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.stage{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+.stage-inner{position:relative;overflow:hidden}
+.foot{color:var(--muted);font-size:12px}
+@media (max-width:760px){.steps{grid-template-columns:repeat(5,minmax(120px,1fr));overflow-x:auto}}
+body.v-full{background:transparent}
+body.v-full .intro,body.v-full .foot{display:none}
+body.v-full .shell{padding:0;max-width:none}
+
+/* ================= agent desktop (fixed 1600x960 canvas, scaled to fit) ================= */
+.screen{--aix-ink:#1F2430;--aix-ink-2:#3B4252;--aix-muted:#5B6275;--aix-faint:#6B7287;--aix-line:#DDE1E8;--aix-bg:#F6F7F9;--aix-card:#fff;--aix-fill:#F3F4F6;--aix-accent:#1A56DB;--aix-accent-ink:#fff;--aix-accent-tint:#E8F0FD;--aix-accent-hover:#1649B8;--aix-ok:#12803C;--aix-ok-tint:#DDF3E5;--aix-warn:#B45309;--aix-warn-tint:#FDEBDD;--aix-danger:#C8232F;--aix-danger-tint:#FDECEC;--aix-danger-line:#F1B5B5;--aix-radius:4px;--aix-radius-l:8px;--aix-gap:12px;--aix-target:40px}
+.screen{position:absolute;top:0;left:0;width:1600px;height:960px;transform-origin:0 0;overflow:hidden;background:#F6F7F9;color:#1F2430;font-family:"Lato",system-ui,sans-serif;font-size:14px;line-height:1.45}
+.screen *{box-sizing:border-box}
+.screen button{font-family:inherit}
+.screen svg{flex:none}
+.top{height:64px;background:#fff;border-bottom:1px solid #DDE1E8;display:flex;align-items:center;gap:16px;padding:0 16px}
+.logo{width:40px;height:40px;border-radius:9px;background:#0E1B3D;display:grid;place-items:center}
+.search{width:500px;height:40px;border:1px solid #CBD0D9;border-radius:20px;display:flex;align-items:center;gap:10px;padding:0 16px;color:#80879A;font-size:14.5px}
+.callbar{margin-left:auto;height:48px;border:1.5px solid #1A56DB;border-radius:6px;display:flex;align-items:center;gap:16px;padding:0 8px 0 10px;min-width:510px;color:#4A5164}
+.callbar.ring{border-color:#16A34A}.callbar.wrap{border-color:#E8793A}
+.callbar .who{display:flex;align-items:center;gap:8px;font-weight:700;color:#1F2430;font-size:15px;margin-right:auto}
+.callbar .timer{color:#1A56DB;font-variant-numeric:tabular-nums}
+.callbar .end{width:34px;height:30px;border-radius:15px;background:#E5253B;display:grid;place-items:center;color:#fff;border:0}
+.callbar .accept{height:32px;border-radius:16px;background:#16A34A;color:#fff;border:0;display:flex;gap:6px;align-items:center;padding:0 14px;font-weight:700;cursor:pointer}
+.status{height:42px;border:1px solid #BFE3CC;background:#fff;border-radius:21px;display:flex;align-items:center;gap:8px;padding:0 14px;font-size:12.5px;min-width:136px}
+.status b{display:block;font-size:13px;line-height:1.1}.status small{color:#5B6275;font-size:10.5px}
+.av{border-radius:50%;display:grid;place-items:center;font-weight:700;flex:none;color:#1F2430;position:relative}
+.ic{color:#4A5164;display:grid;place-items:center}
+.body{display:flex;height:896px}
+.rail{width:64px;background:#fff;border-right:1px solid #DDE1E8;display:flex;flex-direction:column;align-items:center;gap:12px;padding:20px 0 16px;color:#4A5164}
+.rail .ri{width:36px;height:36px;border-radius:8px;display:grid;place-items:center;position:relative}
+.rail .ri.on{background:#E8F0FD;color:#1A56DB}
+.rail .ri i{position:absolute;top:0;right:0;min-width:16px;height:16px;border-radius:8px;background:#DC2626;color:#fff;font-style:normal;font-size:10px;font-weight:900;display:grid;place-items:center;padding:0 3px}
+.rail hr{width:32px;border:0;border-top:1px solid #E8EBF0;margin:2px 0}
+.rail .sp{flex:1}
+.work{flex:1;display:flex;flex-direction:column;min-width:0}
+.tabs{height:72px;background:#fff;border-bottom:1px solid #DDE1E8;display:flex;align-items:center;gap:8px;padding:0 8px;position:relative}
+.tabs::after{content:"";position:absolute;left:8px;bottom:-1px;width:44%;height:3px;border-radius:2px;background:#CDD2DB}
+.tab{height:56px;width:240px;padding:0 12px;border-radius:8px;display:flex;align-items:center;gap:10px;flex:none}
+.tab.on{background:#DDF3E5}
+.tab .ti{width:26px;height:26px;border-radius:6px;display:grid;place-items:center;color:#fff}
+.tab b{display:block;font-size:14.5px;line-height:1.2}
+.tab small{font-size:12px;color:#5B6275;display:flex;gap:6px;align-items:center;margin-top:2px}
+.chip{display:inline-flex;gap:3px;align-items:center;border-radius:5px;padding:0 5px;font-weight:700;font-size:11.5px}
+.chip.g{background:#C9ECD6;color:#12803C}.chip.o{background:#FDEBDD;color:#C2410C}.chip.r{background:#FDECEC;color:#C8232F}
+.tab .x{margin-left:auto;color:#8A91A3;display:flex;gap:6px;align-items:center}
+.nb{background:#DC2626;color:#fff;font-size:10px;font-weight:900;border-radius:9px;padding:0 5px;line-height:16px}
+.cols{flex:1;display:flex;min-height:0}
+.avrail{width:80px;background:#fff;border-right:1px solid #DDE1E8;display:flex;flex-direction:column;align-items:center;gap:14px;padding:16px 0;overflow:hidden;flex:none}
+.avrail .a{width:34px;height:34px;font-size:11.5px}
+.avrail .a.on{box-shadow:0 0 0 2px #fff,0 0 0 4px #1A56DB}
+.avrail .a.ghost{background:#EDEFF3;color:#9AA1B0}
+.avrail .a em{position:absolute;right:-4px;bottom:-4px;width:15px;height:15px;border-radius:50%;background:#1A56DB;color:#fff;display:grid;place-items:center;border:1.5px solid #fff}
+.avrail .a em.call{background:#12803C}
+.ibtn{width:32px;height:32px;border:1px solid #CBD0D9;border-radius:4px;display:grid;place-items:center;color:#3B4252;background:#fff}
+.pnl{background:#fff;border:1px solid #DDE1E8;border-radius:8px;display:flex;flex-direction:column;min-height:0;overflow:hidden}
+.conv{flex:1;margin:16px 0 16px 16px;min-width:0}
+.c-head{display:flex;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid #E8EBF0}
+.c-head b{font-size:16px;display:flex;gap:6px;align-items:center}
+.c-head small{color:#5B6275;font-size:13px}
+.c-head .acts{margin-left:auto;display:flex;gap:8px}
+.tl{flex:1;overflow:hidden;padding:16px 16px 10px;display:flex;flex-direction:column;gap:14px;justify-content:flex-end}
+.divider{display:flex;align-items:center;gap:10px;color:#3B4252;font-size:12.5px}
+.divider::before,.divider::after{content:"";flex:1;border-top:1px solid #D5D9E0}
+.divider span{border:1px solid #CBD0D9;border-radius:12px;padding:3px 12px;font-weight:700;background:#fff}
+.evt{text-align:center;font-size:12.5px;color:#3B4252;display:flex;gap:6px;justify-content:center;align-items:center}
+.agentrow{display:flex;justify-content:flex-end;align-items:center;gap:6px;font-size:12.5px;color:#3B4252}
+.agentrow b{font-size:15px;color:#1F2430}
+.ccard{border:1px solid #DDE1E8;border-radius:8px;padding:14px 16px;display:flex;flex-direction:column;gap:10px;background:#fff}
+.ccard.ring{border-color:#1A56DB}
+.cc-h{display:flex;align-items:center;gap:10px}
+.cc-h .ph{width:32px;height:32px;border-radius:50%;background:#DDF3E5;color:#12803C;display:grid;place-items:center}
+.cc-h b{color:#12803C;font-size:15.5px}
+.cc-h .muted{color:#5B6275;font-size:13px}
+.recpill{margin-left:auto;display:inline-flex;gap:6px;align-items:center;border:1px solid #F1B5B5;background:#fff;color:#DC2626;border-radius:14px;padding:3px 10px;font-size:12px;font-weight:700}
+.duo{display:flex}.duo .av{width:24px;height:24px;font-size:9px;border:1.5px solid #fff}.duo .av+.av{margin-left:-7px}
+.lbl{font-size:11px;font-weight:900;letter-spacing:.03em;text-transform:uppercase}
+.trs{display:flex;flex-direction:column;gap:12px;max-height:440px;overflow-y:auto;padding-right:8px}
+.ln{display:grid;grid-template-columns:34px 1fr;gap:2px 8px}
+.ln .t{font-size:11.5px;color:#5B6275;padding-top:2px;font-variant-numeric:tabular-nums}
+.ln .w{font-weight:700;font-size:13px}
+.ln .x{grid-column:2;font-size:15px;color:#3B4252;line-height:1.45}
+.ln.new{animation:lnin .4s ease-out}
+@keyframes lnin{from{opacity:.2;transform:translateY(4px)}}
+.hl{background:#F8EDB8;border-radius:2px;padding:0 1px}
+.hide{color:#1A56DB;font-weight:700;font-size:12.5px;display:flex;gap:6px;align-items:center}
+.reply{margin:8px 16px 16px;height:44px;border:1px solid #CBD0D9;border-radius:6px;display:flex;align-items:center;gap:10px;padding:0 14px;font-size:15px}
+/* NextIQ panel */
+.nqp{width:404px;margin:16px 0 16px 16px;flex:none}
+.nq-tabs{display:flex;align-items:center;gap:24px;padding:0 16px;border-bottom:1px solid #E8EBF0;height:62px;flex:none}
+.nq-tabs>span{display:flex;gap:8px;align-items:center;height:100%;font-size:15.5px}
+.nq-tabs>span.on{box-shadow:inset 0 -3px 0 #1A56DB;font-weight:700}
+.feed{flex:1;overflow-y:auto;padding:14px 16px 8px;display:flex;flex-direction:column;gap:14px;scroll-behavior:smooth}
+.feed.aix{background:transparent;border-radius:0;--aix-fill:#F3F4F6}
+.nq{display:flex;flex-direction:column;gap:6px}
+.nq.new{animation:nqin .5s cubic-bezier(.2,.8,.2,1) both}
+@keyframes nqin{from{opacity:0;transform:translateY(12px)}}
+.nq.dim{opacity:.55}
+.listen{display:flex;gap:8px;align-items:center;color:#1A56DB;font-size:14.5px}
+.ask{margin:0 16px;height:42px;border:1px solid #C3C9D4;border-radius:4px;display:flex;align-items:center;padding:0 12px;color:#80879A;font-size:14.5px;flex:none}
+.ask span{margin-left:auto;color:#9AA1B0}
+.disc{text-align:center;font-style:italic;color:#3B4252;font-size:11.5px;padding:10px 0 12px;flex:none}
+/* confidence meter */
+.conf{display:flex;flex-direction:column;gap:6px}
+.conf-top{display:flex;justify-content:space-between;align-items:baseline;font-size:13px}
+.conf-top .pct{font-size:20px;font-weight:900;font-variant-numeric:tabular-nums}
+.bar{position:relative;height:8px;border-radius:4px;background:#E7E9EE;overflow:visible}
+.bar i{position:absolute;left:0;top:0;bottom:0;border-radius:4px}
+.bar u{position:absolute;top:-4px;width:2px;height:16px;background:#8A91A3;text-decoration:none}
+.tiers{display:grid;grid-template-columns:44fr 26fr 20fr 10fr;font-size:10.5px;color:#5B6275;gap:2px}
+.tiers span{border-top:2px solid #E7E9EE;padding-top:3px;line-height:1.2}
+.tiers span.on{border-color:currentColor;font-weight:700}
+.evi{display:flex;flex-wrap:wrap;gap:6px}
+.evi span{background:#fff;border:1px solid #D5D9E0;border-radius:4px;padding:3px 8px;font-size:12.5px;color:#3B4252}
+.evi span::before{content:"“"}.evi span::after{content:"”"}
+.slots{display:flex;flex-direction:column;gap:6px}
+.slot{display:flex;align-items:center;gap:10px;border:1px solid #D5D9E0;background:#fff;border-radius:4px;padding:8px 10px;font:inherit;font-size:13.5px;cursor:pointer;text-align:left;color:inherit;min-height:42px}
+.slot[aria-pressed="true"]{border-color:#1A56DB;background:#E8F0FD;box-shadow:inset 3px 0 0 #1A56DB}
+.slot.gone{opacity:.5;text-decoration:line-through;cursor:default}
+.slot small{margin-left:auto;color:#5B6275;font-size:12px}
+.split{display:flex}
+.split .aix-btn--primary{border-radius:4px 0 0 4px}
+.split .caret{border-radius:0 4px 4px 0;background:#1A56DB;border:1px solid #1A56DB;border-left-color:rgba(255,255,255,.45);color:#fff;width:36px;display:grid;place-items:center}
+/* right column */
+.acc{width:380px;margin:16px;display:flex;flex-direction:column;gap:16px;min-height:0;flex:none}
+.card-h{height:60px;display:flex;align-items:center;gap:12px;padding:0 16px;font-weight:700;font-size:16px;flex:none}
+.card-h .t{width:34px;height:34px;border-radius:6px;background:#E8F0FD;color:#1A56DB;display:grid;place-items:center}
+.card-h .r{margin-left:auto;display:flex;gap:10px;align-items:center;color:#4A5164}
+.utabs{display:flex;gap:18px;padding:0 16px;border-bottom:1px solid #E8EBF0;font-size:14.5px}
+.utabs span{padding:8px 0}.utabs span.on{font-weight:700;box-shadow:inset 0 -2px 0 #1A56DB}
+.appts{padding:8px;display:flex;flex-direction:column;gap:4px}
+.appt{display:grid;grid-template-columns:44px 1fr 16px;gap:10px;align-items:center;padding:10px 8px;border-radius:6px}
+.appt.sel{background:#EEF3FC;box-shadow:inset 3px 0 0 #1A56DB}
+.appt .d{border:1px solid #D5D9E0;border-radius:6px;background:#fff;text-align:center;line-height:1.05;padding:5px 0}
+.appt .d small{display:block;font-size:11px;color:#1A56DB}.appt .d b{font-size:19px;color:#1A56DB}
+.appt .n{font-weight:700;font-size:14.5px;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.appt .m{font-size:13px;color:#3B4252}.appt .s{font-size:12px;color:#5B6275;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.appt.old .n{text-decoration:line-through;color:#8A91A3}
+.seeless{padding:2px 16px 12px;color:#1A56DB;font-weight:700;font-size:14px}
+/* manual scheduler (the floor the AI sits on) */
+.sched{border:1.5px solid #1A56DB}
+.sched .card-h{height:56px}
+.sched-b{padding:0 16px 14px;display:flex;flex-direction:column;gap:8px}
+.fld{display:grid;grid-template-columns:96px 1fr;align-items:center;gap:8px;font-size:13px}
+.fld label{color:#5B6275}
+.fld select,.fld input{font:inherit;font-size:13.5px;border:1px solid #C3C9D4;border-radius:4px;height:34px;padding:0 10px;background:#fff;color:#1F2430;width:100%}
+.fld.ai select,.fld.ai input{border-color:#7FA6EE;background:#F5F8FE}
+.aitag{display:inline-flex;gap:4px;align-items:center;font-size:10.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#1A56DB}
+.frozen{position:absolute;inset:0;background:rgba(246,247,249,.82);display:grid;place-items:center;text-align:center;font-weight:700;color:#8E1A24;padding:20px}
+.collapsed{height:60px;flex:none}
+/* modal (wrong patient hard stop) */
+.modal{position:absolute;inset:0;background:rgba(16,22,38,.55);display:grid;place-items:center;z-index:20}
+.modal .box{width:520px;background:#fff;border-radius:10px;padding:24px;display:flex;flex-direction:column;gap:14px;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+.modal h3{margin:0;font-size:20px;display:flex;gap:10px;align-items:center;color:#8E1A24}
+.modal p{margin:0;color:#3B4252;font-size:14.5px}
+.toast{position:absolute;top:78px;left:50%;transform:translateX(-50%);background:#1F2430;color:#fff;border-radius:8px;padding:10px 16px;font-weight:700;font-size:14px;display:flex;gap:8px;align-items:center;z-index:15;animation:toast .4s ease-out both}
+@keyframes toast{from{opacity:0;transform:translate(-50%,-8px)}}
+@media (prefers-reduced-motion:reduce){.nq.new,.ln.new,.toast{animation:none}.feed{scroll-behavior:auto}}
+
+/* ===== panel-only embed (?view=panel) with pattern pointers ===== */
+body.v-panel{background:transparent;overflow:hidden}
+body.v-panel .intro,body.v-panel .foot,body.v-panel .controls{display:none}
+body.v-panel .shell{padding:0;gap:0;max-width:none}
+body.v-panel .stage{border:0;border-radius:0;background:transparent}
+body.v-panel #fx{display:none}
+.screen .pin{position:absolute;width:0;height:0;pointer-events:none;z-index:9}
+.screen .pin i{position:absolute;left:-11px;top:-11px;width:22px;height:22px;border-radius:50%;background:#FF6A00;border:2px solid #fff;color:#fff;font-style:normal;font-weight:900;font-size:12px;line-height:18px;text-align:center;box-shadow:0 2px 6px rgba(16,24,40,.35)}
+.screen .pin i::before,.screen .pin i::after{content:"";position:absolute;inset:-2px;border-radius:50%;border:2px solid #FF6A00;animation:hcpin 2s ease-out infinite}
+.screen .pin i::after{animation-delay:1s}
+@keyframes hcpin{0%{transform:scale(1);opacity:.9}100%{transform:scale(3.4);opacity:0}}
+@media (prefers-reduced-motion:reduce){.screen .pin i::before,.screen .pin i::after{animation:none}.screen .pin i::before{opacity:.45;transform:scale(1.9)}.screen .pin i::after{display:none}}
+/* ===== self-playing walkthrough (?auto=1) and video capture (?view=video) ===== */
+#fx{position:absolute;top:0;left:0;width:1600px;height:960px;transform-origin:0 0;pointer-events:none;z-index:40}
+#fx .cur{position:absolute;left:1500px;top:900px;width:28px;height:28px;margin:-3px 0 0 -5px;transition:left .8s cubic-bezier(.45,0,.2,1),top .8s cubic-bezier(.45,0,.2,1),transform .14s;filter:drop-shadow(0 3px 4px rgba(10,14,30,.35))}
+#fx .cur.down{transform:scale(.8)}
+#fx .rip{position:absolute;width:52px;height:52px;margin:-26px 0 0 -26px;border-radius:50%;border:3px solid #1A56DB;background:rgba(26,86,219,.12);animation:rip .7s ease-out forwards}
+@keyframes rip{from{transform:scale(.25);opacity:1}to{transform:scale(1.6);opacity:0}}
+#fx .cap{position:absolute;left:24px;bottom:24px;max-width:640px;background:rgba(17,22,34,.9);color:#F4F6FB;border-radius:12px;padding:14px 18px;display:flex;flex-direction:column;gap:4px;box-shadow:0 10px 30px rgba(10,14,30,.25)}
+#fx .cap[hidden]{display:none}
+#fx .cap .tag{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#9DB8FF}
+#fx .cap p{margin:0;font-size:18px;line-height:1.45}
+#fx .cap.swap{animation:capin .45s ease-out}
+@keyframes capin{from{opacity:0;transform:translateY(6px)}}
+#fx .ovl{position:absolute;inset:0;background:rgba(12,16,26,.78);display:grid;place-items:center;text-align:center;color:#F4F6FB;animation:capin .5s ease-out}
+#fx .ovl .in{display:flex;flex-direction:column;gap:12px;align-items:center;max-width:820px}
+#fx .ovl .k{font-size:14px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#9DB8FF;display:flex;gap:8px;align-items:center}
+#fx .ovl h2{margin:0;font-size:46px;line-height:1.12;font-weight:900;letter-spacing:-.015em}
+#fx .ovl p{margin:0;font-size:19px;opacity:.85}
+#fx .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:8px;width:100%}
+#fx .stats div{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:10px;padding:14px 16px;text-align:left}
+#fx .stats b{display:block;font-size:30px;font-weight:900;font-variant-numeric:tabular-nums}
+#fx .stats small{font-size:14px;opacity:.85;line-height:1.3;display:block}
+body.v-video{background:#fff;overflow:hidden}
+body.v-video .intro,body.v-video .foot,body.v-video .controls{display:none}
+body.v-video .shell{padding:0;gap:0;max-width:none;width:1600px}
+body.v-video .stage{border:0;border-radius:0}
+@media (prefers-reduced-motion:reduce){#fx .cur{transition:none}#fx .rip,#fx .cap.swap,#fx .ovl{animation:none}}
+
+</style>
+</head>
+<body>
+<div class="shell">
+  <header class="intro">
+    <div class="eyebrow">NextIQ agent copilot · Healthcare scheduling</div>
+    <h1>Reschedule a follow-up without leaving the call</h1>
+    <p>Built from the AI pattern library. Pick a scenario, then use the buttons inside the screen (Accept call, the verification checks, Confirm intent, Mark as said, Confirm reschedule) to move through the call. The failure scenarios are designed as carefully as the happy path.</p>
+  </header>
+  <section class="controls" aria-label="Prototype controls">
+    <div class="seg" id="scn" role="group" aria-label="Scenario"></div>
+    <div class="steps" id="steps"></div>
+    <div class="navrow"><span class="hint" id="hint" aria-live="polite"></span><span><button class="btn" id="prev" type="button">Back</button> <button class="btn primary" id="next" type="button">Next stage</button></span></div>
+  </section>
+  <section class="stage" id="stage" aria-label="Agent desktop prototype"><div class="stage-inner" id="stageInner"><div class="screen" id="screen"></div><div id="fx" aria-hidden="true"></div></div></section>
+  <p class="foot">Fictional patient, provider and practice data for design review. Confidence tiers follow the case study: pre-fill at 90% and above, suggest with evidence at 70 to 89%, options only at 44 to 69%, and below 44% or anything clinical routes to a human.</p>
+</div>
+<script>
+(function(){
+'use strict';
+const $=id=>document.getElementById(id);
+const P={
+ search:'<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/>',
+ phone:'<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/>',
+ video:'<rect x="2" y="6" width="14" height="12" rx="2"/><path d="M16 10l6-4v12l-6-4z"/>',
+ mic:'<rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4"/>',
+ pausec:'<circle cx="12" cy="12" r="9"/><path d="M10 9v6M14 9v6"/>',
+ keypad:'<circle cx="6" cy="6" r="1"/><circle cx="12" cy="6" r="1"/><circle cx="18" cy="6" r="1"/><circle cx="6" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="18" cy="12" r="1"/><circle cx="6" cy="18" r="1"/><circle cx="12" cy="18" r="1"/><circle cx="18" cy="18" r="1"/>',
+ rec:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.5" fill="currentColor"/>',
+ morev:'<circle cx="12" cy="5" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="12" cy="19" r="1.3"/>',
+ more:'<circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/>',
+ expand:'<path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>',
+ check:'<path d="M20 6L9 17l-5-5"/>', x:'<path d="M18 6L6 18M6 6l12 12"/>',
+ chevD:'<path d="M6 9l6 6 6-6"/>', chevR:'<path d="M9 18l6-6-6-6"/>', plus:'<path d="M12 5v14M5 12h14"/>',
+ xc:'<circle cx="12" cy="12" r="10"/><path d="M15 9l-6 6M9 9l6 6"/>', cc:'<circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/>',
+ clk:'<circle cx="12" cy="12" r="10"/><path d="M12 7v5l3 2"/>',
+ menu:'<path d="M4 6h16M4 12h16M4 18h16"/>', home:'<path d="M3 10l9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
+ contacts:'<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="11" r="2.5"/><path d="M5.5 17a3.5 3.5 0 0 1 7 0M15 9h3M15 13h3"/>',
+ stack:'<path d="M12 2l9 5-9 5-9-5z"/><path d="M3 12l9 5 9-5M3 17l9 5 9-5"/>',
+ globe:'<circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/>',
+ rocket:'<path d="M5 15c-1.5 1.3-2 5-2 5s3.7-.5 5-2c.7-.8.7-2.1-.1-2.9a2.2 2.2 0 0 0-2.9-.1z"/><path d="M12 15l-3-3a22 22 0 0 1 2-4 12.9 12.9 0 0 1 11-6c0 2.7-.8 7.5-6 11a22 22 0 0 1-4 2z"/>',
+ smile:'<circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01"/>',
+ inbox:'<path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5h13L22 12v6a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-6z"/>',
+ users:'<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/>',
+ plug:'<path d="M9 2v6M15 2v6M6 8h12v4a6 6 0 0 1-12 0zM12 18v4"/>',
+ gear:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/>',
+ help:'<circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/>',
+ mail:'<rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/>',
+ chat:'<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
+ cal:'<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',
+ pill:'<path d="M10.5 20.5a5 5 0 0 1-7-7l9-9a5 5 0 0 1 7 7z"/><path d="M8.5 8.5l7 7"/>',
+ bill:'<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/>',
+ shield:'<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>',
+ lock:'<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
+ alert:'<path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0zM12 9v4M12 17h.01"/>',
+ thumb:'<path d="M7 10v11H3V10zM7 10l4-8a3 3 0 0 1 3 3v4h6a2 2 0 0 1 2 2.3l-1.4 8A2 2 0 0 1 18.6 21H7"/>',
+ thumbd:'<path d="M17 14V3h4v11zM17 14l-4 8a3 3 0 0 1-3-3v-4H4a2 2 0 0 1-2-2.3l1.4-8A2 2 0 0 1 5.4 3H17"/>',
+ ext:'<path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/>',
+ up:'<path d="M12 19V5M5 12l7-7 7 7"/>', reply:'<path d="M9 17l-5-5 5-5"/><path d="M20 18v-2a4 4 0 0 0-4-4H4"/>',
+ pen:'<path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>', file:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/>',
+ collapse:'<path d="M4 4v16M20 12H8M13 7l-5 5 5 5"/>', bolt:'<path d="M13 2L3 14h9l-1 8 10-12h-9z" fill="currentColor" stroke="none"/>'
+};
+P.phoned='<g transform="rotate(135 12 12)">'+P.phone+'</g>';
+const I=(n,s=16,w=1.8)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[n]||''}</svg>`;
+const nqLogo=(s=18)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#5B6CF0"/><circle cx="8" cy="9" r="6" fill="#F27BB6" opacity=".9"/><circle cx="16" cy="16" r="6.5" fill="#2F7BF5" opacity=".9"/><path d="M8.6 8.6l6.8 6.8M15.4 8.6l-6.8 6.8" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>`;
+const nxLogo=`<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5l12 14M18 5L6 19" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/><circle cx="18.6" cy="18.6" r="2.4" fill="#3BC8E7"/></svg>`;
+const hl=s=>s.replace(/\[([^\]]+)\]/g,'<span class="hl">$1</span>');
+
+/* ---------- data ---------- */
+const PT={name:'Melissa Murphy',ini:'MM',bg:'#F8D7A8',email:'melissa.murphy@gmail.com',dob:'03/04/1988',mrn:'••••4471',zip:'60614'};
+const AGENT='Cindy Applesworth';
+const STAGES=[['Identify','Call arrives already matched'],['Verify','HIPAA gate, one field at a time'],['Understand','Intent, confidence, evidence'],['Act','Script, slots, pre-filled scheduler'],['Resolve','Itemised confirm, wrap-up']];
+const SCN={
+ happy:{label:'Happy path',sub:'96% confidence'},
+ reject:{label:'Patient rejects the slot',sub:'re-query + Mentioned'},
+ low:{label:'Low confidence',sub:'58%: options, no pre-fill'},
+ wrong:{label:'Wrong patient',sub:'hard stop, pre-fill frozen'},
+ billing:{label:'Second intent',sub:'billing mid-call'}
+};
+const SLOTS=[['mon9','Mon, June 2','9:00 AM'],['mon1130','Mon, June 2','11:30 AM'],['tue1030','Tue, June 3','10:30 AM']];
+
+/* ---------- state ---------- */
+let cur='happy', st=1, S;
+function reset(){S={v:[0,0,0],mismatch:false,intentOk:false,override:false,said:false,rejected:false,slot:'mon9',tone:1,items:{book:true,sms:true,remind:true,note:false,disp:true},closed:false,billSaid:false,toast:''};}
+reset();
+const Q=new URLSearchParams(location.search),VIEW=Q.get('view')||'';
+
+/* ---------- transcript ---------- */
+function tx(){
+ const L=[];
+ if(st>=2){L.push(['0:01','p','Hi Cindy, [I’d like to reschedule my appointment].']);
+  L.push(['0:04','a','Of course, Melissa. Before I pull it up, can you confirm your date of birth?']);
+  L.push(['0:09','p','[March 4th, 1988].']);
+  L.push(['0:12','a','Thanks. And the last four digits of the patient ID on your card?']);
+  L.push(['0:17','p',cur==='wrong'?'Hmm, I think it’s [9206]? That’s my daughter’s card, maybe.':'It’s [4471].']);
+  if(cur!=='wrong')L.push(['0:20','p','ZIP is [60614].']);}
+ if(st>=3){L.push(['0:31','a','You have 3 upcoming appointments. Which one would you like to reschedule?']);
+  L.push(['0:38','p',cur==='low'?'[The one after my procedure]… or maybe I should just book a new one, I’m not sure.':'[The follow-up with Dr. Smith].']);}
+ if(st>=4&&S.said)L.push(['0:52','a',S.rejected?'Dr. Smith has 11:30 AM on Monday, June 2, or 10:30 AM on Tuesday, June 3.':'Dr. Smith has Monday, June 2 at 9:00 AM or 11:30 AM, and Tuesday, June 3 at 10:30 AM. Which works best?']);
+ if(st>=4&&S.said&&cur==='reject'&&!S.rejected)L.push(['0:58','p','[Monday at 9 doesn’t work], I have school drop-off. [Anything later in the morning]?']);
+ if(st>=4&&S.said&&cur==='reject'&&S.rejected)L.push(['1:06','p','[11:30 on Monday is perfect].']);
+ if(st>=4&&S.said&&cur!=='reject')L.push(['0:58','p','[Monday at 9 works].']);
+ if(st>=5){L.push(['1:14','a','You’re all set. I’ll text you the confirmation now.']);
+  if(cur==='billing')L.push(['1:20','p','Great. Oh, [what do I owe from my last visit]?']);}
+ return L;
+}
+
+/* ---------- NextIQ feed ---------- */
+const head=t=>`<div class="aix-label">NextIQ<time>${t}</time></div>`;
+const fb=()=>`<div class="aix-fb"><button type="button" aria-label="Helpful">${I('thumb',15)}</button><button type="button" aria-label="Not helpful">${I('thumbd',15)}</button></div>`;
+const src=(t,s)=>`<button type="button" class="aix-source" aria-expanded="false"><span style="font-weight:900;font-size:16px;letter-spacing:-.05em">ep</span><span><b>${t}</b><small>${s}</small></span>${I('ext',14)}</button>`;
+function feed(){
+ const F=[];
+ // 1 identify
+ F.push({k:'pop',h:`<div class="nq">${head('6:12 pm')}<div class="aix-card"><div class="aix-card__head"><span class="aix-card__title">Incoming call · patient matched</span><span class="aix-badge">${I('bolt',11)} IVA transfer</span></div>
+  <ul><li>Caller ID matches <b>${PT.name}</b></li><li>IVA path: Appointments › Reschedule</li><li>1 patient on this number · Heartland Health Center</li></ul>
+  <div class="aix-guard">${I('lock',15)}<span>Actions stay locked until the patient is verified. Nothing is pre-filled yet.</span></div>
+  ${st===1?`<div class="aix-btns"><button class="aix-btn aix-btn--primary" data-act="accept" type="button">${I('phone',14)} Accept call</button></div>`:''}</div></div>`});
+ if(st>=2){
+  const rows=[['Date of birth',PT.dob,'March 4th, 1988'],['Patient ID (last 4)',PT.mrn,cur==='wrong'?'9206':'4471'],['ZIP code',PT.zip,'60614']];
+  const all=S.v.every(x=>x===1);
+  const firstOpen=S.v.findIndex(x=>x===0);
+  F.push({k:'verify',h:`<div class="nq">${head('6:12 pm')}<div class="aix-card"><div class="aix-card__head"><span class="aix-card__title">Verify the patient before anything else</span><span class="aix-badge ${S.mismatch?'aix-badge--danger':all?'aix-badge--ok':'aix-badge--warn'}">${I('shield',11)} ${S.mismatch?'Mismatch':all?'Verified':'HIPAA gate'}</span></div>
+   ${rows.map((r,i)=>{const s=S.v[i];const cls=s===1?'':s===2?' aix-check--fail':' aix-check--empty';
+    return `<div class="aix-check${cls}"><span class="aix-check__dot">${s===1?'✓':s===2?'!':''}</span><span>${r[0]}<br><small style="color:#5B6275">heard: ${r[2]}</small></span><span class="aix-check__val">${s===2?'No match':r[1]}</span></div>
+    ${s===0&&i===firstOpen&&!S.mismatch&&st===2?`<div class="aix-btns"><button class="aix-btn aix-btn--sm" type="button" data-act="nomatch" data-i="${i}">${I('x',13,2.4)} Doesn’t match</button><button class="aix-btn aix-btn--sm aix-btn--primary" type="button" data-act="match" data-i="${i}">${I('check',13,2.4)} Matches record</button></div>`:''}`;}).join('')}
+   <p class="aix-note aix-note--status">${S.mismatch?'Identity did not match. Pre-fill is frozen and the full verification form is open.':all?'All three fields matched. NextIQ can now read the chart and act.':'One field at a time, as the patient says it. Nothing is pre-checked.'}</p>
+   ${st===2&&all?`<div class="aix-btns"><button class="aix-btn aix-btn--primary" type="button" data-act="next">Continue</button></div>`:''}</div></div>`});
+ }
+ if(st>=3){
+  if(cur==='low'&&!S.override){
+   F.push({k:'low',h:`<div class="nq">${head('6:13 pm')}<div class="aix-card"><div class="aix-card__head"><span class="aix-card__title">I’m not sure. Here’s what I heard</span><span class="aix-badge aix-badge--neutral">Options only</span></div>
+    ${conf(58)}
+    <div class="evi"><span>the one after my procedure</span><span>maybe I should just book a new one</span></div>
+    <p class="aix-note">Two readings fit, so NextIQ won’t pre-fill. Pick one, or book by hand.</p>
+    <div class="aix-choices">${[['resched','Reschedule the post-surgery follow-up','Dr. Smith · May 26, 11:30 AM'],['new','Book a new appointment','Opens an empty scheduler']].map(c=>`<button class="aix-choice" type="button" data-act="pick" data-v="${c[0]}"><span><b>${c[1]}</b><small>${c[2]}</small></span></button>`).join('')}</div>
+    <div class="aix-btns"><button class="aix-btn" type="button" data-act="manual">${I('cal',14)} Open manual scheduler</button></div></div></div>`});
+  } else {
+   const c=cur==='low'?72:96;
+   F.push({k:'intent',h:`<div class="nq">${head('6:13 pm')}<div class="aix-card"><div class="aix-card__head"><span class="aix-card__title">Intent: reschedule follow-up with Dr. Smith</span><span class="aix-badge">${I('bolt',11)} Intent</span></div>
+    ${conf(c)}
+    <div class="evi"><span>reschedule my appointment</span><span>follow-up with Dr. Smith</span></div>
+    ${src('Epic · Cadence scheduling','Heartland Health Center · Dr. Smith calendar')}
+    ${st===3&&!S.intentOk?`<div class="aix-btns"><button class="aix-btn" type="button" data-act="notthis">Not this</button><button class="aix-btn aix-btn--primary" type="button" data-act="confirmIntent">${I('check',14,2.4)} Confirm intent</button></div>`:`<p class="aix-note aix-note--status">Confirmed by ${AGENT.split(' ')[0]} · ${c>=90?'scheduler pre-filled':'suggested with evidence, agent picks the slot'}</p>`}</div></div>`});
+  }
+ }
+ if(st>=4){
+  const prefill=!(cur==='low'&&S.override==='manual');
+  F.push({k:'slots',h:`<div class="nq">${head('6:14 pm')}<div class="aix-card"><div class="aix-card__head"><span class="aix-card__title">Open slots · Dr. Smith</span><span class="aix-badge aix-badge--neutral">From the EHR</span></div>
+   <div class="slots">${SLOTS.map(s=>{const gone=S.rejected&&s[0]==='mon9';return `<button class="slot${gone?' gone':''}" type="button" data-act="slot" data-v="${s[0]}" aria-pressed="${S.slot===s[0]}" ${gone?'disabled':''}>${I('cal',15)} ${s[1]} · <b>${s[2]}</b><small>${gone?'Patient declined':s[0]==='mon9'&&!S.rejected?'Earliest':'Heartland HC'}</small></button>`;}).join('')}</div>
+   ${fb()}</div></div>`});
+  const script=S.rejected?'Dr. Smith has 11:30 AM on Monday, June 2, or 10:30 AM on Tuesday, June 3. Would either of those work?':'Dr. Smith has availability on Monday, June 2 at 9:00 AM and 11:30 AM, and on Tuesday, June 3 at 10:30 AM. Which time works best for you?';
+  if(cur==='reject'&&S.rejected){
+   F.push({k:'oldsay',dim:true,h:`<div class="nq dim">${head('6:14 pm')}<div class="aix-card"><div class="aix-card__head"><span class="aix-card__title">Suggested action: Say this</span></div><div class="aix-say aix-struck">“Dr. Smith has availability on Monday, June 2 at 9:00 AM and 11:30 AM, and on Tuesday, June 3 at 10:30 AM.”</div><div class="aix-btns">${fb()}<span class="aix-btn aix-btn--mentioned" style="margin-left:auto">${I('check',14,2.4)} Mentioned</span></div></div></div>`});
+   F.push({k:'requery',h:`<div class="nq">${head('6:15 pm')}<div class="aix-card"><div class="aix-card__head"><span class="aix-card__title">Re-queried from the transcript</span><span class="aix-badge">${I('bolt',11)} Updated</span></div><div class="evi"><span>Monday at 9 doesn’t work</span><span>anything later in the morning</span></div><p class="aix-note">Dropped 9:00 AM, kept later-morning slots. The old suggestion is marked Mentioned so nothing is said twice.</p></div></div>`});
+  }
+  const showSay=!(cur==='reject'&&S.rejected&&S.said2);
+  const saidNow=cur==='reject'&&S.rejected?S.said2:S.said;
+  F.push({k:'say',h:`<div class="nq">${head('6:15 pm')}<div class="aix-card"><div class="aix-card__head"><span class="aix-card__title">Suggested action: Say this</span><span class="aix-badge">${I('bolt',11)} Script</span></div>
+   <div class="aix-tabs" role="tablist" aria-label="Tone">${['Professional','Empathetic','Concise'].map((t,i)=>`<button role="tab" type="button" data-act="tone" data-v="${i}" aria-selected="${S.tone===i}">${t}</button>`).join('')}</div>
+   <div class="aix-say${saidNow?' aix-struck':''}">“${S.tone===2?(S.rejected?'Monday 11:30 or Tuesday 10:30 with Dr. Smith. Which one?':'Dr. Smith: Mon Jun 2 at 9:00 or 11:30, Tue Jun 3 at 10:30. Which works?'):S.tone===1?'I’m glad you called ahead. '+script:script}”</div>
+   <div class="aix-btns">${fb()}${saidNow?`<span class="aix-btn aix-btn--mentioned" style="margin-left:auto">${I('check',14,2.4)} Mentioned</span>`:`<span class="split" style="margin-left:auto"><button class="aix-btn aix-btn--primary" type="button" data-act="said">Use script</button><button class="caret" type="button" aria-label="More script options">${I('chevD',15,2.4)}</button></span>`}</div>
+   ${!prefill?'':''}</div></div>`});
+  if(st===4&&saidNow)F.push({k:'nudge',h:`<div class="nq new">${head('6:15 pm')}<div class="aix-card"><span class="aix-card__title">${prefill?'Scheduler is pre-filled. Review it on the right, then confirm.':'Scheduler is open with no pre-fill. Book by hand on the right.'}</span><span class="aix-note">Nothing is booked until you press Confirm reschedule.</span></div></div>`});
+ }
+ if(st>=5){
+  const it=[['book','Reschedule to '+slotLabel(),'Epic Cadence · Dr. Smith'],['sms','Text the confirmation to (312) ••• 0116','SMS · patient consented'],['remind','Reminder 24 hours before','Automated'],['note','Clinical note drafted','Review before it files to the chart',true],['disp','Disposition: Appointment rescheduled','Ticket RKSI-6420']];
+  if(!S.closed){
+   F.push({k:'items',h:`<div class="nq">${head('6:16 pm')}<div class="aix-card"><div class="aix-card__head"><span class="aix-card__title">Confirm what happens next</span><span class="aix-badge">${I('bolt',11)} Action</span></div>
+    <div class="aix-items">${it.map(x=>`<div class="aix-item${x[3]?' aix-item--flag':''}"><label><input type="checkbox" data-act="item" data-v="${x[0]}" ${S.items[x[0]]?'checked':''}><span>${x[1]}<small>${x[2]}</small></span></label></div>`).join('')}</div>
+    <div class="aix-btns"><button class="aix-btn aix-btn--primary" type="button" data-act="close">Run ${Object.values(S.items).filter(Boolean).length} selected</button></div></div></div>`});
+  } else {
+   F.push({k:'sum',h:`<div class="nq">${head('6:17 pm')}<div class="aix-card"><div class="aix-card__head"><span class="aix-card__title">Call summary · ready for the chart</span><span class="aix-badge">${I('bolt',11)} Suggested</span></div>
+    <p class="aix-note">Melissa rescheduled her post-surgery follow-up with Dr. Smith from May 26 to ${slotLabel()}. Identity verified (DOB, patient ID, ZIP). Confirmation texted; reminder set.</p>
+    <dl class="aix-kv"><dt>Disposition</dt><dd>Appointment rescheduled</dd><dt>Reference</dt><dd>RKSI-6420</dd><dt>Sentiment</dt><dd><span class="aix-arc"><i></i><u></u><i></i></span> Unsure → Relieved</dd><dt>First-call resolution</dt><dd class="aix-good">Yes</dd></dl>
+    <div class="aix-btns"><button class="aix-btn" type="button">${I('pen',14)} Edit summary</button><button class="aix-btn aix-btn--primary" type="button">Save to ticket &amp; close</button></div></div></div>`});
+  }
+  if(cur==='billing'){
+   F.push({k:'bill',h:`<div class="nq new">${head('6:17 pm')}<div class="aix-card"><div class="aix-card__head"><span class="aix-card__title">Second intent: billing question</span><span class="aix-badge">${I('bolt',11)} Intent</span></div>
+    ${conf(92)}
+    <div class="evi"><span>what do I owe from my last visit</span></div>
+    <dl class="aix-kv"><dt>Balance</dt><dd>$45.00</dd><dt>For</dt><dd>Copay · Apr 12 visit</dd><dt>Status</dt><dd>Statement sent, not overdue</dd></dl>
+    ${src('Billing · patient ledger','Read-only. No card details in this panel')}
+    <div class="aix-say${S.billSaid?' aix-struck':''}">“You have a $45 copay from your April 12th visit. I can text you a secure payment link.”</div>
+    <div class="aix-btns">${fb()}${S.billSaid?`<span class="aix-btn aix-btn--mentioned" style="margin-left:auto">${I('check',14,2.4)} Mentioned</span>`:`<button class="aix-btn aix-btn--primary" style="margin-left:auto;flex:none" type="button" data-act="billsaid">Use script</button>`}</div></div></div>`});
+  }
+ }
+ return F;
+}
+function slotTime(){return S.slot==='mon1130'?'11:30 AM':S.slot==='tue1030'?'10:30 AM':'9:00 AM';}
+function slotDay(){return S.slot==='tue1030'?'Tue, June 3':'Mon, June 2';}
+function slotLabel(){return slotDay()+' · '+slotTime();}
+function conf(c){
+ const tier=c>=90?3:c>=70?2:c>=44?1:0, col=['#8A91A3','#B45309','#1A56DB','#12803C'][tier];
+ const name=['Route to a human','Options only','Suggest with evidence','Pre-fill'][tier];
+ return `<div class="conf"><div class="conf-top"><span>Confidence · <b style="color:${col}">${name}</b></span><span class="pct" style="color:${col}">${c}%</span></div>
+  <div class="bar" role="img" aria-label="${c}% confidence, tier: ${name}"><i style="width:${c}%;background:${col}"></i><u style="left:44%"></u><u style="left:70%"></u><u style="left:90%"></u></div>
+  <div class="tiers">${['Human','Options','Suggest','Pre-fill'].map((t,i)=>`<span class="${i===tier?'on':''}" style="${i===tier?'color:'+col:''}">${t}</span>`).join('')}</div></div>`;
+}
+
+/* ---------- right column ---------- */
+function appointments(){
+ const moved=st>=5&&S.closed;
+ const sel=st>=3&&!(cur==='low'&&!S.override);
+ const rows=[['May','2','Annual check-up with Dr. Theressa','10:30 AM','Dr. Theressa · Heartland Health Center, 678 Prairie Ave',false,false],
+  moved?['Jun',S.slot==='tue1030'?'3':'2','Follow-up after a surgical procedure',slotTime(),'Dr. Smith · Heartland Health Center, 678 Prairie Ave',true,false]:['May','26','Follow-up after a surgical procedure','11:30 AM','Dr. Smith · Heartland Health Center, 678 Prairie Ave',sel,false],
+  ['Jun','3','Regular health maintenance','2:30 PM','Dr. Theressa · Heartland Health Center, 678 Prairie Ave',false,false]];
+ return `<div class="pnl"><div class="card-h"><span class="t">${I('cal',18)}</span>Appointments<span class="r"><span class="ibtn" style="width:28px;height:28px">${I('plus',15)}</span>${I('chevD',17)}</span></div>
+  ${st===4?'':'<div class="utabs"><span class="on">Upcoming (3)</span><span>Past (2)</span></div>'}
+  <div class="appts">${rows.filter(r=>st!==4||r[5]).map(r=>`<div class="appt${r[5]?' sel':''}"><div class="d"><small>${r[0]}</small><b>${r[1]}</b></div><div style="min-width:0"><div class="n">${r[2]}${moved&&r[5]?'<span class="aix-badge aix-badge--ok">Rescheduled</span>':''}</div><div class="m">${r[3]}</div><div class="s">${r[4]}</div></div><span style="color:#5B6275">${I('chevR',16)}</span></div>`).join('')}</div>
+  ${st===4?'<div class="seeless">Show all 3</div>':'<div class="seeless">See less</div>'}</div>`;
+}
+function scheduler(){
+ if(st!==4)return '';
+ const prefill=!(cur==='low'&&S.override==='manual');
+ const opt=(v,o)=>o.map(x=>`<option ${x===v?'selected':''}>${x}</option>`).join('');
+ const d=S.slot==='tue1030'?'Tue, June 3':'Mon, June 2', t=S.slot==='mon1130'?'11:30 AM':S.slot==='tue1030'?'10:30 AM':'9:00 AM';
+ const said=cur==='reject'&&S.rejected?S.said2:S.said;
+ return `<div class="pnl sched"><div class="card-h"><span class="t">${I('cal',18)}</span>Reschedule appointment<span class="r">${prefill?`<span class="aitag">${I('bolt',11)} Pre-filled by NextIQ</span>`:'<span class="aitag" style="color:#5B6275">Manual</span>'}</span></div>
+  <div class="sched-b">
+   <div class="fld${prefill?' ai':''}"><label>Appointment</label><select>${opt(prefill?'Follow-up · surgical procedure':'Select…',['Select…','Follow-up · surgical procedure','Annual check-up','Regular health maintenance'])}</select></div>
+   <div class="fld${prefill?' ai':''}"><label>Provider</label><select>${opt(prefill?'Dr. Smith':'Select…',['Select…','Dr. Smith','Dr. Theressa'])}</select></div>
+   <div class="fld${prefill?' ai':''}"><label>Date</label><select>${opt(prefill?d:'Select…',['Select…','Mon, June 2','Tue, June 3'])}</select></div>
+   <div class="fld${prefill?' ai':''}"><label>Time</label><select>${opt(prefill?t:'Select…',['Select…','9:00 AM','11:30 AM','10:30 AM'])}</select></div>
+   <div class="fld"><label>Location</label><input value="Heartland Health Center" aria-label="Location"></div>
+   <p class="aix-note" style="font-size:12.5px">Every field stays editable. The agent can ignore NextIQ and book by hand.</p>
+   <div class="aix-btns"><button class="aix-btn" type="button">Cancel</button><button class="aix-btn aix-btn--primary" type="button" data-act="book" ${said?'':'disabled'}>${I('check',14,2.4)} Confirm reschedule</button></div>
+   ${said?'':'<p class="aix-caption" style="text-align:left">Enabled once the slot has been offered to the patient.</p>'}
+  </div></div>`;
+}
+const collapsed=(t,ic,extra)=>`<div class="pnl collapsed"><div class="card-h"><span class="t">${I(ic,18)}</span>${t}${extra||''}<span class="r">${I('chevD',17)}</span></div></div>`;
+
+/* ---------- screen ---------- */
+function render(keepScroll){
+ const fdOld=$('feed'),oldTop=fdOld?fdOld.scrollTop:0;
+ const F=feed();
+ const ring=st===1, wrap=st===5&&S.closed;
+ const L=tx();
+ const av=`<div class="av" style="background:${PT.bg};width:30px;height:30px;font-size:11px">${PT.ini}</div>`;
+ const callbar=ring?`<div class="callbar ring"><div class="who">${av} Incoming · ${PT.name}<span style="font-weight:400;color:#5B6275;font-size:12.5px">IVA: Appointments</span></div><button class="accept" type="button" data-act="accept">${I('phone',13)} Accept</button><span class="end">${I('x',14,2.6)}</span></div>`
+  :wrap?`<div class="callbar wrap"><div class="who">${av} ${PT.name} <span style="color:#16A34A">${I('shield',15,2.2)}</span></div><span class="timer" style="color:#E8793A">After-call work · 00:18</span><span class="end" style="background:#E8793A">${I('check',15,2.6)}</span></div>`
+  :`<div class="callbar"><span class="ic">${I('expand',17)}</span><div class="who">${av} ${PT.name} ${S.v.every(x=>x===1)?`<span style="color:#16A34A">${I('shield',15,2.2)}</span>`:''}</div><span class="ic">${I('pausec',20)}</span><span class="ic">${I('mic',20)}</span><span class="ic">${I('keypad',20)}</span><span class="ic">${I('rec',20)}</span><span class="ic">${I('morev',20)}</span><span class="timer">${['00:00','00:14','00:40','01:02','01:20'][st-1]}</span><span class="end">${I('phoned',17)}</span></div>`;
+ $('screen').innerHTML=`
+ <div class="top"><div class="logo">${nxLogo}</div><div class="search">${I('search',18)} Search for anything</div>${callbar}<span class="ic">${I('phone',21)}</span><span class="ic">${I('plus',21)}</span>
+  <div class="status" style="${wrap?'border-color:#F2C4A4':''}"><span style="color:${wrap?'#E8793A':'#16A34A'}">${I('cc',15,2.2)}</span><div><b>${wrap?'Wrap-up':'Available'}</b><small>Live mode: on</small></div>${I('chevD',15)}</div>
+  <div class="av" style="background:#FCD9A8;width:32px;height:32px;font-size:11px">CA</div></div>
+ ${S.toast?`<div class="toast">${I('cc',16,2.2)} ${S.toast}</div>`:''}
+ <div class="body">
+  <div class="rail"><div class="ri">${I('menu',19)}</div><div class="ri">${I('home',19)}</div><div class="ri">${I('contacts',19)}</div><hr><div class="ri on">${I('stack',19)}</div><div class="ri">${I('globe',19)}</div><div class="ri">${I('rocket',19)}</div><div class="ri">${I('smile',19)}</div><hr><div class="ri">${I('inbox',19)}<i>6</i></div><hr><div class="ri">${I('users',19)}</div><div class="ri">${I('plug',19)}</div><div class="ri">${I('more',19)}</div><div class="sp"></div><div class="ri">${I('gear',19)}</div><div class="ri">${I('help',19)}</div></div>
+  <div class="work">
+   <div class="tabs">
+    <div class="tab"><span class="ti" style="background:#0E9F5B">${I('phone',13,2.4)}</span><div><b>James Manning</b><small>RKSI-6758 <span class="chip g">${I('clk',11,2.4)} 35s</span></small></div><span class="x">${I('xc',17,1.6)}</span></div>
+    <div class="tab"><span class="ti" style="background:#F08A24">${I('mail',13,2.4)}</span><div><b>James Manning</b><small>RKSI-6758 <span class="chip o">${I('clk',11,2.4)} 12m</span></small></div><span class="x">${I('xc',17,1.6)}</span></div>
+    <div class="tab"><span class="ti" style="background:#E5253B">${I('mail',13,2.4)}</span><div><b>Floyd Miles</b><small>RKSI-6758 <span class="chip r">${I('clk',11,2.4)} 39m</span></small></div><span class="x">${I('xc',17,1.6)}</span></div>
+    <div class="tab on"><span class="ti" style="background:#0E9F5B">${I('phone',13,2.4)}</span><div><b>${PT.name}</b><small>RKSI-6420 <span class="chip g">${I('clk',11,2.4)} ${st===1?'0s':'35s'}</span></small></div><span class="x"><span class="nb">9+</span>${I('xc',17,1.6)}</span></div>
+   </div>
+   <div class="cols">
+    <div class="avrail"><span class="ibtn">${I('collapse',15)}</span>${[['JM','#F9C6CF'],['SN','#F8D7A8'],['MK','#BFD9F7'],['',''],['',''],['JB','#D6EFA8',1],['RP','#BFE0FA'],['',''],['MM',PT.bg,1,1],['JM','#C9E7A6'],['SN','#F8D7A8'],['MK','#C9B8F0']].map(x=>x[0]?`<div class="av a${x[3]?' on':''}" style="background:${x[1]}">${x[0]}<em${x[2]?' class="call"':''}>${I(x[2]?'phone':'chat',8,2.6)}</em></div>`:`<div class="av a ghost">${I('users',15)}<em>${I('chat',8,2.6)}</em></div>`).join('')}</div>
+    <div class="pnl conv">
+     <div class="c-head">${`<div class="av" style="background:${PT.bg};width:34px;height:34px;font-size:12px">${PT.ini}</div>`}<div><b>${PT.name} ${I('chevD',14)}</b><small>${PT.email}</small></div><div class="acts"><span class="ibtn">${I('phone',15)}</span><span class="ibtn">${I('video',15)}</span></div></div>
+     <div class="tl">
+      <div class="divider"><span>May 1, 2025</span></div>
+      <div class="evt">${I('file',14)} A new ticket RKSI-6420 was created at 6:12 pm</div>
+      <div class="agentrow">6:12 pm <b>${AGENT}</b> ${I('phone',13)}</div>
+      ${st===1?`<div class="ccard ring"><div class="cc-h"><span class="ph" style="background:#E8F0FD;color:#1A56DB">${I('phone',16)}</span><b style="color:#1A56DB">Incoming call · ringing</b></div><div style="color:#5B6275;font-size:13.5px">The transcript starts when you accept. NextIQ has already matched the caller and read the IVA path.</div></div>`
+      :`<div class="ccard"><div class="cc-h"><span class="ph">${I('phone',16)}</span><b>${wrap?'Call ended':'Call in progress'}</b><span class="muted">(${['','0 min 14 sec','0 min 40 sec','1 min 02 sec','1 min 20 sec'][st-1]})</span><span class="recpill">${I('rec',13,2)} Recording…</span><span class="duo"><span class="av" style="background:${PT.bg}">MM</span><span class="av" style="background:#FCD9A8">CA</span></span></div>
+       <div class="lbl">Call transcription</div><div class="trs" id="trs">${L.map((l,i)=>`<div class="ln${i>=L.length-2&&!keepScroll?' new':''}"><span class="t">${l[0]}</span><span class="w">${l[1]==='a'?AGENT:PT.name}</span><div class="x">${hl(l[2])}</div></div>`).join('')}</div>
+       <div class="hide">${I('pausec',13,2.4)} Hide transcription</div></div>`}
+     </div>
+     <div class="reply">${I('reply',17)} Reply to work on this ticket</div>
+    </div>
+    <div class="pnl nqp">
+     <div class="nq-tabs"><span class="on">${nqLogo(18)} NextIQ</span><span>${I('chat',16)} Collaboration <span class="nb">9+</span></span></div>
+     <div class="feed aix" id="feed">${F.map(f=>f.h).join('')}${!(st===5&&S.closed&&cur!=='billing')?`<div class="listen">${nqLogo(16)} NextIQ is listening for intent<span class="aix-dots" aria-hidden="true"><span></span><span></span><span></span></span></div>`:''}</div>
+     <div class="ask">Help me find answers…<span>${I('up',17)}</span></div>
+     <div class="disc">AI-Generated Content; Please Verify</div>
+    </div>
+    <div class="acc">
+     ${appointments()}
+     ${scheduler()}
+     ${collapsed('Prescriptions','pill')}
+     ${st===4?'':collapsed('Billing','bill',cur==='billing'&&st===5?' <span class="aix-badge" style="margin-left:8px">$45 due</span>':'')}
+    </div>
+   </div>
+  </div>
+ </div>
+ ${S.mismatch?`<div class="modal" role="dialog" aria-modal="true" aria-labelledby="mmh"><div class="box"><h3 id="mmh">${I('alert',22,2)} Identity doesn’t match</h3><p>The patient ID the caller read (9206) belongs to a different chart. NextIQ has frozen every pre-fill and will not read this chart until identity is confirmed.</p>
+  <div class="aix-fail"><dl><dt>What happened</dt><dd>Patient ID mismatch on step 2 of 3</dd><dt>What NextIQ did</dt><dd>Stopped. No intent, no slots, no pre-fill</dd><dt>Next step</dt><dd>Re-verify with the full form, or transfer to the front desk</dd></dl></div>
+  <div class="aix-btns"><button class="aix-btn" type="button" data-act="transfer">Transfer to front desk</button><button class="aix-btn aix-btn--primary" type="button" data-act="reverify">Open full verification form</button></div></div></div>`:''}`;
+ requestAnimationFrame(()=>{const fd=$('feed');if(fd){fd.style.scrollBehavior='auto';fd.scrollTop=keepScroll?oldTop:fd.scrollHeight;fd.style.scrollBehavior='';}const t=$('trs');if(t)t.scrollTop=t.scrollHeight;});
+ controls();fit();postH();schedulePins();
+}
+
+/* ---------- controls ---------- */
+function controls(){
+ $('scn').innerHTML=Object.entries(SCN).map(([k,v])=>`<button type="button" data-k="${k}" aria-pressed="${k===cur}">${v.label} <small>${v.sub}</small></button>`).join('');
+ $('steps').innerHTML=STAGES.map((s,i)=>`<button type="button" data-s="${i+1}" class="${i+1<st?'done':''}" ${i+1===st?'aria-current="step"':''}><b>${i+1}. ${s[0]}</b><span>${s[1]}</span></button>`).join('');
+ $('prev').disabled=st===1; $('next').textContent=st===5?'Restart call':'Next stage';
+ $('hint').textContent=`${SCN[cur].label} · stage ${st} of 5: ${STAGES[st-1][1]}`;
+}
+function fitPanel(){
+ const scr=$('screen'),pn=document.querySelector('.nqp');if(!pn)return;
+ scr.style.transform='none';
+ const sr=scr.getBoundingClientRect(),pr=pn.getBoundingClientRect();
+ const x=pr.left-sr.left,y=pr.top-sr.top,w=document.documentElement.clientWidth,k=w/pr.width;
+ scr.style.transformOrigin='0 0';scr.style.transform='scale('+k+') translate('+(-x)+'px,'+(-y)+'px)';
+ const si=$('stageInner');si.style.width=w+'px';si.style.height=(pr.height*k)+'px';
+}
+const PINS=(Q.get('pins')||'').split(',').filter(Boolean);
+const fx2=(sel,rx)=>[...document.querySelectorAll(sel)].find(e=>rx.test(e.textContent));
+const PIN_FIND={
+ callcard:()=>document.querySelector('.nqp .aix-card'),
+ guard:()=>document.querySelector('.nqp .aix-guard'),
+ vrow:()=>document.querySelector('.nqp .aix-check'),
+ matchbtn:()=>document.querySelector('.nqp [data-act=match]'),
+ conf:()=>document.querySelector('.nqp .conf'),
+ evi:()=>document.querySelector('.nqp .evi'),
+ notthis:()=>document.querySelector('.nqp [data-act=notthis]'),
+ slot:()=>document.querySelector('.nqp .slot'),
+ source:()=>document.querySelector('.nqp .aix-source'),
+ slotfb:()=>document.querySelector('.nqp .slots + .aix-fb'),
+ tones:()=>document.querySelector('.nqp .aix-tabs'),
+ usebtn:()=>document.querySelector('.nqp [data-act=said]'),
+ items:()=>document.querySelector('.nqp .aix-item'),
+ note:()=>document.querySelector('.nqp .aix-item--flag'),
+ manual:()=>document.querySelector('.nqp [data-act=manual]'),
+ lowcard:()=>fx2('.nqp .aix-card__title',/not sure/)
+};
+const CORNER=/^(matchbtn|notthis|usebtn|manual|tones)$/;
+function placePins(){
+ if(VIEW!=='panel'||!PINS.length)return;
+ const scr=$('screen'),pn=document.querySelector('.nqp'),fd=$('feed');if(!scr||!pn)return;
+ scr.querySelectorAll('.pin').forEach(e=>e.remove());
+ const sr=scr.getBoundingClientRect(),k=sr.width/1600,pr=pn.getBoundingClientRect();
+ const FOC=Q.get('focus');
+ if(FOC&&fd&&!fd._foc&&st===(+(Q.get('s'))||1)){fd._foc=1;const fe=PIN_FIND[FOC]&&PIN_FIND[FOC]();if(fe){fd.style.scrollBehavior='auto';fd.scrollTop+=(fe.getBoundingClientRect().top-fd.getBoundingClientRect().top)/k-110;}}
+ const fr=fd?fd.getBoundingClientRect():pr;
+ PINS.forEach((id,i)=>{
+  const f=PIN_FIND[id],el=f&&f();if(!el)return;
+  const r=el.getBoundingClientRect(),cy=r.top+r.height/2,corner=CORNER.test(id);
+  const y=corner?r.top:cy;
+  if(fd&&fd.contains(el)&&(y<fr.top+4||y>fr.bottom-4))return;
+  const p=document.createElement('div');p.className='pin';p.setAttribute('aria-hidden','true');
+  p.style.left=(corner?(r.right-8-sr.left)/k:(pr.left-sr.left)/k+11)+'px';p.style.top=((y-sr.top)/k)+'px';
+  p.innerHTML='<i>'+(i+1)+'</i>';scr.appendChild(p);
+ });
+}
+function schedulePins(){setTimeout(()=>requestAnimationFrame(placePins),120);const fd=$('feed');if(fd&&!fd._pins){fd._pins=1;fd.addEventListener('scroll',placePins);}}
+function fit(){if(VIEW==='panel'){fitPanel();return;}const w=$('stage').clientWidth;let s=Math.min(1,w/1600);if(s<.45)s=.45;$('screen').style.transform=`scale(${s})`;$('fx').style.transform=`scale(${s})`;$('stageInner').style.height=(960*s)+'px';$('stageInner').style.width=(1600*s)+'px';}
+function postH(){try{parent.postMessage({nqH:Math.ceil(document.querySelector('.shell').getBoundingClientRect().height)+2},'*');}catch(e){}}
+
+/* jump straight to a stage with sensible prior state */
+function go(n){
+ n=Math.max(1,Math.min(5,n));
+ reset();
+ if(n>=3){S.v=[1,1,1];}
+ if(n===2&&cur==='wrong'){}
+ if(n>=3&&cur==='wrong'){S.v=[1,1,1];}
+ if(n>=4){S.intentOk=true;if(cur==='low')S.override='manual';}
+ if(n>=5){S.said=true;if(cur==='reject'){S.rejected=true;S.said2=true;S.slot='mon1130';}}
+ st=n;render();
+}
+function toast(t){S.toast=t;setTimeout(()=>{S.toast='';const e=document.querySelector('.toast');if(e)e.remove();},2200);}
+
+document.addEventListener('click',e=>{
+ const t=e.target.closest('button,[data-act]');if(!t)return;
+ if(t.dataset.k){cur=t.dataset.k;go(1);return;}
+ if(t.dataset.s){go(+t.dataset.s);return;}
+ if(t.id==='next'){st===5?go(1):go(st+1);return;}
+ if(t.id==='prev'){go(st-1);return;}
+ const a=t.dataset.act;if(!a)return;
+ if(t.classList.contains('aix-source')){t.setAttribute('aria-expanded',t.getAttribute('aria-expanded')!=='true');return;}
+ switch(a){
+  case 'accept': st=2;render();break;
+  case 'match': {const i=+t.dataset.i;if(cur==='wrong'&&i===1){S.v[i]=2;S.mismatch=true;}else S.v[i]=1;render(true);break;}
+  case 'nomatch': {const i=+t.dataset.i;S.v[i]=2;S.mismatch=true;render(true);break;}
+  case 'reverify': S.mismatch=false;S.v=[1,0,0];toast('Full verification form opened. Pre-fill stays frozen.');render(true);break;
+  case 'transfer': S.mismatch=false;toast('Transferred to the front desk with the mismatch noted');render(true);break;
+  case 'next': st=Math.min(5,st+1);render();break;
+  case 'notthis': S.override='choices';{const box=t.closest('.aix-card');box.insertAdjacentHTML('beforeend',`<div class="aix-choices">${[['Reschedule a different appointment','Annual check-up · Regular maintenance'],['Book a new appointment','Empty scheduler'],['Something else','Open the manual scheduler']].map(c=>`<button class="aix-choice" type="button" data-act="manualpick"><span><b>${c[0]}</b><small>${c[1]}</small></span></button>`).join('')}</div>`);t.remove();}break;
+  case 'manualpick': S.intentOk=true;S.override='manual';st=4;render();break;
+  case 'confirmIntent': S.intentOk=true;st=4;render();break;
+  case 'pick': S.override=t.dataset.v==='new'?'manual':'picked';S.intentOk=true;if(t.dataset.v==='resched')S.override='picked';render(true);break;
+  case 'manual': S.override='manual';S.intentOk=true;st=4;render();break;
+  case 'slot': S.slot=t.dataset.v;render(true);break;
+  case 'tone': S.tone=+t.dataset.v;render(true);break;
+  case 'said':
+   if(cur==='reject'&&!S.rejected&&S.said){S.said2=true;render(true);break;}
+   if(cur==='reject'&&S.rejected){S.said2=true;render();break;}
+   S.said=true;
+   if(cur==='reject'){render();setTimeout(()=>{S.rejected=true;S.slot='mon1130';render();},1400);}else render();
+   break;
+  case 'book': st=5;toast('Booked in Epic · '+slotLabel());render();break;
+  case 'item': S.items[t.dataset.v]=t.checked;render(true);break;
+  case 'close': S.closed=true;toast('Confirmation texted · reminder set · note queued for review');render();break;
+  case 'billsaid': S.billSaid=true;render(true);break;
+ }
+});
+window.addEventListener('resize',()=>{fit();postH();});
+
+/* ===== self-playing walkthrough ===== */
+const W=ms=>new Promise(r=>setTimeout(r,ms));
+const FX=$('fx');
+FX.innerHTML='<svg class="cur" id="cur" viewBox="0 0 24 24" width="28" height="28"><path d="M4 2.5l15 10.2-6.6 1.4 3.9 7.2-2.9 1.5-3.8-7.3L4.9 20z" fill="#fff" stroke="#141A2A" stroke-width="1.5" stroke-linejoin="round"/></svg><div class="cap" id="cap" hidden><span class="tag" id="capTag"></span><p id="capText"></p></div>';
+if(!Q.get('auto'))$('cur').style.display='none';
+function scr(el){const sr=$('screen').getBoundingClientRect(),k=sr.width/1600,r=el.getBoundingClientRect();return {x:(r.left-sr.left)/k+r.width/k/2,y:(r.top-sr.top)/k+r.height/k/2};}
+function cap(tag,text){const c=$('cap');c.hidden=false;$('capTag').textContent=tag;$('capText').textContent=text;c.classList.remove('swap');void c.offsetWidth;c.classList.add('swap');}
+async function press(sel,match){
+ let el=null;for(let i=0;i<20&&!el;i++){el=[...document.querySelectorAll('#screen '+sel)].find(e=>!match||match.test(e.textContent));if(!el)await W(100);}
+ if(!el)return;
+ const fd=el.closest('#feed');if(fd){const fr=fd.getBoundingClientRect(),r=el.getBoundingClientRect();if(r.bottom>fr.bottom||r.top<fr.top){fd.style.scrollBehavior='auto';fd.scrollTop+=r.top-fr.top-120;await W(150);}}
+ const p=scr(el),c=$('cur');c.style.left=p.x+'px';c.style.top=p.y+'px';await W(900);
+ c.classList.add('down');const rp=document.createElement('div');rp.className='rip';rp.style.left=p.x+'px';rp.style.top=p.y+'px';FX.appendChild(rp);setTimeout(()=>rp.remove(),800);
+ await W(140);c.classList.remove('down');el.click();await W(250);
+}
+function overlay(html){const o=document.createElement('div');o.className='ovl';o.innerHTML='<div class="in">'+html+'</div>';FX.appendChild(o);return o;}
+window.startAuto=async function(){
+ cur='reject';go(1);
+ const o=overlay(`<div class="k">${nqLogo(20)} NextIQ · Healthcare scheduling</div><h2>A post-surgery follow-up, rescheduled without leaving the call</h2><p>Melissa Murphy calls Heartland Health Center. Fictional patient data.</p>`);
+ await W(3200);o.remove();
+ cap('1 of 5 · Identify','The call arrives already matched from the virtual assistant. Every action stays locked until the patient is verified.');
+ await W(4200);await press('[data-act=accept]');
+ cap('2 of 5 · Verify','The HIPAA gate. Each field is checked as the patient says it, one at a time. Nothing is pre-ticked.');
+ await W(2600);for(let i=0;i<3;i++){await press('[data-act=match]');await W(900);}
+ await press('[data-act=next]');
+ cap('3 of 5 · Understand','Intent at 96%, the pre-fill tier. The quotes that triggered it and the EHR source sit right under the score.');
+ await W(4800);await press('[data-act=confirmIntent]');
+ cap('4 of 5 · Act','Open slots come straight from the EHR, and the scheduler on the right is pre-filled. Every field stays editable.');
+ await W(4600);
+ cap('4 of 5 · Act','Use script turns the line into Mentioned, so the agent never repeats it.');
+ await W(2400);await press('[data-act=said]');await W(2600);
+ cap('4 of 5 · Act','Melissa can’t do 9:00. NextIQ re-queries from the transcript, strikes the slot and offers the later ones.');
+ await W(4400);await press('[data-act=said]');
+ cap('4 of 5 · Act','Confirm only unlocks once the slot has been offered. The agent books it, not the AI.');
+ await W(3400);await press('[data-act=book]');
+ cap('5 of 5 · Resolve','Every follow-up step is its own checkbox. The clinical note waits for the agent’s review.');
+ await W(5000);await press('[data-act=close]');
+ cap('5 of 5 · Resolve','Booked, texted and reminded, with a summary drafted for the chart.');
+ await W(4400);$('cap').hidden=true;
+ overlay(`<div class="k">What testing proved · n = 10 agents</div><h2>One canvas instead of five apps</h2><div class="stats"><div><b>~65%</b><small>faster to book a follow-up</small></div><div><b>0</b><small>holds during the task (was 7 of 10)</small></div><div><b>61 → 86</b><small>SUS usability score</small></div><div><b>10 / 10</b><small>finished unaided (was 4)</small></div></div>`);
+ await W(5200);window.__autoDone=true;
+};
+if(VIEW){document.body.classList.add('v-'+VIEW);}
+if(Q.get('scn')&&SCN[Q.get('scn')])cur=Q.get('scn');
+go(+(Q.get('s')||1));
+if(window.ResizeObserver&&VIEW)new ResizeObserver(postH).observe(document.body);
+if(Q.get('auto')==='1'&&VIEW!=='video')setTimeout(()=>window.startAuto(),800);
+})();
+</script>
+</body>
+</html>

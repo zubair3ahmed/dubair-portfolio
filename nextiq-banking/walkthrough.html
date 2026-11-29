@@ -4,6 +4,9 @@ body.v-embed{background:transparent}
 body.v-embed .intro,body.v-embed .foot{display:none}
 body.v-embed .shell{padding:0;max-width:none;gap:0}
 body.v-embed .player{border:0;border-radius:0}
+body.v-video .ctl,body.v-video #introGo,body.v-video #replay{display:none}
+body.v-video{overflow:hidden;margin:0}
+body.v-video .shell,body.v-video .player,body.v-video .stagewrap,body.v-video .viewport{width:1600px;max-width:1600px;margin:0}
 </style></head><body>
 <title>NextIQ Lost Card Journey</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -376,7 +379,7 @@ button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
   .wd,.nq.new,.ln.new,.pop,.flash,.slidein,.sug.hot.pulse,.chk .d.tick,.cap.swap,.think i,.think svg{animation:none!important}
 }
 </style>
-<link rel="stylesheet" href="nextiq-ui.css?v=1">
+<link rel="stylesheet" href="nextiq-ui.css?v=2">
 <div class="shell">
   <header class="intro">
     <div>
@@ -865,9 +868,9 @@ window.addEventListener('resize',()=>{fit();});
 
 let introTimer;
 function startFromIntro(){clearTimeout(introTimer);$('intro').hidden=true;setPlaying(true);run(0);}
-render();fit();caption(B[0]);setPlaying(!(new URLSearchParams(location.search).get('view')==='embed'));
-var EMB=new URLSearchParams(location.search).get('view')==='embed';
-if(EMB){document.body.classList.add('v-embed');document.documentElement.setAttribute('data-theme','light');}
+render();fit();caption(B[0]);setPlaying(!(['embed','video'].indexOf(new URLSearchParams(location.search).get('view'))>=0));
+var VW=new URLSearchParams(location.search).get('view')||'';var EMB=VW==='embed'||VW==='video';
+if(EMB){document.body.classList.add('v-embed');if(VW==='video')document.body.classList.add('v-video');fit();document.documentElement.setAttribute('data-theme','light');}
 else introTimer=setTimeout(()=>{if(!$('intro').hidden)startFromIntro();},2800);
 function postH(){try{parent.postMessage({nqH:Math.ceil(document.querySelector('.shell').getBoundingClientRect().height)+2},'*');}catch(e){}}
 if(EMB){postH();window.addEventListener('resize',postH);if(window.ResizeObserver)new ResizeObserver(postH).observe(document.body);}

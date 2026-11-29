@@ -154,3 +154,11 @@
 .screen .collapsed{height:64px;flex:none;background:#fff;border:1px solid var(--nx-line);border-radius:var(--nx-r);display:flex;align-items:center;gap:12px;padding:0 16px;font-weight:700;font-size:16px}
 .screen .collapsed .t{width:34px;height:34px;border-radius:6px;background:var(--nx-blue-tint);color:var(--nx-blue);display:grid;place-items:center}
 .screen .collapsed .c{margin-left:auto;color:#4A5164}
+
+/* ---------- pattern pins (ripple markers) ---------- */
+.screen .pin{position:absolute;width:0;height:0;pointer-events:none;z-index:9}
+.screen .pin i{position:absolute;left:-10px;top:-10px;width:20px;height:20px;border-radius:50%;background:#E4FE9A;border:2px solid #0E1B3D;color:#0E1B3D;font-style:normal;font-weight:900;font-size:11px;line-height:16px;text-align:center;box-shadow:0 2px 6px rgba(14,27,61,.3)}
+.screen .pin i::before,.screen .pin i::after{content:"";position:absolute;inset:-2px;border-radius:50%;border:2px solid #7FA10E;animation:nxpin 2s ease-out infinite}
+.screen .pin i::after{animation-delay:1s}
+@keyframes nxpin{0%{transform:scale(1);opacity:.9}100%{transform:scale(3.4);opacity:0}}
+@media (prefers-reduced-motion:reduce){.screen .pin i::before,.screen .pin i::after{animation:none}.screen .pin i::before{opacity:.45;transform:scale(1.9)}.screen .pin i::after{display:none}}

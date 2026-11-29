@@ -2167,3 +2167,23 @@ section { padding: clamp(96px, 12vw, 180px) var(--gutter); }
   .grain, .marquee__group, .hero__scroll-line::after { animation: none; }
   .js [data-reveal], .js .line__inner { opacity: 1; transform: none; }
 }
+
+/* ============ Phone layout fixes ============ */
+@media (max-width: 600px) {
+  /* hero buttons stack instead of running off screen */
+  .hero__ctas { flex-direction: column; align-items: stretch; gap: 12px; width: 100%; align-self: stretch; }
+  .hero__ctas > * { width: 100%; justify-content: center; }
+  /* long section words fit the viewport */
+  .sec-title { font-size: min(72px, 16vw); }
+  /* card stats become three equal columns that wrap their labels */
+  .card__metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .card__metrics .metric { min-width: 0; }
+  .card__metrics .metric .mono { font-size: 11px; letter-spacing: 0; overflow-wrap: break-word; }
+  .card__metrics .metric strong { overflow-wrap: anywhere; }
+  .card__foot { flex-wrap: wrap; gap: 14px; }
+  .work-tabs { flex-wrap: wrap; }
+}
+@media (max-width: 600px) {
+  /* mentoring banner: button drops below the text (inline styles need !important) */
+  .mentor-cta { flex-direction: column; align-items: flex-start !important; gap: 20px; padding: 28px 22px !important; }
+}

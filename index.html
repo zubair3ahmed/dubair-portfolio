@@ -11,15 +11,76 @@
   gtag('config', 'G-33K0YHE1F7');
 </script>
   <meta charset="UTF-8" />
+<script>
+  /* Cover-image fallback: if a project cover fails to load, use its data-fallback,
+     otherwise a neutral placeholder, so a card never shows a broken image. */
+  document.addEventListener('error',function(e){
+    var i=e.target;if(!i||i.tagName!=='IMG'||!i.closest||!i.closest('.card__cover,.project__cover'))return;
+    if(i.dataset.fallback&&!i.dataset.fbTried){i.dataset.fbTried='1';i.src=i.dataset.fallback;return;}
+    if(i.dataset.fbDone)return;i.dataset.fbDone='1';
+    i.src='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="875"><rect width="100%" height="100%" fill="#EEF0F3"/><text x="50%" y="50%" fill="#8A91A3" font-family="sans-serif" font-size="40" text-anchor="middle">'+(i.alt||'Preview').split(/[:\u2014]/)[0].replace(/[<&>]/g,'')+'</text></svg>');
+    i.style.objectFit='cover';
+  },true);
+</script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Zubair Ahmed — Senior Product Designer | Dubai, UAE</title>
-  <meta name="description" content="Senior Product Designer with 10+ years crafting scalable, intuitive products across enterprise SaaS and AI-powered platforms." />
+  <title>Syed Zubair Ahmed | Senior Product Designer, UX/UI Portfolio</title>
+  <meta name="description" content="UX/UI portfolio of a Senior Product Designer for AI products, enterprise SaaS and design systems. Based in Dubai, open to roles in Bengaluru, India and remote." />
   <meta name="author" content="Syed Zubair Ahmed" />
 
-  <meta property="og:type" content="website" />
+  <link rel="canonical" href="https://syed-zubair.com/" />
+  <meta property="og:type" content="profile" />
+  <meta property="og:site_name" content="Syed Zubair Ahmed" />
+  <meta property="og:locale" content="en_US" />
   <meta property="og:url" content="https://syed-zubair.com/" />
-  <meta property="og:title" content="Syed Zubair Ahmed — Senior Product Designer" />
-  <meta property="og:description" content="Senior Product Designer with 10+ years crafting scalable, intuitive products across enterprise SaaS and AI-powered platforms." />
+  <meta property="og:title" content="Syed Zubair Ahmed | Senior Product Designer, UX/UI Portfolio" />
+  <meta property="og:description" content="UX/UI portfolio of a Senior Product Designer for AI products, enterprise SaaS and design systems. Based in Dubai, open to roles in Bengaluru, India and remote." />
+  <meta property="og:image" content="https://syed-zubair.com/images/profile.png" />
+  <meta property="og:image:width" content="522" />
+  <meta property="og:image:height" content="460" />
+  <meta property="og:image:alt" content="Portrait of Syed Zubair Ahmed" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Syed Zubair Ahmed | Senior Product Designer, UX/UI Portfolio" />
+  <meta name="twitter:description" content="UX/UI portfolio of a Senior Product Designer for AI products, enterprise SaaS and design systems. Based in Dubai, open to roles in Bengaluru, India and remote." />
+  <meta name="twitter:image" content="https://syed-zubair.com/images/profile.png" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  "@id": "https://syed-zubair.com/#profilepage",
+  "url": "https://syed-zubair.com/",
+  "name": "Syed Zubair Ahmed | Senior Product Designer, UX/UI Portfolio",
+  "inLanguage": "en",
+  "mainEntity": {
+    "@type": "Person",
+    "@id": "https://syed-zubair.com/#person",
+    "name": "Syed Zubair Ahmed",
+    "alternateName": "Zubair Ahmed",
+    "jobTitle": "Senior Product Designer",
+    "description": "UX/UI portfolio of a Senior Product Designer for AI products, enterprise SaaS and design systems. Based in Dubai, open to roles in Bengaluru, India and remote.",
+    "url": "https://syed-zubair.com/",
+    "image": "https://syed-zubair.com/images/profile.png",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Dubai",
+      "addressCountry": "AE"
+    },
+    "knowsAbout": [
+      "Product Design",
+      "UX/UI Design",
+      "UX Research",
+      "AI Product Design",
+      "Enterprise SaaS",
+      "Design Systems",
+      "Figma Variables",
+      "Prototyping"
+    ],
+    "sameAs": [
+      "https://www.linkedin.com/in/zuuahmed/",
+      "https://www.behance.net/ZuuAhmed"
+    ]
+  }
+}
+</script>
 
   <meta name="theme-color" content="#050505" />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
@@ -29,6 +90,12 @@
   <link href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,wght@0,400;0,500;0,700;1,400&family=Google+Sans+Code:wght@400;500&display=swap" rel="stylesheet" />
 
   <link rel="stylesheet" href="css/style.css" />
+<style>
+    /* Design-system cards: shown only under the Design Systems filter, with a live walkthrough loop */
+    .card__cover video{width:100%;height:100%;object-fit:cover;object-position:top;display:block;background:#fff}
+    .card--ds .card__cover{position:relative}
+    .card--ds .card__live{position:absolute;right:10px;top:10px;font:500 11px/1 var(--font-mono,monospace);letter-spacing:.04em;color:#050505;background:var(--accent,#E4FE9A);border-radius:6px;padding:6px 8px}
+</style>
 </head>
 <body>
 
@@ -197,7 +264,7 @@
         <button class="work-tab" data-filter="cx">CX</button>
         <button class="work-tab" data-filter="design-systems">Design Systems</button>
         <button class="work-tab" data-filter="ai-agents">AI Agents</button>
-        <button class="work-tab" data-filter="proptech-fintech">PropTech / FinTech</button>
+        <!-- hidden (no visible projects): <button class="work-tab" data-filter="proptech-fintech">PropTech / FinTech</button> -->
       </div>
 
       <div class="cards">
@@ -224,19 +291,41 @@
           </div>
         </article>
 
+        <article class="card card--lime" data-card data-category="enterprise-saas cx ai-agents">
+          <div class="card__top">
+            <span class="card__index mono">New / StructFlow</span>
+            <span class="card__icon card__icon--arrow">↗</span>
+          </div>
+          <figure class="card__cover" style="background:#F4F5F7"><img data-fallback="structflow/img/dashboard.jpg" src="images/structflow-cover.gif" alt="StructFlow admin dashboard: KPI tiles, task status chart, hours logged and a needs-attention list" loading="lazy" style="object-fit:contain;height:100%" /></figure>
+          <h3 class="card__title display">Structural Engineering Teams Create Projects and Jobs From One Typed Line, With AI Filling In the Details</h3>
+          <p class="card__desc">
+            <strong>Problem:</strong> A structural design firm could not quickly answer project margin, individual contribution or delivery risk.<br>
+            <strong>Solution:</strong> One workspace with two roles, and task and project creation from a single typed line that shows its working.
+          </p>
+          <div class="card__metrics">
+            <div class="metric"><strong>3</strong><span class="mono">Days, initial draft</span></div>
+            <div class="metric"><strong>2</strong><span class="mono">Roles</span></div>
+            <div class="metric"><strong>12</strong><span class="mono">Screens</span></div>
+          </div>
+          <div class="card__foot">
+            <div class="card__tags mono"><span>Enterprise SaaS</span><span>AI-assisted forms</span><span>Design System</span></div>
+            <a class="card__open" href="structflow/index.html" target="_blank" rel="noopener" data-cursor="open" aria-label="View StructFlow case study">View Case Study <i>↗</i></a>
+          </div>
+        </article>
+
         <article class="card card--lavender" data-card data-category="enterprise-saas cx ai-agents">
           <div class="card__top">
             <span class="card__index mono">02 / Guide.ai</span>
             <span class="card__icon card__icon--arrow">↗</span>
           </div>
           <figure class="card__cover" style="background:#e7e4fd"><img src="images/guide-ai-cover.gif" alt="Guide.ai — an AI assistant that turns a long company-registration form into a guided conversation" loading="lazy" style="object-fit:contain;height:100%" /></figure>
-          <h3 class="card__title display">Guide.ai — Turning a Long Legal Form into an AI-Guided Conversation</h3>
+          <h3 class="card__title display">AI Fills the Form From Your Documents, So Registering a Business Takes Half the Steps</h3>
           <p class="card__desc">
-            <strong>Problem:</strong> Applicants dropping off halfway through a 60-step registration form.<br>
-            <strong>Solution:</strong> Designed an AI assistant with compliance guardrails that cut the happy path from 60 interactions to 22.
+            <strong>Problem:</strong> Applicants dropping off halfway through a long manual registration form.<br>
+            <strong>Solution:</strong> An AI assistant with compliance guardrails. In my prototype the happy path drops from 59 to 30 interactions (scripted runs, not user data).
           </p>
           <div class="card__metrics">
-            <div class="metric"><strong>~63%</strong><span class="mono">Fewer interactions</span></div>
+            <div class="metric"><strong>59→30</strong><span class="mono">Prototype interactions</span></div>
             <div class="metric"><strong>10</strong><span class="mono">Sections simplified</span></div>
             <div class="metric"><strong>7</strong><span class="mono">AI design layers</span></div>
           </div>
@@ -275,7 +364,7 @@
             <span class="card__icon card__icon--arrow">↗</span>
           </div>
           <figure class="card__cover" style="background:#fff"><img src="images/travel-ai-cover.gif" alt="AI Travel Concierge — plan holidays, Umrah, Hajj and meaningful journeys" loading="lazy" style="object-fit:contain;height:100%" /></figure>
-          <h3 class="card__title display">AI Travel Concierge — Plan Holidays, Umrah &amp; Hajj with an AI Agent</h3>
+          <h3 class="card__title display">Plan Holidays, Umrah &amp; Hajj with an AI Agent</h3>
           <p class="card__desc">
             <strong>Problem:</strong> Planning multi-destination religious and leisure travel requires coordinating many disconnected services.<br>
             <strong>Solution:</strong> Designed an AI-powered conversational agent that handles end-to-end travel planning across 6+ destinations.
@@ -291,6 +380,7 @@
           </div>
         </article>
 
+<!-- Hidden on the landing page: Al-Saada Healthcare RTL (still listed on projects.html)
         <article class="card card--coral" data-card data-category="cx ai-agents">
           <div class="card__top">
             <span class="card__index mono">05 / Healthcare</span>
@@ -312,7 +402,9 @@
             <a class="card__open" href="https://al-saada-healthcare.zubair3ahmed.workers.dev/" target="_blank" rel="noopener" data-cursor="open" aria-label="View Al-Saada Healthcare case study">View Case Study <i>↗</i></a>
           </div>
         </article>
+        -->
 
+<!-- Hidden: LaSalle / Global Incentive Fee Awards (restore by removing this comment)
         <article class="card card--indigo" data-card data-category="enterprise-saas proptech-fintech">
           <div class="card__top">
             <span class="card__index mono">06 / PropTech</span>
@@ -335,10 +427,12 @@
                aria-label="Unlock case study: Global Incentive Fee Awards">Unlock Case Study</a>
           </div>
         </article>
+        -->
 
+<!-- Hidden: Enterprise Video Platform (restore by removing this comment)
         <article class="card card--indigo" data-card data-category="enterprise-saas">
           <div class="card__top">
-            <span class="card__index mono">07 / Video</span>
+            <span class="card__index mono">05 / Video</span>
             <span class="card__icon">🔒</span>
           </div>
           <figure class="card__cover" style="background:#f0f0f0"><img src="images/meet-cover.gif" alt="Enterprise video conferencing platform with real-time chat and meeting controls" loading="lazy" style="object-fit:contain;height:100%" /></figure>
@@ -358,10 +452,12 @@
                aria-label="Unlock case study: Enterprise Video Platform">Unlock Case Study</a>
           </div>
         </article>
+        -->
 
+<!-- Hidden: Dark Mode with Figma Variables (restore by removing this comment)
         <article class="card card--peach" data-card data-category="design-systems">
           <div class="card__top">
-            <span class="card__index mono">08 / Design Systems</span>
+            <span class="card__index mono">06 / Design Systems</span>
             <span class="card__icon">🔒</span>
           </div>
           <figure class="card__cover"><img src="images/warm-work-3.png" alt="Theming architecture preview — product UI built on Figma Variables" loading="lazy" /></figure>
@@ -381,10 +477,80 @@
                aria-label="Unlock case study: Designing Dark Mode with Figma Variables">Unlock Case Study</a>
           </div>
         </article>
+        -->
+
+        <article class="card card--lavender card--ds" data-card data-category="design-systems">
+          <div class="card__top">
+            <span class="card__index mono">05 / Guide.ai DS</span>
+            <span class="card__icon card__icon--arrow">↗</span>
+          </div>
+          <figure class="card__cover"><video muted loop playsinline preload="none" poster="images/design-systems/ds-guide-poster.jpg" aria-label="Walkthrough of the Guide.ai component library"><source src="images/design-systems/ds-guide.webm" type="video/webm"></video><span class="card__live">LIVE LIBRARY</span></figure>
+          <h3 class="card__title display">Component Library for an AI-Guided Registration Flow</h3>
+          <p class="card__desc">
+            <strong>What:</strong> Three-tier tokens with light and dark built in, and a copyable React snippet under every component.<br>
+            <strong>Built for:</strong> The AI-guided company registration flow: chat bubbles, choice cards, AI suggestion, compliance gate.
+          </p>
+          <div class="card__metrics"><div class="metric"><strong>183</strong><span class="mono">Tokens</span></div><div class="metric"><strong>3</strong><span class="mono">Token tiers</span></div><div class="metric"><strong>2</strong><span class="mono">Themes</span></div></div>
+          <div class="card__foot">
+            <div class="card__tags mono"><span>Tokens</span><span>React</span><span>Light + dark</span></div>
+            <a class="card__open" href="guide-ai/components.html" target="_blank" rel="noopener" data-cursor="open" aria-label="Open the Guide.ai component library">Open Library <i>↗</i></a>
+          </div>
+        </article>
+        <article class="card card--lime card--ds hidden-by-filter" data-category="design-systems" data-only="design-systems">
+          <div class="card__top">
+            <span class="card__index mono">DS / AIX</span>
+            <span class="card__icon card__icon--arrow">↗</span>
+          </div>
+          <figure class="card__cover"><video muted loop playsinline preload="none" poster="images/design-systems/ds-aix-poster.jpg" aria-label="Walkthrough of the AIX: AI copilot component library"><source src="images/design-systems/ds-aix.webm" type="video/webm"></video><span class="card__live">LIVE LIBRARY</span></figure>
+          <h3 class="card__title display">Reusable Components for AI Copilots</h3>
+          <p class="card__desc">
+            <strong>What:</strong> The patterns behind my NextIQ copilot work, packaged as two files and one wrapper.<br>
+            <strong>Built for:</strong> Predicted intent, honest empty states, mark-as-said, guardrails, streaming text, autonomy ladder.
+          </p>
+          <div class="card__metrics"><div class="metric"><strong>19</strong><span class="mono">Components</span></div><div class="metric"><strong>3</strong><span class="mono">Live themes</span></div><div class="metric"><strong>0</strong><span class="mono">Dependencies</span></div></div>
+          <div class="card__foot">
+            <div class="card__tags mono"><span>AI patterns</span><span>Copilot</span><span>Accessible</span></div>
+            <a class="card__open" href="ai-patterns/components.html" target="_blank" rel="noopener" data-cursor="open" aria-label="Open the AIX: AI copilot component library">Open Library <i>↗</i></a>
+          </div>
+        </article>
+        <article class="card card--teal card--ds" data-card data-category="design-systems">
+          <div class="card__top">
+            <span class="card__index mono">06 / Concierge DS</span>
+            <span class="card__icon card__icon--arrow">↗</span>
+          </div>
+          <figure class="card__cover"><video muted loop playsinline preload="none" poster="images/design-systems/ds-concierge-poster.jpg" aria-label="Walkthrough of the Concierge design system"><source src="images/design-systems/ds-concierge.webm" type="video/webm"></video><span class="card__live">LIVE LIBRARY</span></figure>
+          <h3 class="card__title display">Design System for a Travel AI Concierge</h3>
+          <p class="card__desc">
+            <strong>What:</strong> Rebuilt from a reference recording, then re-themed for the client on the same components.<br>
+            <strong>Built for:</strong> The travel AI concierge: hotel cards, rate tables, budget tiers, calendar and booking summary.
+          </p>
+          <div class="card__metrics"><div class="metric"><strong>320</strong><span class="mono">Tokens</span></div><div class="metric"><strong>40</strong><span class="mono">Components</span></div><div class="metric"><strong>2</strong><span class="mono">Brand themes</span></div></div>
+          <div class="card__foot">
+            <div class="card__tags mono"><span>Tokens</span><span>Travel</span><span>Theming</span></div>
+            <a class="card__open" href="travel-ai-copilot/design-system/index.html" target="_blank" rel="noopener" data-cursor="open" aria-label="Open the Concierge design system">Open Library <i>↗</i></a>
+          </div>
+        </article>
+        <article class="card card--indigo card--ds" data-card data-category="design-systems">
+          <div class="card__top">
+            <span class="card__index mono">07 / StructFlow DS</span>
+            <span class="card__icon card__icon--arrow">↗</span>
+          </div>
+          <figure class="card__cover"><video muted loop playsinline preload="none" poster="images/design-systems/ds-structflow-poster.jpg" aria-label="Walkthrough of the StructFlow design system"><source src="images/design-systems/ds-structflow.webm" type="video/webm"></video><span class="card__live">LIVE LIBRARY</span></figure>
+          <h3 class="card__title display">Design System for a Work Management Tool</h3>
+          <p class="card__desc">
+            <strong>What:</strong> shadcn/ui primitives themed to my Core UI system, wrapped so pages keep a simple API.<br>
+            <strong>Built for:</strong> Work management for a structural design firm: forms, badges, tables, toasts and tabs.
+          </p>
+          <div class="card__metrics"><div class="metric"><strong>287</strong><span class="mono">Core UI variables</span></div><div class="metric"><strong>2</strong><span class="mono">Roles served</span></div><div class="metric"><strong>1</strong><span class="mono">Token export</span></div></div>
+          <div class="card__foot">
+            <div class="card__tags mono"><span>shadcn/ui</span><span>Core UI</span><span>Props + code</span></div>
+            <a class="card__open" href="structflow/design-system.html" target="_blank" rel="noopener" data-cursor="open" aria-label="Open the StructFlow design system">Open Library <i>↗</i></a>
+          </div>
+        </article>
 
         <article class="card card--amber" data-card data-category="cx">
           <div class="card__top">
-            <span class="card__index mono">09 / Ride Booking</span>
+            <span class="card__index mono">08 / Ride Booking</span>
             <span class="card__icon">🔒</span>
           </div>
           <figure class="card__cover"><img src="images/warm-work-ridebooking.png" alt="On-demand corporate ride booking iOS app — booking flow and driver selection" loading="lazy" /></figure>
@@ -405,9 +571,10 @@
           </div>
         </article>
 
+<!-- Hidden: NextIQ Banking / FinServ (restore by removing this comment)
         <article class="card card--teal" data-card data-category="enterprise-saas cx ai-agents proptech-fintech">
           <div class="card__top">
-            <span class="card__index mono">10 / FinServ</span>
+            <span class="card__index mono">09 / FinServ</span>
             <span class="card__icon card__icon--arrow">↗</span>
           </div>
           <figure class="card__cover" style="background:#fff"><img src="images/nextiq-banking-cover.png" alt="NextIQ agent copilot docked beside a live banking call: transcript, verification checklist and account overview" loading="lazy" style="object-fit:contain;height:100%" /></figure>
@@ -426,10 +593,11 @@
             <a class="card__open" href="nextiq-banking/index.html" target="_blank" rel="noopener" data-cursor="open" aria-label="View NextIQ Banking case study">View Case Study <i>↗</i></a>
           </div>
         </article>
+        -->
 
         <article class="card card--purple" data-card data-category="">
           <div class="card__top">
-            <span class="card__index mono">11 / Archive</span>
+            <span class="card__index mono">09 / Archive</span>
             <span class="card__icon card__icon--arrow">↗</span>
           </div>
           <figure class="card__cover"><img src="images/warm-work-4.png" alt="Telehealth web design — connect with a doctor in minutes, landing page mockups" loading="lazy" /></figure>
@@ -755,7 +923,7 @@
         <span class="line"><span class="line__inner">TALK<em>.</em></span></span>
       </h2>
       <p class="contact__sub" data-reveal>
-        Actively exploring senior product design opportunities across the globe startups scaling fast,
+        Open to senior UX/UI roles in Bengaluru, India and worldwide: startups scaling fast,
         enterprises rethinking their product experience, or recruiters with an exciting role.
         Reach out and let's talk.
       </p>
@@ -856,7 +1024,7 @@
 
   <!-- ============ 1:1 Mentoring CTA ============ -->
   <section style="max-width:var(--maxw);margin:0 auto;padding:80px var(--gutter)">
-    <a href="https://topmate.io/syed_zubair_ahmed/" target="_blank" rel="noopener" data-cursor="hover" style="display:flex;align-items:center;justify-content:space-between;padding:40px 48px;border-radius:24px;border:1px solid var(--border-clr);background:var(--surface-clr);text-decoration:none;transition:border-color .3s,box-shadow .3s" onmouseenter="this.style.borderColor='var(--accent)';this.style.boxShadow='0 0 40px rgba(228,254,154,.08)'" onmouseleave="this.style.borderColor='var(--border-clr)';this.style.boxShadow='none'">
+    <a class="mentor-cta" href="https://topmate.io/syed_zubair_ahmed/" target="_blank" rel="noopener" data-cursor="hover" style="display:flex;align-items:center;justify-content:space-between;padding:40px 48px;border-radius:24px;border:1px solid var(--border-clr);background:var(--surface-clr);text-decoration:none;transition:border-color .3s,box-shadow .3s" onmouseenter="this.style.borderColor='var(--accent)';this.style.boxShadow='0 0 40px rgba(228,254,154,.08)'" onmouseleave="this.style.borderColor='var(--border-clr)';this.style.boxShadow='none'">
       <div>
         <p class="mono" style="font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted-clr);margin-bottom:8px">Book a session</p>
         <h2 class="display" style="font-size:clamp(28px,3vw,42px);letter-spacing:-.02em;line-height:1.1">1:1 Design Mentoring</h2>
@@ -888,7 +1056,7 @@
         var filter = tab.getAttribute("data-filter");
         cards.forEach(function (card) {
           if (filter === "all") {
-            card.classList.remove("hidden-by-filter");
+            card.classList.toggle("hidden-by-filter", card.hasAttribute("data-only"));
           } else {
             var cats = (card.getAttribute("data-category") || "").split(" ");
             if (cats.indexOf(filter) !== -1) {
@@ -899,6 +1067,7 @@
           }
         });
         if (cta) cta.classList.remove("hidden-by-filter");
+        if (window.ScrollTrigger) window.ScrollTrigger.refresh();
       });
     });
   })();
@@ -1108,12 +1277,13 @@
         { year: '2020', role: 'Product Designer-2', company: 'JLL Technologies', detail: 'PropTech & Real Estate' }
       ],
       projects: [
-        { name: 'Guide.ai', tags: 'AI Agent, Legal Tech, Conversational', desc: 'Turned a long legal registration form into an AI-guided conversation. Cut interactions from 60 to 22 — a ~63% reduction.', link: 'guide-ai/index.html' },
-        { name: 'NextIQ Banking', tags: 'FinServ, AI Copilot, Compliance', desc: 'An AI copilot panel docked beside a live bank call: caller verification, sourced answers and a drafted wrap-up, with every action left to the agent.', link: 'nextiq-banking/index.html' },
+        { name: 'StructFlow', tags: 'Enterprise SaaS, AI-assisted forms, Design System', desc: 'A structural design firm\'s projects, tasks, hours and payments in one workspace. Tasks and projects are created from one typed line that shows its working. Initial draft built in 3 days with Claude.', link: 'structflow/index.html' },
+        { name: 'Guide.ai', tags: 'AI Agent, Legal Tech, Conversational', desc: 'AI fills the form from your documents, so registering a business takes half the steps. In the prototype, the happy path drops from 59 to 30 interactions (scripted runs, not user data), with every legal check and consent kept.', link: 'guide-ai/index.html' },
+        // hidden: { name: 'NextIQ Banking', tags: 'FinServ, AI Copilot, Compliance', desc: 'An AI copilot panel docked beside a live bank call: caller verification, sourced answers and a drafted wrap-up, with every action left to the agent.', link: 'nextiq-banking/index.html' },
         { name: 'AI Healthcare Copilot', tags: 'Nextiva, AI/ML, HIPAA', desc: 'Rethinking patient communication at Nextiva — real-time AI copilot serving 100K+ healthcare professionals. HIPAA-compliant by design.', link: null },
         { name: 'AI Travel Concierge', tags: 'AI Agent, Travel, Conversational', desc: 'AI-powered travel planning agent for holidays, Umrah, Hajj and meaningful journeys across multiple destinations.', link: 'travel-ai-copilot/index.html' },
-        { name: 'Al-Saada Healthcare', tags: 'Healthcare, RTL, Landing Page', desc: 'Arabic RTL landing page for medical tourism — connecting Arab patients with top hospitals in India. 32 hospitals partnered.', link: 'https://al-saada-healthcare.zubair3ahmed.workers.dev/' },
-        { name: 'Global Incentive Fee Awards', tags: 'PropTech, FinTech, Enterprise', desc: 'Fund payout dashboard at JLL — making stage progress and stakeholder actions visible to improve on-time closings.', link: null },
+        // hidden on landing: { name: 'Al-Saada Healthcare', tags: 'Healthcare, RTL, Landing Page', desc: 'Arabic RTL landing page for medical tourism — connecting Arab patients with top hospitals in India. 32 hospitals partnered.', link: 'https://al-saada-healthcare.zubair3ahmed.workers.dev/' },
+        // hidden: { name: 'Global Incentive Fee Awards', tags: 'PropTech, FinTech, Enterprise', desc: 'Fund payout dashboard at JLL — making stage progress and stakeholder actions visible to improve on-time closings.', link: null },
         { name: 'Enterprise Video Platform', tags: 'Video, Design System, Responsive', desc: 'End-to-end UX/UI for real-time collaboration and video conferencing for distributed teams.', link: null },
         { name: 'Dark Mode Design System', tags: 'Figma Variables, Design System, Dark Mode', desc: 'Flexible theming architecture with Figma Variables — 120+ tokens mapped, AA+ contrast verified.', link: null },
         { name: 'Corporate Ride Booking', tags: 'Ride-Hailing, iOS, Enterprise', desc: 'Full-featured B2B ride-hailing iOS app with booking flows, driver preferences, and corporate expense management.', link: null }
@@ -1301,5 +1471,16 @@
     });
   })();
   </script>
+  <script>
+  /* Design-system cards: hidden under "All", shown under Design Systems; loops play only while visible. */
+  (function(){
+    var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var vids=[].slice.call(document.querySelectorAll('[data-category~="design-systems"] video'));
+    if(reduce||!('IntersectionObserver' in window))return;
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(e.isIntersecting&&e.intersectionRatio>.3){if(v.preload==='none')v.preload='auto';v.play().catch(function(){});}else v.pause();});},{threshold:[0,.3,.6]});
+    vids.forEach(function(v){io.observe(v);});
+  })();
+  </script>
+
 </body>
 </html>
